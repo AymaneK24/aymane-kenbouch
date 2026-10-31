@@ -3,10 +3,20 @@ title: "SonarQube Server on AKS: an enterprise-scale proof of concept"
 summary: "A self-hosted SonarQube Server deployment on Azure Kubernetes Service, designed for enterprise scale: private networking, SSO with Entra ID, an RBAC framework, a costed Azure architecture and a configuration that can be rebuilt quickly after a disaster."
 result: "Production-grade SonarQube with SSO, live on my own domain"
 categories: ["Security", "Kubernetes", "CI/CD"]
-tags: ["SonarQube", "AKS", "Helm", "Terraform", "Entra ID SSO", "Gateway API", "PostgreSQL", "ISO 27001"]
+tags:
+  [
+    "SonarQube",
+    "AKS",
+    "Helm",
+    "Terraform",
+    "Entra ID SSO",
+    "Gateway API",
+    "PostgreSQL",
+    "ISO 27001",
+  ]
 role: "DevSecOps Engineer"
 year: 2026
-order: 4
+order: 1
 live: ""
 repo: ""
 cover:
@@ -44,12 +54,13 @@ The architecture is the cover image of this page. From the user to the data:
 - **Sized to SonarSource's production minimums**: 4 vCPU, 8 GB of RAM and 30 GB of expandable disk for the SonarQube pod.
 - **Storage chosen for Elasticsearch.** SonarQube's embedded Elasticsearch needs full POSIX file semantics and fast disks. I compared the Azure options:
 
-| Criteria | Azure Managed Disk | Azure Blob Storage | Azure Files |
-|---|---|---|---|
-| POSIX compliance | Full | No | Limited |
-| Elasticsearch compatibility | Certified | Incompatible | Incompatible |
+| Criteria                    | Azure Managed Disk | Azure Blob Storage | Azure Files  |
+| --------------------------- | ------------------ | ------------------ | ------------ |
+| POSIX compliance            | Full               | No                 | Limited      |
+| Elasticsearch compatibility | Certified          | Incompatible       | Incompatible |
 
-  **Azure Managed Disk, Premium SSD v2**, through the `managed-csi` storage class, was the only sound choice. It also lets performance be sized separately from capacity.
+**Azure Managed Disk, Premium SSD v2**, through the `managed-csi` storage class, was the only sound choice. It also lets performance be sized separately from capacity.
+
 - **Database connection pooling** tuned for concurrent analyses (see the configuration below).
 - **PostgreSQL on the General Purpose tier** (D2ds_v5), the tier recommended for production workloads.
 
@@ -74,17 +85,17 @@ SonarQube's built-in SAML test confirmed the integration: the claims arrive and 
 
 With internal teams and external vendors on the same instance, access has to be designed, not granted one person at a time. I wrote an RBAC framework built on four ideas:
 
-1. **Roles map to groups, never to people.** Each role is a SonarQube group: platform admins, governance, security, management, and for each team a *tech leads* group and a *developers* group. Joining or leaving a team is a group change in the identity provider.
+1. **Roles map to groups, never to people.** Each role is a SonarQube group: platform admins, governance, security, management, and for each team a _tech leads_ group and a _developers_ group. Joining or leaving a team is a group change in the identity provider.
 2. **Few global permissions.** Only the platform admins can administer the system, quality profiles and quality gates. The governance group can read audit logs through the API. External teams get **no global permissions at all**.
 3. **Permission templates by project key.** Each team's projects follow a key pattern, such as `team-a-.*`, and a permission template matches that pattern automatically. Every new project starts with the right permissions, and one vendor can never see another vendor's code.
 
-| Group | Browse | See source | Administer issues | Review hotspots | Execute analysis |
-|---|---|---|---|---|---|
-| Platform admins | ✓ | ✓ | ✓ | ✓ | ✓ |
-| Security | ✓ | ✓ | — | ✓ | — |
-| Team tech leads | ✓ | ✓ | ✓ | — | ✓ |
-| Team developers | ✓ | ✓ | — | — | ✓ |
-| Other teams | — | — | — | — | — |
+| Group           | Browse | See source | Administer issues | Review hotspots | Execute analysis |
+| --------------- | ------ | ---------- | ----------------- | --------------- | ---------------- |
+| Platform admins | ✓      | ✓          | ✓                 | ✓               | ✓                |
+| Security        | ✓      | ✓          | —                 | ✓               | —                |
+| Team tech leads | ✓      | ✓          | ✓                 | —               | ✓                |
+| Team developers | ✓      | ✓          | —                 | —               | ✓                |
+| Other teams     | —      | —          | —                 | —               | —                |
 
 4. **Portfolios for management.** Managers get aggregated **portfolios** (one global, one per team) showing risk, reliability and LOC consumption, without technical noise.
 
@@ -93,10 +104,10 @@ With internal teams and external vendors on the same instance, access has to be 
 I priced every Azure resource the self-hosted option needs. The database is the main fixed cost:
 
 | Azure Database for PostgreSQL Flexible Server (D2ds_v5) | Monthly (USD) | Yearly (USD) |
-|---|---|---|
-| Pay as you go | 129.94 | 1,559.28 |
-| 1-year reservation | 78.00 | 936.00 |
-| 3-year reservation | 52.01 | 624.12 |
+| ------------------------------------------------------- | ------------- | ------------ |
+| Pay as you go                                           | 129.94        | 1,559.28     |
+| 1-year reservation                                      | 78.00         | 936.00       |
+| 3-year reservation                                      | 52.01         | 624.12       |
 
 With a 1-year reservation (flexible enough to scale up) plus 32 GiB of storage at 44.16 USD a year, the database comes to **about 980 USD a year**. The infrastructure outside the cluster totals **about 1,030 USD a year**, plus the AKS compute the pod runs on.
 
@@ -119,7 +130,7 @@ sonarProperties:
   sonar.notifications.delay: 60
   sonar.core.serverBaseURL: "https://sonar.aymanekenbouch.online"
   sonar.qualitygate.ignoreSmallChanges: true
-  sonar.dbcleaner.weeksBeforeDeletingAllSnapshots: 260   # keep 5 years of history
+  sonar.dbcleaner.weeksBeforeDeletingAllSnapshots: 260 # keep 5 years of history
 
   # Database connection pool
   sonar.jdbc.maxActive: 60
@@ -172,7 +183,7 @@ The `PR_DEV` stage runs only for pull requests, and waits for the quality gate b
 - stage: PR_DEV
   displayName: "PR_DEV"
   condition: and(eq(variables['Build.Reason'], 'PullRequest'),
-                 eq(variables['System.PullRequest.TargetBranch'], 'refs/heads/develop'))
+    eq(variables['System.PullRequest.TargetBranch'], 'refs/heads/develop'))
   jobs:
     - job: sonar_scan
       steps:
@@ -191,7 +202,7 @@ The `PR_DEV` stage runs only for pull requests, and waits for the quality gate b
 
 - stage: DEV
   condition: and(ne(variables['Build.Reason'], 'PullRequest'),
-                 eq(variables['Build.SourceBranch'], 'refs/heads/develop'))
+    eq(variables['Build.SourceBranch'], 'refs/heads/develop'))
 ```
 
 The **branch policy** on `develop` makes that pipeline a required check, so a pull request cannot be completed until the analysis passes:
@@ -206,9 +217,9 @@ Adoption is planned in steps: prerequisites and access, a **pilot project**, the
 
 ## Improving quality step by step, in line with ISO 27001
 
-- **Phase 1: new code only.** Following *Clean as You Code*, the quality gate checks only new code, so old technical debt doesn't block releases while new vulnerabilities are stopped right away.
+- **Phase 1: new code only.** Following _Clean as You Code_, the quality gate checks only new code, so old technical debt doesn't block releases while new vulnerabilities are stopped right away.
 - **Phase 2: all code.** Once projects mature, the gate extends to the whole code base.
-- **Quality profiles evolve with the teams.** Every project starts on the default *Sonar way* profile. Rules that produce false positives are reported, reviewed by tech leads and the DevSecOps team, then tuned. The tool adapts to the projects, not the other way around.
+- **Quality profiles evolve with the teams.** Every project starts on the default _Sonar way_ profile. Rules that produce false positives are reported, reviewed by tech leads and the DevSecOps team, then tuned. The tool adapts to the projects, not the other way around.
 
 The initial gate on new code: no blocker or critical issues, A ratings for reliability, security and maintainability, every security hotspot reviewed, and at most 3% duplication.
 
