@@ -10,82 +10,8 @@ order: 3
 live: ""
 repo: ""
 cover:
-  sketch:
-    boxes:
-      - {
-          id: "vg",
-          x: 200,
-          y: 30,
-          w: 190,
-          h: 80,
-          title: "Variable group",
-          sub: "client id + secret",
-        }
-      - {
-          id: "en",
-          x: 15,
-          y: 185,
-          w: 165,
-          h: 85,
-          title: "Entra ID",
-          sub: "app registration",
-        }
-      - {
-          id: "tk",
-          x: 220,
-          y: 185,
-          w: 150,
-          h: 85,
-          title: "Get token",
-          sub: "client credentials",
-        }
-      - {
-          id: "zp",
-          x: 420,
-          y: 185,
-          w: 160,
-          h: 85,
-          title: "OWASP ZAP",
-          sub: "Bearer token",
-          style: "highlight",
-        }
-      - {
-          id: "ap",
-          x: 625,
-          y: 185,
-          w: 160,
-          h: 85,
-          title: "Protected API",
-          sub: "/api/dashboard",
-        }
-      - {
-          id: "sw",
-          x: 420,
-          y: 30,
-          w: 160,
-          h: 80,
-          title: "swagger.json",
-          sub: "every endpoint",
-        }
-      - {
-          id: "rp",
-          x: 420,
-          y: 345,
-          w: 160,
-          h: 75,
-          title: "Reports",
-          sub: "HTML + JSON",
-        }
-    arrows:
-      - { from: "vg", to: "tk" }
-      - { from: "en", to: "tk", label: "token" }
-      - { from: "tk", to: "zp" }
-      - { from: "sw", to: "zp" }
-      - { from: "zp", to: "ap", label: "scan" }
-      - { from: "zp", to: "rp" }
-    notes:
-      - { x: 15, y: 400, text: "no user, no MFA, no crawling", to: [100, 274] }
-      - { x: 620, y: 400, text: "fails on HIGH", to: [585, 380] }
+  image: "/images/projects/authenticated-dast/cover.png"
+  alt: "Authenticated DAST flow: the pipeline reads the app registration secret, gets a Bearer token from Entra ID, fetches swagger.json, runs OWASP ZAP against the protected API and publishes the reports"
 ---
 
 ## The problem
@@ -95,7 +21,8 @@ Dynamic testing (DAST) attacks a running application the way an outsider would. 
 There was a catch. The backend APIs are not public. Every endpoint sits behind **Microsoft Entra ID**, and user accounts require **multi-factor authentication**. That left the existing scans almost blind:
 
 - **Without a valid identity**, the scanner gets redirected to the login page and the report has nothing useful about the API.
-- **Crawling can't get past MFA.** ZAP's crawler imitates a person clicking through the site, and the session stops at the second factor. Keeping a human in the loop on every pipeline run isn't automation.
+- **Browser-based crawling stops at the login.** ZAP's Docker image can drive a headless Firefox (the AJAX Spider and the newer Client Spider), but a crawler that signs in through the UI hits the MFA prompt. Keeping a human in the loop on every pipeline run isn't automation.
+- **Crawling is never complete for an API.** Even with a session, a spider only finds what the UI happens to call. Endpoints behind specific actions, states or roles, and endpoints no screen uses, are easily missed.
 
 The result was DAST that only covered the login pages, and none of the backend where the data lives.
 
@@ -105,11 +32,11 @@ Two ideas solve both problems.
 
 **1. Authenticate as a machine, not as a person.** Each application already has an **App Registration** in Entra ID. The pipeline uses the **OAuth 2.0 client credentials flow**: it signs in with the app's client ID and secret, and gets a short-lived **Bearer access token** with no user, no session and no MFA prompt. ZAP then adds that token to every request, so it reaches protected endpoints the way a legitimate client would.
 
-**2. Replace crawling with the API's own map.** The APIs are already documented with **OpenAPI (Swagger)**. That file lists every endpoint, method and parameter. Given to ZAP's **Automation Framework**, it becomes a complete scan plan, faster than crawling and covering 100% of documented endpoints.
+**2. Replace crawling with the API's own map.** The APIs are already documented with **OpenAPI (Swagger)**. That file lists every endpoint, method and parameter. Given to ZAP's **Automation Framework**, it becomes the scan plan: every documented endpoint is tested, whether or not the UI calls it, and the run is faster and more repeatable than crawling. Spiders can still be added later to find what the spec leaves out.
 
 The design fits the existing identity model. It reuses the app registrations and the secrets already kept in Azure DevOps **variable groups**, so it adds no new identity and no new place to manage secrets.
 
-The cover image of this page shows the whole flow, from the variable group to the published reports.
+The diagram at the top of this page shows the whole flow, numbered step by step.
 
 ## Building it
 
@@ -270,7 +197,7 @@ The demo run found **11 types of issues**: no high, 2 medium, 5 low and 4 inform
 In summary:
 
 - **Backend APIs behind Entra ID are tested automatically**, with no user account, no MFA prompt and no human in the loop.
-- **Complete, repeatable coverage** from the OpenAPI spec instead of crawling.
+- **Repeatable coverage of every documented endpoint**, taken from the OpenAPI spec instead of crawling.
 - **No new secrets to manage**: the scan reuses the app registration and the variable group, and the token is masked in every log.
 - **Traceable results**: HTML and JSON reports on every run, and the pipeline can stop a release when a **high** severity issue appears.
 
