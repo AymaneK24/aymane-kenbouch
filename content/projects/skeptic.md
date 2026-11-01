@@ -7,7 +7,7 @@ tags:
   ["Next.js", "TypeScript", "GitHub Actions", "OPA", "Kubernetes", "Terraform"]
 role: "Creator, design to deployment"
 year: 2026
-order: 4
+order: 5
 live: "https://aymanek24.github.io/Skeptic/"
 repo: "https://github.com/AymaneK24/Skeptic"
 cover:

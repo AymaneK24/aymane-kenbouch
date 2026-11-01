@@ -6,7 +6,7 @@ categories: ["Security", "CI/CD"]
 tags: ["OWASP ZAP", "Azure DevOps", "Entra ID", "OAuth 2.0", "OpenAPI", "DAST"]
 role: "DevSecOps Engineer"
 year: 2026
-order: 3
+order: 2
 live: ""
 repo: ""
 cover:
