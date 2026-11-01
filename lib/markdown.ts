@@ -46,10 +46,13 @@ export function renderMarkdown(src: string): { html: string; headings: Heading[]
       },
       heading(token: Tokens.Heading) {
         const text = this.parser.parseInline(token.tokens);
-        let id = slugify(text) || 'section';
+        // Plain text for the "On this page" box and the id: tags removed, entities like &#39; turned back into characters.
+        const plain = text.replace(/<[^>]+>/g, '')
+          .replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
+        let id = slugify(plain) || 'section';
         used[id] = (used[id] || 0) + 1;
         if (used[id] > 1) id += '-' + used[id];
-        if (token.depth === 2) headings.push({ id, text: text.replace(/<[^>]+>/g, '') });
+        if (token.depth === 2) headings.push({ id, text: plain });
         return '<h' + token.depth + ' id="' + id + '">' + text + '</h' + token.depth + '>\n';
       },
       image(token: Tokens.Image) {
