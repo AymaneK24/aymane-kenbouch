@@ -7,7 +7,11 @@ import { PROFILE } from '@/content/site';
 import { asset } from '@/lib/base';
 
 export const dynamicParams = false;
-export function generateStaticParams() { return getPosts().map((p) => ({ slug: p.slug })); }
+export function generateStaticParams() {
+  const slugs = getPosts().map((p) => ({ slug: p.slug }));
+  // A static export needs at least one page here. With no posts, build a placeholder that shows the 404 page.
+  return slugs.length ? slugs : [{ slug: 'coming-soon' }];
+}
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;

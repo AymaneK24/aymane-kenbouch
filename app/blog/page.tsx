@@ -19,6 +19,7 @@ export default function Blog() {
       <div className="wrap">
         <div className="cols">
           <div className="entries">
+            {posts.length === 0 && <p>The first posts are on their way.</p>}
             {posts.map((p) => (
               <article key={p.slug} className="entry">
                 <span className="cats">{p.category}</span>
