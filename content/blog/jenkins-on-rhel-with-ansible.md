@@ -7,11 +7,8 @@ excerpt: "Installing Jenkins by hand works once. Here is how I provision it on R
 draft: false
 
 cover:
-  sketch:
-    flow: ["Laptop | WSL + Ansible", "*Playbook | common + jenkins", "RHEL 9 VM | Jenkins :8080"]
-    labels: ["runs", "SSH"]
-    notes:
-      - { text: "one command, same result every time", to: 2 }
+  image: "/images/blog/jenkins-ansible-rhel/cover.png"
+  alt: "Ansible reads its roles, connects to the RHEL VM over SSH, installs Jenkins, and the admin unlocks it in the browser"
 ---
 
 Most Jenkins servers start the same way: someone follows a tutorial, types twenty commands over SSH, tweaks a firewall rule, and it works. Six months later nobody remembers which Java version was installed, why port 8080 is open, or what was changed in the systemd unit. When the VM dies, rebuilding it is an archaeology project.
@@ -68,11 +65,11 @@ Every VM in that picture needs the same care: Java, users, firewall rules, SELin
 
 ![The laptop runs Ansible in WSL and connects over SSH to a RHEL 9 VM, which ends up running Jenkins on port 8080](/images/blog/jenkins-ansible-rhel/lab.png "The lab: Ansible on the laptop, Jenkins on a RHEL 9 VM")
 
-| | Used here |
-|---|---|
-| Control node | Windows laptop with WSL (Ubuntu) and Ansible |
-| Target | RHEL 9 VM on the local network, `192.168.100.33` |
-| Access | an SSH key for a sudo user on the VM |
+|                       | Used here                                                          |
+| --------------------- | ------------------------------------------------------------------ |
+| Control node          | Windows laptop with WSL (Ubuntu) and Ansible                       |
+| Target                | RHEL 9 VM on the local network, `192.168.100.33`                   |
+| Access                | an SSH key for a sudo user on the VM                               |
 | Software repositories | a registered RHEL VM (or Rocky / AlmaLinux 9) with internet access |
 
 ### Prerequisites
@@ -96,7 +93,7 @@ Every VM in that picture needs the same care: Java, users, firewall rules, SELin
 ```text
 ansible-jenkins/
 ├── ansible.cfg
-├── inventory/hosts.ini
+├── inventory
 ├── group_vars/jenkins.yml
 ├── requirements.yml
 ├── site.yml
@@ -107,14 +104,14 @@ ansible-jenkins/
 
 ### 1. Inventory and configuration
 
-```ini title="inventory/hosts.ini"
+```ini title="inventory"
 [jenkins]
 rhel-jenkins ansible_host=192.168.100.33 ansible_user=server
 ```
 
 ```ini title="ansible.cfg"
 [defaults]
-inventory = inventory/hosts.ini
+inventory = inventory
 roles_path = roles
 private_key_file = ~/.ssh/id_rsa
 
@@ -253,16 +250,15 @@ Create the first admin user, keep the instance URL, and Jenkins is ready: **Jenk
 
 Every one of these happened during this lab:
 
-| Symptom | Cause | Fix |
-|---|---|---|
-| `ssh 192.168.100.33` asks for a password after `ssh-copy-id` | The key was installed for `server`, but SSH used my local username | `ssh server@…`, or `User` in `~/.ssh/config`, or `ansible_user` in the inventory |
-| Password prompt for a user that doesn't exist | OpenSSH hides which users exist, to stop username guessing | Read `journalctl -u sshd`: it shows `Invalid user` |
-| `Missing sudo password` even on `ping` | `become = True` in `ansible.cfg` runs every command with sudo | Add `-K`, or keep `become` in playbooks only |
-| `Incorrect sudo password` | The prompt wants the **remote** user's password, and that user wasn't in `sudoers` | `usermod -aG wheel server` |
-| `Expected key=value host variable assignment` | An IP written bare in the inventory | `ansible_host=192.168.100.33` |
-| `Could not detect which major revision of dnf` | The Python bindings for that VM's dnf were missing | Install `python3-dnf` (dnf4) or `python3-libdnf5` (dnf5) |
-| `No package apache available` | Wrong package name | `httpd` on RHEL, `apache2` on Ubuntu |
-| GPG check failed on `jenkins` | Old repository signing key | `jenkins.io-2026.key` |
+| Symptom                                                      | Cause                                                                              | Fix                                                                              |
+| ------------------------------------------------------------ | ---------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
+| `ssh 192.168.100.33` asks for a password after `ssh-copy-id` | The key was installed for `server`, but SSH used my local username                 | `ssh server@…`, or `User` in `~/.ssh/config`, or `ansible_user` in the inventory |
+| Password prompt for a user that doesn't exist                | OpenSSH hides which users exist, to stop username guessing                         | Read `journalctl -u sshd`: it shows `Invalid user`                               |
+| `Missing sudo password` even on `ping`                       | `become = True` in `ansible.cfg` runs every command with sudo                      | Add `-K`, or keep `become` in playbooks only                                     |
+| `Incorrect sudo password`                                    | The prompt wants the **remote** user's password, and that user wasn't in `sudoers` | `usermod -aG wheel server`                                                       |
+| `Expected key=value host variable assignment`                | An IP written bare in the inventory                                                | `ansible_host=192.168.100.33`                                                    |
+| `Could not detect which major revision of dnf`               | The Python bindings for that VM's dnf were missing                                 | Install `python3-dnf` (dnf4) or `python3-libdnf5` (dnf5)                         |
+| GPG check failed on `jenkins`                                | Old repository signing key                                                         | `jenkins.io-2026.key`                                                            |
 
 ## What's next
 
