@@ -5,7 +5,6 @@ category: "CI/CD"
 tags: ["ansible", "jenkins", "rhel", "automation"]
 excerpt: "Installing Jenkins by hand works once. Here is how I provision it on Red Hat Enterprise Linux with Ansible roles, so the server can be rebuilt identically in minutes, plus the mistakes I hit on the way."
 draft: false
-
 cover:
   image: "/images/blog/jenkins-ansible-rhel/cover.png"
   alt: "Ansible reads its roles, connects to the RHEL VM over SSH, installs Jenkins, and the admin unlocks it in the browser"
