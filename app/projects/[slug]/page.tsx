@@ -1,8 +1,8 @@
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import PageHead from '@/components/PageHead';
 import Cover from '@/components/Cover';
+import Tech from '@/components/Tech';
 import { getProjects } from '@/lib/content';
 
 export const dynamicParams = false;
@@ -22,7 +22,20 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
   const p = all[i], prev = all[(i - 1 + all.length) % all.length], next = all[(i + 1) % all.length];
   return (
     <>
-      <PageHead title={p.title} lede={p.summary} crumbs={<><Link href="/projects/">Projects</Link> / {p.categories[0]}</>} />
+      <div className="proj-head">
+        <div className="wrap">
+          <p className="crumbs"><Link href="/projects/">Projects</Link> / {p.categories.join(' · ')}</p>
+          <h1>{p.title}</h1>
+          <p className="lede">{p.summary}</p>
+          <dl className="factbar">
+            <div><dt>Role</dt><dd>{p.role}</dd></div>
+            <div><dt>Year</dt><dd>{p.year || '—'}</dd></div>
+            <div><dt>Area</dt><dd>{p.categories.join(', ') || '—'}</dd></div>
+            <div><dt>Result</dt><dd>{p.result || '—'}</dd></div>
+          </dl>
+          <div className="stackbar">{p.tags.map((t) => <Tech key={t} name={t} />)}</div>
+        </div>
+      </div>
       <div className="wrap">
         <div className="cols">
           <div>
@@ -34,16 +47,9 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
             </nav>
           </div>
           <aside className="aside">
-            <div className="box">
-              <h4>Project details</h4>
-              <dl className="facts2">
-                <div><dt>Role</dt><dd>{p.role}</dd></div>
-                {p.categories.length ? <div><dt>Area</dt><dd>{p.categories.join(', ')}</dd></div> : null}
-                {p.result ? <div><dt>Result</dt><dd>{p.result}</dd></div> : null}
-                {p.year ? <div><dt>Year</dt><dd>{p.year}</dd></div> : null}
-                <div><dt>Technologies</dt><dd><div className="tags" style={{ marginTop: 6 }}>{p.tags.map((t) => <span key={t} className="tag">{t}</span>)}</div></dd></div>
-              </dl>
-            </div>
+            {p.headings.length ? (
+              <div className="box toc"><h4>On this page</h4><ul>{p.headings.map((h) => <li key={h.id}><a href={`#${h.id}`}>{h.text}</a></li>)}</ul></div>
+            ) : null}
             {p.live || p.repo ? (
               <div className="box">
                 <h4>Links</h4>

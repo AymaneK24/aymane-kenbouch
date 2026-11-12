@@ -15,6 +15,7 @@ export default function Certifications() {
             <a key={c.name} className="bdg" href={c.verify} target="_blank" rel="noopener noreferrer">
               <img src={asset(c.image)} alt={`${c.name} badge`} />
               <span>{c.name}</span>
+              <small>Verify ↗</small>
             </a>
           ))}
         </div>

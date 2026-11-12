@@ -97,7 +97,10 @@ Put the file in `public/images/blog/` and write:
 | Skills | `SKILLS` in `content/site.ts` |
 | Certifications | `CERTS` in `content/site.ts`: a title, a badge image in `public/badges/` and the verification link |
 | Your photos | `public/images/photo.jpg` (home) and `public/images/photo-face.jpg` (blog) |
-| Colours and fonts | `app/globals.css` |
+| Colours and fonts (Geist + Geist Mono) | `app/globals.css` |
+| Home page "how I work" rows | `PILLARS` in `content/site.ts` |
+| Technology logos on chips | `lib/logos.ts` maps a name to a file in `public/logos/` (from the devicon package) |
+| Project KPIs on the home featured card | `kpis:` in the project's front matter, `new: true` adds the "new" label |
 
 ## Put it online
 

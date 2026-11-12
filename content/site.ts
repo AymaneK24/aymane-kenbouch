@@ -24,6 +24,14 @@ export const INTRO =
 /* The six cards under "My expertise". */
 export const EXPERTISE = ['DevSecOps & CI/CD', 'Kubernetes', 'Cloud Architecture', 'Infrastructure as Code', 'Security & Compliance', 'Automation & AI'];
 
+/* Home page: the numbered "how I work" rows. The tools show with their logos when one exists (lib/logos.ts). */
+export const PILLARS: { id: string; short: string; title: string; text: string; tools: string[] }[] = [
+  { id: 'build', short: 'Build', title: 'Pipelines that ship every commit', text: 'CI/CD on GitHub Actions, GitLab, Azure DevOps and Jenkins, with GitOps delivery through Argo CD and Helm, so a merge becomes a safe, repeatable release.', tools: ['GitHub Actions', 'GitLab CI/CD', 'Azure DevOps', 'Jenkins', 'Argo CD', 'Helm'] },
+  { id: 'secure', short: 'Secure', title: 'Security checks inside the pipeline', text: 'Code scanning, dependency and image scanning, authenticated DAST and policy as code run on every change, and secrets stay out of the repository.', tools: ['SonarQube', 'Trivy', 'OWASP ZAP', 'OPA', 'HashiCorp Vault'] },
+  { id: 'run', short: 'Run', title: 'Kubernetes and cloud, hardened', text: 'AKS and AWS platforms written in Terraform, locked down with network policies and least privilege, and watched with Prometheus and Grafana.', tools: ['Kubernetes', 'Azure', 'AWS', 'Terraform', 'Prometheus', 'Grafana'] },
+  { id: 'automate', short: 'Automate', title: 'AI where it saves real time', text: 'LLM services that write test cases from Jira stories and an SRE agent that investigates alerts, built with guardrails, human approval and a close eye on cost.', tools: ['Python', 'FastAPI', 'Ansible', 'Slack'] },
+];
+
 /* Skills page: one card per group. */
 export const SKILLS: { group: string; items: string[] }[] = [
   { group: 'Cloud', items: ['AWS', 'Azure'] },

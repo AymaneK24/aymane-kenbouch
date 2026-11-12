@@ -12,6 +12,7 @@ export type Project = {
   slug: string; title: string; summary: string; result: string;
   categories: string[]; tags: string[]; role: string; year: string; order: number;
   live: string; repo: string; cover: Cover; html: string; headings: Heading[];
+  kpis: { value: string; label: string }[]; isNew: boolean;
 };
 
 export type Post = {
@@ -49,6 +50,8 @@ export function getProjects(): Project[] {
       live: data.live || '',
       repo: data.repo || '',
       cover: data.cover || {},
+      kpis: data.kpis || [],
+      isNew: Boolean(data.new),
       html, headings,
     };
   }).sort((a, b) => a.order - b.order || a.title.localeCompare(b.title));
