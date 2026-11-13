@@ -12,12 +12,10 @@ function isActive(path: string, href: string) {
   return p.startsWith(href);
 }
 
-// The little crayon mark next to the name: a rising line with a red dot.
+// The mark next to the name: a bird in flight, drawn as one brush stroke.
 export const Mark = () => (
-  <svg viewBox="0 0 32 32" aria-hidden="true">
-    <path d="M4 25 C8 22 10 19 13 20 S18 23 20 18 S24 9 26 7" fill="none" stroke="#1c2420" strokeWidth="2.6" strokeLinecap="round" />
-    <path d="M5 26 C9 23 11 20 14 21" fill="none" stroke="#1c2420" strokeWidth="1.2" strokeLinecap="round" opacity=".5" />
-    <circle cx="26.5" cy="6.5" r="3.6" fill="#e0503a" />
+  <svg viewBox="1 6 30 18" aria-hidden="true">
+    <path d="M2 16.4C4.4 12 8.2 10.8 11.4 12.4C13.4 13.4 14.8 15.4 15.8 17.8C17.4 13.2 20.6 9.4 25 8.4C27 8 28.8 8.4 30.4 9.6C28.6 9.4 26.6 9.8 24.8 10.8C21.2 12.8 18.6 16.4 17 20.8C16.6 22 15.2 22.1 14.7 21C13.6 18.2 12.2 15.8 10.2 14.6C7.8 13.2 4.6 14 2 16.4Z" fill="currentColor" />
   </svg>
 );
 
