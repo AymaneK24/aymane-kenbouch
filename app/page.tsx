@@ -16,7 +16,7 @@ export default function Home() {
       <section className="hero wrap" id="top">
         <div className="hero-top">
           <div className="hero-text">
-            <h1 className="rise">I build cloud platforms that <em>ship safely</em> and explain their own failures.</h1>
+            <h1 className="rise">I turn business needs into cloud systems that are <em>secure, scalable</em> and simple to run.</h1>
             <p className="lede rise d1">{INTRO}</p>
           </div>
           <img className="hero-photo rise d2" src={asset(PROFILE.photo)} alt={`Portrait of ${PROFILE.name}`} />
