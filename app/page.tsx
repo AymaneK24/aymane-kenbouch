@@ -14,9 +14,13 @@ export default function Home() {
     <>
       <Dots ids={['top', ...PILLARS.map((p) => p.id), 'work']} />
       <section className="hero wrap" id="top">
-        <Crayon scene="hero" />
-        <h1 className="rise">I build cloud platforms that <em>ship safely</em> and explain their own failures.</h1>
-        <p className="lede rise d1">{INTRO}</p>
+        <div className="hero-top">
+          <div className="hero-text">
+            <h1 className="rise">I build cloud platforms that <em>ship safely</em> and explain their own failures.</h1>
+            <p className="lede rise d1">{INTRO}</p>
+          </div>
+          <img className="hero-photo rise d2" src={asset(PROFILE.photo)} alt={`Portrait of ${PROFILE.name}`} />
+        </div>
         <div className="obs rise d2">
           <Link className="ob fill" href="/projects/">See my projects</Link>
           <a className="ob" href={asset(PROFILE.resume)} download>Download resume</a>

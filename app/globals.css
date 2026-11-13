@@ -87,10 +87,11 @@ main { flex: 1; }
 
 /* home: hero */
 .hero { text-align: center; padding-block: clamp(40px, 7vw, 90px) clamp(48px, 8vw, 96px); }
-.hero .crayon { width: min(760px, 100%); height: auto; display: block; margin: 0 auto 28px; }
-.hero h1 { max-width: 16ch; margin: 0 auto 26px; line-height: 1.04; }
+.hero-top { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr); gap: clamp(32px, 6vw, 88px); align-items: center; text-align: left; margin-bottom: clamp(32px, 5vw, 56px); }
+.hero h1 { max-width: 15ch; margin: 0 0 26px; line-height: 1.04; }
 .hero h1 em { font-style: italic; color: var(--accent); }
-.hero .lede { font-size: clamp(18px, 1.7vw, 21px); color: var(--muted); max-width: 46ch; margin: 0 auto 30px; line-height: 1.75; }
+.hero .lede { font-size: clamp(18px, 1.7vw, 21px); color: var(--muted); max-width: 48ch; margin: 0; line-height: 1.75; }
+.hero-photo { width: 100%; max-width: 440px; aspect-ratio: 1; object-fit: cover; border-radius: 28px; justify-self: end; box-shadow: 0 30px 70px -40px rgba(60, 40, 20, .55); }
 .hero .obs { justify-content: center; }
 .hero .more { display: inline-flex; flex-direction: column; align-items: center; gap: 2px; margin-top: 30px; }
 
@@ -296,6 +297,8 @@ svg.sketch .boxfill { fill: #fffdf8; }
 @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
 
 @media (max-width: 980px) {
+  .hero-top { grid-template-columns: minmax(0, 1fr); }
+  .hero-photo { order: -1; justify-self: start; max-width: 260px; }
   .cols { grid-template-columns: minmax(0, 1fr); }
   .aside { position: static; }
   .chapter { grid-template-columns: minmax(0, 1fr); min-height: 0; text-align: left; }
