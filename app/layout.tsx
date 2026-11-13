@@ -4,7 +4,11 @@ import '@fontsource/geist-sans/500.css';
 import '@fontsource/geist-sans/600.css';
 import '@fontsource/geist-sans/700.css';
 import '@fontsource/geist-mono/400.css';
-import '@fontsource/geist-mono/500.css';
+import '@fontsource/cormorant-garamond/500.css';
+import '@fontsource/cormorant-garamond/600.css';
+import '@fontsource/cormorant-garamond/500-italic.css';
+import '@fontsource/caveat/500.css';
+import '@fontsource/caveat/600.css';
 import 'devicon/devicon.min.css';
 import './globals.css';
 import Header from '@/components/Header';
@@ -16,19 +20,17 @@ export const metadata: Metadata = {
   title: { default: `${PROFILE.name} · ${PROFILE.role}`, template: `%s · ${PROFILE.name}` },
   description: `${PROFILE.name}, ${PROFILE.role}. Graduated from EMI with a ${PROFILE.degree}. Projects, blog, skills and certifications.`,
 };
-export const viewport: Viewport = { width: 'device-width', initialScale: 1, viewportFit: 'cover' };
-
-// Applies the saved light/dark choice before the page paints, so it never flashes the wrong theme.
-const THEME = `try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}`;
+export const viewport: Viewport = { width: 'device-width', initialScale: 1, viewportFit: 'cover', themeColor: '#d8c5a5' };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" suppressHydrationWarning>
-      <head><script dangerouslySetInnerHTML={{ __html: THEME }} /></head>
+    <html lang="en">
       <body>
-        <Header />
-        <main id="main">{children}</main>
-        <Footer />
+        <div className="sheet">
+          <Header />
+          <main id="main">{children}</main>
+          <Footer />
+        </div>
         <Enhance />
       </body>
     </html>

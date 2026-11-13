@@ -4,6 +4,13 @@ summary: "A Python service that reads user stories from Jira, generates test cas
 result: "User stories turned into linked Xray test cases, with no manual writing"
 categories: ["Automation & AI", "CI/CD"]
 tags: ["Python", "LLM", "GitLab CI/CD", "Jira", "Xray", "Prompt engineering"]
+stack:
+  - { name: "Python", does: "The service: reads the stories, calls the model, checks the output and publishes it." }
+  - { name: "LLM", does: "Writes the test cases and KPIs from each user story." }
+  - { name: "Prompt engineering", does: "Gherkin titles, acceptance criteria and a control loop that sends weak answers back." }
+  - { name: "Jira", does: "The source: user stories pulled through the Jira API." }
+  - { name: "Xray", does: "Where the generated test cases are inserted and linked back to the stories." }
+  - { name: "GitLab CI/CD", does: "Runs the whole flow as a pipeline." }
 role: "Developer, AI and CI/CD integration"
 year: 2025
 order: 3

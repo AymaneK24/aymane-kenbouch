@@ -2,7 +2,6 @@ import Link from 'next/link';
 import type { Metadata } from 'next';
 import PageHead from '@/components/PageHead';
 import Cover from '@/components/Cover';
-import Tech from '@/components/Tech';
 import { getProjects } from '@/lib/content';
 
 export const metadata: Metadata = { title: 'Projects' };
@@ -11,19 +10,19 @@ export default function Projects() {
   const projects = getProjects();
   return (
     <>
-      <PageHead crumbs={<>Index / {String(projects.length).padStart(2, '0')} projects</>} title="Projects" lede="Pipelines, platforms and tools I’ve built. Each one covers the problem, the solution, the technology choices and the result." />
+      <PageHead title="Projects" lede="Pipelines, platforms and tools I’ve built. Each one covers the problem, the solution, the tools I chose and the result." />
       <div className="wrap">
-        <div className="cards">
-          {projects.map((p, i) => (
-            <Link key={p.slug} className="pc" href={`/projects/${p.slug}/`}>
-              <div className="img"><Cover cover={p.cover} title={p.title} seedKey={p.slug} /></div>
-              <div className="body">
-                <span className="num"><span>{String(i + 1).padStart(2, '0')} · {p.year}</span>{p.isNew ? <span className="new">● new</span> : <span>{p.categories[0]}</span>}</span>
-                <h3>{p.title}</h3>
+        <div className="items">
+          {projects.map((p) => (
+            <article key={p.slug} className="item">
+              <div>
+                <div className="meta"><span className="cats">{p.categories.join(' · ')}</span><span>{p.year}</span>{p.isNew ? <span className="new">New</span> : null}</div>
+                <h3><Link href={`/projects/${p.slug}/`}>{p.title}</Link></h3>
                 <p>{p.summary}</p>
-                <div className="tags">{p.tags.slice(0, 3).map((t) => <Tech key={t} name={t} size="sm" />)}</div>
+                <p className="tools">{p.tags.slice(0, 6).join(' · ')}</p>
               </div>
-            </Link>
+              <Link className="frame" href={`/projects/${p.slug}/`} aria-label={p.title} tabIndex={-1}><Cover cover={p.cover} title={p.title} seedKey={p.slug} /></Link>
+            </article>
           ))}
         </div>
       </div>

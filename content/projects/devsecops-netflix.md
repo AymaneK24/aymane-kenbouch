@@ -14,6 +14,15 @@ tags:
     "Docker",
     "AWS EC2",
   ]
+stack:
+  - { name: "Jenkins", does: "The pipeline on EC2: checkout, scans, build, deploy and email." }
+  - { name: "SonarQube", does: "Static analysis with a quality gate the build waits for." }
+  - { name: "OWASP Dependency-Check", does: "Known CVEs in the npm dependencies." }
+  - { name: "Trivy", does: "Scans the repository, then the pushed image." }
+  - { name: "Docker", does: "Builds the image, pushes it to Docker Hub and runs the app." }
+  - { name: "AWS EC2", does: "Two instances: CI/CD server and monitoring server." }
+  - { name: "Prometheus", does: "Collects server and Jenkins metrics." }
+  - { name: "Grafana", does: "Dashboards for the server and the pipeline." }
 role: "DevSecOps Engineer, personal project"
 year: 2025
 order: 4

@@ -4,6 +4,16 @@ summary: "A React, Node.js and MongoDB application on Azure Kubernetes Service, 
 result: "Non-root pods, isolated tiers, HTTPS through the Gateway API"
 categories: ["Security", "Kubernetes", "CI/CD"]
 tags: ["AKS", "Gateway API", "Azure DevOps", "NetworkPolicy", "OPA / Rego", "cert-manager", "Terraform"]
+stack:
+  - { name: "AKS", does: "The managed Kubernetes cluster that runs the three tiers." }
+  - { name: "Azure DevOps", does: "Pipelines that scan, build only what changed, push and roll out." }
+  - { name: "SonarQube", does: "Code quality and security analysis before any image is built." }
+  - { name: "Docker", does: "Small, non-root images for the React, Node.js and MongoDB tiers." }
+  - { name: "NetworkPolicy", does: "Isolates the tiers: each pod only talks to what it needs." }
+  - { name: "OPA / Rego", does: "Policy checks with Conftest on the manifests before they are applied." }
+  - { name: "Gateway API", does: "Replaces the retired Ingress NGINX, with Contour routing /api and /." }
+  - { name: "cert-manager", does: "Let’s Encrypt certificates for HTTPS at the edge." }
+  - { name: "Terraform", does: "The Azure infrastructure, written as code." }
 role: "DevSecOps Engineer"
 year: 2025
 order: 4

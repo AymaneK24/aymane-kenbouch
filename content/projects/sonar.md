@@ -14,6 +14,15 @@ tags:
     "PostgreSQL",
     "ISO 27001",
   ]
+stack:
+  - { name: "SonarQube", does: "The self-hosted SonarQube Server under test." }
+  - { name: "AKS", does: "Runs SonarQube with persistent volumes on Premium SSD v2." }
+  - { name: "Helm", does: "Installs and configures SonarQube in a repeatable way." }
+  - { name: "Terraform", does: "The private network, cluster and database, rebuilt quickly after a disaster." }
+  - { name: "Entra ID SSO", does: "Single sign-on and the RBAC groups for teams." }
+  - { name: "Gateway API", does: "Envoy Gateway and an HTTPRoute in front of SonarQube." }
+  - { name: "PostgreSQL", does: "The database, reached over Private Link." }
+  - { name: "ISO 27001", does: "The access model and documentation follow its controls." }
 role: "DevSecOps Engineer"
 year: 2026
 order: 1

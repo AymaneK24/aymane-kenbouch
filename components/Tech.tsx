@@ -1,13 +1,13 @@
-import { logoFor } from '@/lib/logos';
+import { logoFor, initials } from '@/lib/logos';
 import { asset } from '@/lib/base';
 
-// A technology chip: its logo when we have one, then its name.
-export default function Tech({ name, size = 'md' }: { name: string; size?: 'sm' | 'md' }) {
+// One tool on a project page: its logo (or initials), its name and what it did in this project.
+export default function Tool({ name, does }: { name: string; does?: string }) {
   const logo = logoFor(name);
   return (
-    <span className={`tech tech-${size}`}>
-      {logo ? <img className={logo.mono ? 'mono' : undefined} src={asset(logo.src)} alt="" loading="lazy" /> : <i aria-hidden="true">{'{ }'}</i>}
-      {name}
-    </span>
+    <div className="tool">
+      <span className="logo">{logo ? <img src={asset(logo.src)} alt="" loading="lazy" /> : initials(name)}</span>
+      <div><b>{name}</b>{does ? <span>{does}</span> : null}</div>
+    </div>
   );
 }

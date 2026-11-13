@@ -5,6 +5,13 @@ result: "13 free tools, live"
 categories: ["Security", "CI/CD", "Cloud"]
 tags:
   ["Next.js", "TypeScript", "GitHub Actions", "OPA", "Kubernetes", "Terraform"]
+stack:
+  - { name: "Next.js", does: "The site: checklists, generators and guides, exported as static pages." }
+  - { name: "TypeScript", does: "All the tools’ logic, type-checked." }
+  - { name: "GitHub Actions", does: "Builds and publishes the site to GitHub Pages." }
+  - { name: "OPA", does: "Policy examples and generators for Rego." }
+  - { name: "Kubernetes", does: "Security checklists and generated manifests." }
+  - { name: "Terraform", does: "Generated infrastructure snippets and guides." }
 role: "Creator, design to deployment"
 year: 2026
 order: 5

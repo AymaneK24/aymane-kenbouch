@@ -4,6 +4,12 @@ summary: "An Azure DevOps pipeline that signs in to Microsoft Entra ID as an app
 result: "Protected APIs scanned on every run, no human login"
 categories: ["Security", "CI/CD"]
 tags: ["OWASP ZAP", "Azure DevOps", "Entra ID", "OAuth 2.0", "OpenAPI", "DAST"]
+stack:
+  - { name: "OWASP ZAP", does: "The DAST scanner, run against the protected backend APIs." }
+  - { name: "Azure DevOps", does: "The pipeline that signs in, runs the scan and publishes the reports." }
+  - { name: "Entra ID", does: "Issues the token: the pipeline signs in as an app registration." }
+  - { name: "OAuth 2.0", does: "Client-credentials flow, so no human has to log in." }
+  - { name: "OpenAPI", does: "The swagger.json spec that ZAP uses as its scan plan." }
 role: "DevSecOps Engineer"
 year: 2026
 order: 2

@@ -2,7 +2,7 @@ import Link from 'next/link';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import Cover from '@/components/Cover';
-import Tech from '@/components/Tech';
+import Tool from '@/components/Tech';
 import { getProjects } from '@/lib/content';
 
 export const dynamicParams = false;
@@ -23,48 +23,47 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
   return (
     <>
       <div className="proj-head">
-        <div className="wrap">
-          <p className="crumbs"><Link href="/projects/">Projects</Link> / {p.categories.join(' · ')}</p>
+        <div className="wrap narrow">
+          <p className="crumbs"><Link href="/projects/">← All projects</Link></p>
+          <div className="meta"><span className="cats">{p.categories.join(' · ')}</span><span>{p.year}</span></div>
           <h1>{p.title}</h1>
           <p className="lede">{p.summary}</p>
           <dl className="factbar">
             <div><dt>Role</dt><dd>{p.role}</dd></div>
-            <div><dt>Year</dt><dd>{p.year || '—'}</dd></div>
-            <div><dt>Area</dt><dd>{p.categories.join(', ') || '—'}</dd></div>
             <div><dt>Result</dt><dd>{p.result || '—'}</dd></div>
+            <div><dt>Area</dt><dd>{p.categories.join(', ') || '—'}</dd></div>
           </dl>
-          <div className="stackbar">{p.tags.map((t) => <Tech key={t} name={t} />)}</div>
+          {p.demo || p.live || p.repo ? (
+            <div className="obs">
+              {p.demo ? <Link className="ob accent" href={p.demo}>Open the live demo →</Link> : null}
+              {p.live ? <a className="ob fill" href={p.live} target="_blank" rel="noopener noreferrer">Visit the site ↗</a> : null}
+              {p.repo ? <a className="ob" href={p.repo} target="_blank" rel="noopener noreferrer">Source code ↗</a> : null}
+            </div>
+          ) : null}
         </div>
       </div>
-      <div className="wrap">
-        <div className="cols">
-          <div>
-            <div className="hero-img"><Cover cover={p.cover} title={p.title} seedKey={p.slug} /></div>
-            <div className="prose" dangerouslySetInnerHTML={{ __html: p.html }} />
-            <nav className="pager" aria-label="More projects">
-              <Link href={`/projects/${prev.slug}/`}><small>Previous</small>{prev.title}</Link>
-              <Link className="nx" href={`/projects/${next.slug}/`}><small>Next</small>{next.title}</Link>
-            </nav>
+      <figure className="big-img">
+        <div className="frame"><Cover cover={p.cover} title={p.title} seedKey={p.slug} /></div>
+        {p.cover?.image ? <figcaption>How it fits together</figcaption> : null}
+      </figure>
+      <div className="wrap narrow">
+        {p.stack.length ? (
+          <section aria-labelledby="built-with">
+            <h2 className="h-sec" id="built-with">Built with</h2>
+            <div className="stack">{p.stack.map((t) => <Tool key={t.name} name={t.name} does={t.does} />)}</div>
+          </section>
+        ) : null}
+        <div className="prose" dangerouslySetInnerHTML={{ __html: p.html }} />
+        {p.demo ? (
+          <div className="demo-band" style={{ marginTop: 56 }}>
+            <div><h3>See it working</h3><p>A guided walk through the console with sample data: from the first alert to the root cause.</p></div>
+            <Link className="ob accent" href={p.demo}>Open the live demo →</Link>
           </div>
-          <aside className="aside">
-            {p.headings.length ? (
-              <div className="box toc"><h4>On this page</h4><ul>{p.headings.map((h) => <li key={h.id}><a href={`#${h.id}`}>{h.text}</a></li>)}</ul></div>
-            ) : null}
-            {p.live || p.repo ? (
-              <div className="box">
-                <h4>Links</h4>
-                <div className="obs">
-                  {p.live ? <a className="ob fill" href={p.live} target="_blank" rel="noopener noreferrer">Visit the site ↗</a> : null}
-                  {p.repo ? <a className="ob" href={p.repo} target="_blank" rel="noopener noreferrer">Source code ↗</a> : null}
-                </div>
-              </div>
-            ) : null}
-            <div className="box">
-              <h4>Other projects</h4>
-              <ul>{all.filter((x) => x.slug !== p.slug).slice(0, 5).map((x) => <li key={x.slug}><Link href={`/projects/${x.slug}/`}>{x.title}</Link></li>)}</ul>
-            </div>
-          </aside>
-        </div>
+        ) : null}
+        <nav className="pager" aria-label="More projects">
+          <Link href={`/projects/${prev.slug}/`}><small>Previous</small>{prev.title}</Link>
+          <Link className="nx" href={`/projects/${next.slug}/`}><small>Next</small>{next.title}</Link>
+        </nav>
       </div>
     </>
   );

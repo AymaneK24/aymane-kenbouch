@@ -11,7 +11,8 @@ export type Cover = { image?: string; alt?: string; sketch?: SketchSpec };
 export type Project = {
   slug: string; title: string; summary: string; result: string;
   categories: string[]; tags: string[]; role: string; year: string; order: number;
-  live: string; repo: string; cover: Cover; html: string; headings: Heading[];
+  live: string; repo: string; demo: string; cover: Cover; html: string; headings: Heading[];
+  stack: { name: string; does: string }[];
   kpis: { value: string; label: string }[]; isNew: boolean;
 };
 
@@ -49,6 +50,8 @@ export function getProjects(): Project[] {
       order: Number(data.order ?? 999),
       live: data.live || '',
       repo: data.repo || '',
+      demo: data.demo || '',
+      stack: data.stack || (data.tags || []).map((name: string) => ({ name, does: '' })),
       cover: data.cover || {},
       kpis: data.kpis || [],
       isNew: Boolean(data.new),
