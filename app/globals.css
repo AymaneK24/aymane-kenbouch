@@ -92,7 +92,22 @@ main { flex: 1; }
 .hero .lede { font-size: clamp(18px, 1.7vw, 21px); color: var(--muted); max-width: 46ch; margin: 0 auto 30px; line-height: 1.75; }
 .hero .obs { justify-content: center; }
 .hero .more { display: inline-flex; flex-direction: column; align-items: center; gap: 2px; margin-top: 18px; }
-.hero-motion { margin: clamp(20px, 4vw, 44px) auto 0; max-width: 1100px; }
+.products { padding-block: clamp(24px, 4vw, 48px) clamp(40px, 6vw, 72px); scroll-margin-top: 30px; }
+.product { display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); gap: clamp(28px, 4vw, 56px); align-items: center; background: var(--card); border: 1px solid var(--line); border-radius: 26px; padding: clamp(24px, 3.4vw, 44px); box-shadow: 0 30px 70px -50px rgba(60, 40, 20, .45); }
+.product-body { display: grid; gap: 18px; justify-items: start; }
+.product-id { display: flex; align-items: center; gap: 16px; }
+.product-logo { width: 64px; height: 64px; flex: none; border-radius: 15px; box-shadow: 0 10px 24px -12px rgba(21, 24, 31, .6); }
+.product h3 { font-family: var(--serif); font-weight: 500; font-size: clamp(32px, 3.4vw, 44px); line-height: 1.02; margin: 0 0 4px; }
+.product-kind { font-size: 14.5px; color: var(--accent); font-weight: 500; }
+.product-tag { font-family: var(--hand); font-size: 28px; color: #4b5650; margin: 0; transform: rotate(-1.5deg); }
+.product p { margin: 0; color: var(--muted); font-size: 17px; }
+.product .kpis { gap: 12px 34px; }
+.product .kpi b { font-size: 36px; }
+.product-shot { display: block; border-radius: 16px; overflow: hidden; border: 1px solid #ddd5c6; background: #ededf0; box-shadow: 0 26px 60px -36px rgba(40, 30, 20, .55); transition: transform .25s; }
+.product-shot:hover { transform: translateY(-3px); }
+.product-shot .bbar { display: flex; gap: 6px; padding: 9px 12px; background: #f7f5f1; border-bottom: 1px solid #e3ded3; }
+.product-shot .bbar i { width: 9px; height: 9px; border-radius: 50%; background: #d8d2c6; }
+.product-shot img { display: block; width: 100%; height: auto; }
 
 /* home: chapters (Build / Secure / Run / Automate), each with its animated scene */
 .chapter { padding-block: clamp(48px, 7vw, 96px) clamp(24px, 4vw, 48px); border-top: 1px solid var(--line); scroll-margin-top: 30px; }
@@ -302,6 +317,7 @@ svg.sketch .boxfill { fill: #fffdf8; }
   .cols { grid-template-columns: minmax(0, 1fr); }
   .aside { position: static; }
   .ch-text { grid-template-columns: minmax(0, 1fr); }
+  .product { grid-template-columns: minmax(0, 1fr); }
   .item { grid-template-columns: minmax(0, 1fr); }
   .item .frame { order: -1; }
   .stack { grid-template-columns: repeat(2, minmax(0, 1fr)); }
