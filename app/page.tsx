@@ -3,7 +3,7 @@ import { PROFILE, INTRO, PILLARS } from '@/content/site';
 import { getProjects } from '@/lib/content';
 import { asset } from '@/lib/base';
 import Cover from '@/components/Cover';
-import Crayon, { type Scene } from '@/components/Crayon';
+import Motion from '@/components/Motion';
 import Dots from '@/components/Dots';
 
 export default function Home() {
@@ -14,26 +14,28 @@ export default function Home() {
     <>
       <Dots ids={['top', ...PILLARS.map((p) => p.id), 'work']} />
       <section className="hero wrap" id="top">
-        <Crayon scene="hero" />
         <h1 className="rise">I build cloud platforms that <em>ship safely</em> and explain their own failures.</h1>
         <p className="lede rise d1">{INTRO}</p>
         <div className="obs rise d2">
           <Link className="ob fill" href="/projects/">See my projects</Link>
           <a className="ob" href={asset(PROFILE.resume)} download>Download resume</a>
         </div>
+        <div className="hero-motion rise d3"><Motion scene={0} /></div>
         <a className="more" href="#build">See how I work<span aria-hidden="true">↓</span></a>
       </section>
 
       <div className="wrap">
-        {PILLARS.map((p) => (
+        {PILLARS.map((p, i) => (
           <section key={p.id} id={p.id} className="chapter">
-            <div>
+            <div className="ch-text">
               <h2>{p.short}</h2>
-              <p><b>{p.title}.</b> {p.text}</p>
-              <p className="tools">{p.tools.join(' · ')}</p>
-              <span className="hand">{p.note}</span>
+              <div>
+                <p><b>{p.title}.</b> {p.text}</p>
+                <p className="tools">{p.tools.join(' · ')}</p>
+                <span className="hand">{p.note}</span>
+              </div>
             </div>
-            <div className="art"><Crayon scene={p.id as Scene} /></div>
+            <Motion scene={(i + 1) as 1 | 2 | 3 | 4} />
           </section>
         ))}
       </div>
@@ -71,7 +73,6 @@ export default function Home() {
       </section>
 
       <section className="cta wrap">
-        <Crayon scene="cta" />
         <h2>Let’s build something reliable.</h2>
         <p>Open to DevSecOps, SRE and cloud engineering roles, remote or on site.</p>
         <div className="obs"><Link className="ob fill" href="/contact/">Get in touch</Link><a className="ob" href={asset(PROFILE.resume)} download>Download resume</a></div>
