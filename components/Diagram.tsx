@@ -23,7 +23,7 @@ export default function Diagram({ spec, label }: { spec: DiagramSpec; label: str
           <marker id="tip" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 10 5 0 10z" /></marker>
         </defs>
         {spec.frames?.map((f) => (
-          <g key={f.label}><rect className="frame" x={f.x} y={f.y} width={f.w} height={f.h} /><text className="sub" x={f.x + 18} y={f.y + 22}>{f.label}</text></g>
+          <g key={f.label}><rect className="frame" rx={14} x={f.x} y={f.y} width={f.w} height={f.h} /><text className="sub" x={f.x + 18} y={f.y + 22}>{f.label}</text></g>
         ))}
         {spec.edges.map((e, i) => {
           const p = route(e, spec);
@@ -40,7 +40,7 @@ export default function Diagram({ spec, label }: { spec: DiagramSpec; label: str
           const top = y + NODE_H / 2 + 6 - lines * 9;
           return (
             <g key={n.id}>
-              <rect className={n.main ? 'main' : undefined} x={x} y={y} width={spec.w} height={NODE_H} />
+              <rect className={n.main ? "main" : undefined} rx={10} x={x} y={y} width={spec.w} height={NODE_H} />
               <text className="title" x={x + 16} y={top}>{n.title}</text>
               {n.sub?.map((t, k) => <text key={t} className="sub" x={x + 16} y={top + 20 + k * 17}>{t}</text>)}
             </g>

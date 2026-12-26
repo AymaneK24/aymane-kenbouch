@@ -1,8 +1,9 @@
 import Link from 'next/link';
-import { PROFILE, RESULTS, STACK, EXPERIENCE, CERTS, EDUCATION } from '@/content/site';
+import { PROFILE, RESULTS, LAYERS, ALSO, EXPERIENCE, CERTS, EDUCATION } from '@/content/site';
 import { getProjects, getPosts, formatDate } from '@/lib/content';
 import { asset } from '@/lib/base';
 import Links from '@/components/Links';
+import Stack from '@/components/Stack';
 
 export default function Home() {
   const all = getProjects();
@@ -13,21 +14,20 @@ export default function Home() {
   };
   const rcc = get('root-cause-console'), aks = get('aks-hardening'), pipe = get('devsecops-pipeline');
   const sonar = get('sonar'), dast = get('dast');
+  const layers = LAYERS.map((l) => ({ ...l, links: l.see.map(get).map((p) => ({ href: `/projects/${p.slug}/`, label: p.title })) }));
   return (
     <>
       <div className="hero" id="top"><div className="wrap">
         <h1>{PROFILE.name}</h1>
-        <p className="title">{PROFILE.role}</p>
+        <p className="title">{PROFILE.role.replace(PROFILE.roleMark, '')}<span className="mark">{PROFILE.roleMark}</span></p>
         <p className="links">
           <a className="button" href={`mailto:${PROFILE.email}`}>Email me</a>
-          <a href={PROFILE.github}>View my GitHub</a>
-          <a href={asset(PROFILE.resume)}>Read my resume (PDF)</a>
+          <a className="button quiet" href={PROFILE.github}>View my GitHub</a>
+          <a className="button quiet" href={asset(PROFILE.resume)}>Read my resume (PDF)</a>
         </p>
       </div></div>
 
-      <div className="wrap home">
-
-      <section aria-label="Results">
+      <section className="wrap" aria-label="Results">
         <dl className="results">
           {RESULTS.map((r) => (
             <div key={r.figure}>
@@ -38,11 +38,21 @@ export default function Home() {
         </dl>
       </section>
 
-      <section id="projects">
+      <section className="wrap" id="stack">
+        <div className="panel">
+          <div className="panel-head">
+            <h2 className="big">Core stack</h2>
+            <p>Pick a layer to see the tools and the work behind it. {ALSO}</p>
+          </div>
+          <Stack layers={layers} />
+        </div>
+      </section>
+
+      <section className="band" id="projects"><div className="wrap">
         <h2 className="big">Projects</h2>
 
-        <article className="lead">
-          <div className="lead-text">
+        <article className="split even">
+          <div>
             <h3>{rcc.title}</h3>
             <p className="mono">{rcc.name}</p>
             <p>{rcc.summary}</p>
@@ -123,9 +133,9 @@ export default function Home() {
             {['skeptic', 'ai-tests'].map(get).map((p) => <li key={p.slug}><Link href={`/projects/${p.slug}/`}>{p.title}</Link>. {p.summary}</li>)}
           </ul>
         </article>
-      </section>
+      </div></section>
 
-      <section id="experience">
+      <section className="wrap" id="experience">
         <h2 className="big">Experience</h2>
         {EXPERIENCE.map((j) => (
           <article key={j.company} className="job">
@@ -138,7 +148,7 @@ export default function Home() {
         ))}
       </section>
 
-      <section id="blog">
+      <section className="wrap" id="blog">
         <h2 className="big">Blog</h2>
         <ul className="index">
           {getPosts().map((p) => (
@@ -151,21 +161,18 @@ export default function Home() {
         </ul>
       </section>
 
-      <section className="back">
-        <div>
-          <h2>Core stack</h2>
-          <dl className="stack">{STACK.map((s) => <div key={s.area}><dt>{s.area}</dt><dd>{s.tools}</dd></div>)}</dl>
-        </div>
+      <section className="wrap back">
         <div>
           <h2>Certifications</h2>
           <ul className="plain">
             {CERTS.map((c) => <li key={c.name}>{c.issuer} {c.name}<br /><a href={c.verify}>Verify with {c.issuer === 'Microsoft' ? 'Microsoft' : 'Credly'}<span className="sr">: {c.issuer} {c.name}</span></a></li>)}
           </ul>
+        </div>
+        <div>
           <h2>Education</h2>
           <ul className="plain">{EDUCATION.map((e) => <li key={e.title}><b>{e.title}</b><br />{e.detail}</li>)}</ul>
         </div>
       </section>
-      </div>
     </>
   );
 }

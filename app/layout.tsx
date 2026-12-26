@@ -1,8 +1,8 @@
 import type { Metadata, Viewport } from 'next';
-import '@fontsource/archivo/latin-400.css';
-import '@fontsource/archivo/latin-400-italic.css';
-import '@fontsource/archivo/latin-600.css';
-import '@fontsource/archivo/latin-700.css';
+import '@fontsource/hanken-grotesk/latin-400.css';
+import '@fontsource/hanken-grotesk/latin-400-italic.css';
+import '@fontsource/hanken-grotesk/latin-500.css';
+import '@fontsource/hanken-grotesk/latin-600.css';
 import '@fontsource/ibm-plex-mono/latin-400.css';
 import '@fontsource/ibm-plex-mono/latin-500.css';
 import './globals.css';
@@ -16,7 +16,7 @@ export const metadata: Metadata = {
   description: PROFILE.description,
   openGraph: { title, description: PROFILE.description, type: 'website' },
 };
-export const viewport: Viewport = { width: 'device-width', initialScale: 1, themeColor: '#bab9cb' };
+export const viewport: Viewport = { width: 'device-width', initialScale: 1, themeColor: '#ffffff' };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

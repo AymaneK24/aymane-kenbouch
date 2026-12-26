@@ -3,6 +3,7 @@
 export const PROFILE = {
   name: 'Aymane Kenbouch',
   role: 'DevSecOps and cloud security hardening',
+  roleMark: 'cloud security hardening', // the part of the role with the yellow marker
   description: 'DevSecOps engineer. Case studies on Kubernetes hardening, security pipelines and incident investigation, with the trade-offs and what broke.',
   location: 'Morocco. Open to remote work and relocation.',
   email: 'aymanekenbouch@gmail.com',
@@ -19,15 +20,18 @@ export const RESULTS: { figure: string; text: string; link?: { href: string; lab
   { figure: '77% less', text: 'Manual QA effort at CEGEDIM, after I built a service that writes test cases from Jira stories.', link: { href: '/projects/ai-tests/', label: 'Read the case study' } },
 ];
 
-export const STACK: { area: string; tools: string }[] = [
-  { area: 'Pipelines', tools: 'GitHub Actions, GitLab CI, Azure DevOps, Jenkins, Argo CD' },
-  { area: 'Scanning', tools: 'SonarQube, Trivy, OWASP ZAP, OWASP Dependency-Check, OPA' },
-  { area: 'Kubernetes', tools: 'AKS, Helm, Gateway API, NetworkPolicy, CIS Benchmark' },
-  { area: 'Cloud and IaC', tools: 'Azure, AWS, Terraform, Ansible' },
-  { area: 'Identity', tools: 'Entra ID, workload identity federation, HashiCorp Vault, RBAC' },
-  { area: 'Observability', tools: 'Prometheus, Grafana, Loki' },
-  { area: 'Code', tools: 'Python, FastAPI, Bash, PowerShell, PostgreSQL' },
+/* The interactive stack on the home page, top layer first. `see` lists project file names. */
+export type Layer = { name: string; how: string; tools: string; see: string[] };
+export const LAYERS: Layer[] = [
+  { name: 'Detection', how: 'Metrics, logs and alerts that say what broke and why.', tools: 'Prometheus, Grafana, Loki', see: ['root-cause-console'] },
+  { name: 'Application', how: 'Dynamic scans that sign in first, so they reach the APIs behind the login page.', tools: 'OWASP ZAP, OpenAPI, OAuth 2.0', see: ['dast'] },
+  { name: 'Code and pipeline', how: 'Static analysis and dependency scanning, with a quality gate on pull requests.', tools: 'SonarQube, Trivy, OWASP Dependency-Check, GitHub Actions, GitLab CI, Azure DevOps, Jenkins', see: ['sonar', 'devsecops-pipeline'] },
+  { name: 'Containers', how: 'Small images that run without root, checked against written policy.', tools: 'Docker, OPA, Conftest, Trivy', see: ['aks-hardening'] },
+  { name: 'Kubernetes', how: 'CIS Benchmark hardening, dropped capabilities, and network policies that allow only the traffic an app needs.', tools: 'AKS, Helm, Argo CD, Gateway API', see: ['aks-hardening'] },
+  { name: 'Identity and secrets', how: 'Pipelines that reach the cloud without a stored key, single sign-on, and access by role.', tools: 'Entra ID, workload identity federation, HashiCorp Vault, RBAC', see: ['sonar'] },
+  { name: 'Cloud', how: 'Private networking, written as code so it can be reviewed and rebuilt.', tools: 'Azure, AWS, Terraform, Ansible', see: ['sonar'] },
 ];
+export const ALSO = 'I write Python, Bash and PowerShell, and run Linux servers and PostgreSQL.';
 
 export const EXPERIENCE: { company: string; roles: { title: string; dates: string }[]; points: string[] }[] = [
   {
