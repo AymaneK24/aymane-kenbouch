@@ -78,7 +78,7 @@ Put the file in `public/images/blog/` and write:
 | Experience, certifications, education | `EXPERIENCE`, `CERTS`, `EDUCATION` in `content/site.ts` |
 | The project showcase on the home page | `app/page.tsx` |
 | Project title and product | `title:` is the discipline, `name:` the product or platform |
-| Project status | `status:` in the project's front matter. A status that starts with "Live" shows in burgundy |
+| Project status | `status:` in the project's front matter. A status that starts with "Live" shows on yellow |
 | Unfinished work | Start a list item with `[planned]` to show a Planned label |
 | Architecture diagrams | `lib/diagrams.ts`, one entry per project file name |
 | Resume | Edit the text in `resume/build.py` and run it. It writes the English and French PDFs in `public/resume/`, which the Resume popup links to |
