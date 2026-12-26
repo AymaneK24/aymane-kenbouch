@@ -16,11 +16,11 @@ export const metadata: Metadata = {
   description: PROFILE.description,
   openGraph: { title, description: PROFILE.description, type: 'website' },
 };
-export const viewport: Viewport = { width: 'device-width', initialScale: 1, themeColor: '#f5f5f3' };
+export const viewport: Viewport = { width: 'device-width', initialScale: 1, themeColor: '#bab9cb' };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" data-scroll-behavior="smooth">
       <body>
         <a className="skip" href="#main">Skip to content</a>
         <Header />

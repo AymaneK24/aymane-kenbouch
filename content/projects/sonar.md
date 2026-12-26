@@ -1,5 +1,6 @@
 ---
-title: "Self-hosted SonarQube on AKS"
+title: "Static application security testing"
+name: "SonarQube on Azure (AKS)"
 summary: "A proof of concept for running SonarQube Server at enterprise scale: private networking, single sign-on, access by role, a costed Azure architecture and a pull-request quality gate."
 tags:
   [

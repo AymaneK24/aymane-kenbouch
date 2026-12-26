@@ -1,6 +1,7 @@
 ---
-title: "Root Cause Console"
-summary: "An open-source tool that investigates production incidents on your own servers. It reads metrics, logs and cluster state with read-only access, runs its own queries, and reports the cause with the evidence behind it. A person applies the fix."
+title: "Site reliability engineering with AI"
+name: "Root Cause Console"
+summary: "Root Cause Console is an open-source tool that investigates production incidents on your own servers. It reads metrics, logs and cluster state with read-only access, runs its own queries, and reports the cause with the evidence behind it. A person applies the fix."
 tags: ["Python", "FastAPI", "PostgreSQL", "Prometheus", "Grafana Loki", "Kubernetes", "Claude", "Docker"]
 stack:
   - { name: "Python", does: "The whole engine: polling loops, detection rules, the investigation runner and its read-only tools." }

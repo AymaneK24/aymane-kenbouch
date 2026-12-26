@@ -77,7 +77,8 @@ Put the file in `public/images/blog/` and write:
 | Results, core stack | `RESULTS`, `STACK` in `content/site.ts` |
 | Experience, certifications, education | `EXPERIENCE`, `CERTS`, `EDUCATION` in `content/site.ts` |
 | The project showcase on the home page | `app/page.tsx` |
-| Project status | `status:` in the project's front matter. A status that starts with "Live" shows in the accent colour |
+| Project title and product | `title:` is the discipline, `name:` the product or platform |
+| Project status | `status:` in the project's front matter. A status that starts with "Live" shows in bold |
 | Unfinished work | Start a list item with `[planned]` to show a Planned label |
 | Architecture diagrams | `lib/diagrams.ts`, one entry per project file name |
 | Resume | `public/resume/Aymane-Kenbouch-Resume.pdf` |

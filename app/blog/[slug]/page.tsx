@@ -30,7 +30,7 @@ export default async function Post({ params }: { params: Promise<{ slug: string 
         </nav>
         <div>
           <div className="prose" dangerouslySetInnerHTML={{ __html: p.html }} />
-          <p className="next"><Link href="/blog/">See all posts</Link></p>
+          <p className="next"><Link href="/#blog">See all posts</Link></p>
         </div>
       </div>
       <CopyCode />

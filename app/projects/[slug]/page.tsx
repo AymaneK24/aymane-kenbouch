@@ -26,6 +26,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
   return (
     <article className="wrap page">
       <h1>{p.title}</h1>
+      <p className="product">{p.name}</p>
       <p className="lede">{p.summary}</p>
       <dl className="facts strip">
         <div><dt>Status</dt><dd className={p.status.startsWith('Live') ? 'live' : undefined}>{p.status}</dd></div>
@@ -51,7 +52,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
               <tbody>{p.stack.map((t) => <tr key={t.name}><th scope="row">{t.name}</th><td>{t.does}</td></tr>)}</tbody>
             </table>
           </section>
-          <p className="next"><Link href={`/projects/${next.slug}/`}>Read the next case study: {next.title}</Link></p>
+          <p className="next links"><Link href={`/projects/${next.slug}/`}>Read the next case study: {next.title}</Link><Link href="/#projects">See all projects</Link></p>
         </div>
       </div>
       <CopyCode />

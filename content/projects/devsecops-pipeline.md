@@ -1,5 +1,6 @@
 ---
 title: "DevSecOps pipeline"
+name: "Jenkins on AWS"
 summary: "A Jenkins pipeline on AWS that scans a web application’s code, dependencies and container image, deploys it, and monitors the servers with Prometheus and Grafana."
 tags:
   [

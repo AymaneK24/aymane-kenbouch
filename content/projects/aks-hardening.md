@@ -1,5 +1,6 @@
 ---
-title: "Hardened Kubernetes on AKS"
+title: "Kubernetes security hardening"
+name: "Three-tier app on Azure (AKS)"
 summary: "A React, Node.js and MongoDB application on Azure Kubernetes Service, hardened at the image, pod, network and edge, and migrated from Ingress NGINX to the Gateway API."
 tags: ["AKS", "Gateway API", "Azure DevOps", "NetworkPolicy", "OPA / Rego", "cert-manager", "Terraform"]
 stack:

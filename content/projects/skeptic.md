@@ -1,6 +1,7 @@
 ---
-title: "Skeptic"
-summary: "A free website with 13 tools for securing pipelines, containers and cloud accounts. It generates pipelines and policies you can use, and needs no sign-up."
+title: "Zero Trust tooling"
+name: "Skeptic"
+summary: "Skeptic is a free website with 13 tools for securing pipelines, containers and cloud accounts. It generates pipelines and policies you can use, and needs no sign-up."
 tags:
   ["Next.js", "TypeScript", "GitHub Actions", "OPA", "Kubernetes", "Terraform"]
 stack:

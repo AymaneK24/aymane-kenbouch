@@ -13,7 +13,7 @@ export default function Projects() {
           <li key={p.slug}>
             <h2><Link href={`/projects/${p.slug}/`}>{p.title}</Link></h2>
             <p>{p.summary}</p>
-            <p className="mono">{p.year}<br /><span className={p.status.startsWith('Live') ? 'live' : undefined}>{p.status}</span></p>
+            <p className="mono">{p.name}<br />{p.year}<br /><span className={p.status.startsWith('Live') ? 'live' : undefined}>{p.status}</span></p>
           </li>
         ))}
       </ul>

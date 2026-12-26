@@ -8,7 +8,7 @@ import { renderMarkdown, type Heading } from './markdown';
 export type Cover = { image?: string; alt?: string };
 
 export type Project = {
-  slug: string; title: string; summary: string;
+  slug: string; title: string; name: string; summary: string;
   tags: string[]; status: string; role: string; year: string; order: number;
   live: string; repo: string; demo: string; cover: Cover; html: string; headings: Heading[];
   stack: { name: string; does: string }[];
@@ -39,6 +39,7 @@ export function getProjects(): Project[] {
     return {
       slug: f.replace(/\.md$/, ''),
       title: data.title || 'Untitled project',
+      name: data.name || '',
       summary: data.summary || '',
       tags: data.tags || [],
       status: data.status || '',

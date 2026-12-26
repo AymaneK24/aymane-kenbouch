@@ -9,7 +9,7 @@ export default function Links({ p, caseStudy }: { p: Project; caseStudy?: boolea
     <p className="links">
       {caseStudy ? <Link href={`/projects/${p.slug}/`}>Read the case study</Link> : null}
       {p.live ? <a href={p.live}>Open {host}</a> : null}
-      {p.demo ? <a href={p.demo}>Try the demo</a> : null}
+      {p.demo && !caseStudy ? <a href={p.demo}>Try the demo</a> : null}
       {p.repo ? <a href={p.repo}>View source on GitHub</a> : null}
     </p>
   );

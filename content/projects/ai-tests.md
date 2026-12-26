@@ -1,5 +1,6 @@
 ---
-title: "Test cases from Jira stories"
+title: "Test automation with AI"
+name: "Jira, Xray and GitLab CI"
 summary: "A Python service that reads user stories from Jira, writes test cases with an LLM, checks them against quality rules and publishes them to Xray."
 tags: ["Python", "LLM", "GitLab CI/CD", "Jira", "Xray", "Prompt engineering"]
 stack:

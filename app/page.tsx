@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { PROFILE, RESULTS, STACK, EXPERIENCE, CERTS, EDUCATION } from '@/content/site';
-import { getProjects } from '@/lib/content';
+import { getProjects, getPosts, formatDate } from '@/lib/content';
 import { asset } from '@/lib/base';
 import Links from '@/components/Links';
 
@@ -14,8 +14,8 @@ export default function Home() {
   const rcc = get('root-cause-console'), aks = get('aks-hardening'), pipe = get('devsecops-pipeline');
   const sonar = get('sonar'), dast = get('dast');
   return (
-    <div className="wrap">
-      <div className="hero">
+    <>
+      <div className="hero" id="top"><div className="wrap">
         <h1>{PROFILE.name}</h1>
         <p className="title">{PROFILE.role}</p>
         <p className="links">
@@ -23,7 +23,9 @@ export default function Home() {
           <a href={PROFILE.github}>View my GitHub</a>
           <a href={asset(PROFILE.resume)}>Read my resume (PDF)</a>
         </p>
-      </div>
+      </div></div>
+
+      <div className="wrap home">
 
       <section aria-label="Results">
         <dl className="results">
@@ -42,6 +44,7 @@ export default function Home() {
         <article className="lead">
           <div className="lead-text">
             <h3>{rcc.title}</h3>
+            <p className="mono">{rcc.name}</p>
             <p>{rcc.summary}</p>
             <Links p={rcc} caseStudy />
           </div>
@@ -51,15 +54,12 @@ export default function Home() {
             <div><dt>Tests</dt><dd>302, on SQLite and PostgreSQL</dd></div>
             <div><dt>Release</dt><dd>Blocked by any fixable high or critical finding</dd></div>
           </dl>
-          <figure>
-            <img src={asset('/images/projects/root-cause-console/overview.jpg')} width={1600} height={1111} alt="Root Cause Console overview: five alerts firing, one target down, seven Kubernetes workloads failing, with the latest cluster warnings" />
-            <figcaption>The overview screen, with sample data</figcaption>
-          </figure>
         </article>
 
         <article className="split">
           <div>
             <h3>{aks.title}</h3>
+            <p className="mono">{aks.name}</p>
             <p>A React, Node.js and MongoDB application where the web and API containers run without root, only the API can reach the database, and HTTPS goes through the Gateway API instead of the retired Ingress NGINX.</p>
             <Links p={aks} caseStudy />
           </div>
@@ -76,6 +76,7 @@ export default function Home() {
 
         <article>
           <h3>{pipe.title}</h3>
+            <p className="mono">{pipe.name}</p>
           <p>A Jenkins pipeline on AWS. It found 7 high-severity vulnerabilities in the base image that code analysis can’t see. It reports findings and doesn’t block the deployment yet; the case study says what I would change.</p>
           <ol className="stages" aria-label="Pipeline stages">
             {['SonarQube', 'Dependency-Check', 'Trivy, source', 'Docker build', 'Trivy, image', 'Deploy', 'Prometheus'].map((x) => <li key={x}>{x}</li>)}
@@ -86,6 +87,7 @@ export default function Home() {
         <article className="split even">
           <div>
             <h3>{sonar.title}</h3>
+            <p className="mono">{sonar.name}</p>
             <p>Private networking, single sign-on and access by role, described in Terraform and Helm so it can be rebuilt. I priced every Azure resource it needs. The database is the main fixed cost.</p>
             <Links p={sonar} caseStudy />
           </div>
@@ -102,6 +104,7 @@ export default function Home() {
         <article className="split even">
           <div>
             <h3>{dast.title}</h3>
+            <p className="mono">{dast.name}</p>
             <p>Scanners stop at the login page. This pipeline signs in to Entra ID as an application, then tests every endpoint in the OpenAPI file.</p>
             <Links p={dast} caseStudy />
           </div>
@@ -135,6 +138,19 @@ export default function Home() {
         ))}
       </section>
 
+      <section id="blog">
+        <h2 className="big">Blog</h2>
+        <ul className="index">
+          {getPosts().map((p) => (
+            <li key={p.slug}>
+              <h3><Link href={`/blog/${p.slug}/`}>{p.title}</Link></h3>
+              <p>{p.excerpt}</p>
+              <p className="mono">{formatDate(p.date)}<br />{p.minutes} minute read</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+
       <section className="back">
         <div>
           <h2>Core stack</h2>
@@ -149,6 +165,7 @@ export default function Home() {
           <ul className="plain">{EDUCATION.map((e) => <li key={e.title}><b>{e.title}</b><br />{e.detail}</li>)}</ul>
         </div>
       </section>
-    </div>
+      </div>
+    </>
   );
 }
