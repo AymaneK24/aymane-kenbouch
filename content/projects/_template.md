@@ -7,6 +7,7 @@
 title: "My project title"
 summary: "One sentence that says what you built. Shown in the project list and under the title."
 tags: ["GitHub Actions", "Trivy", "Kubernetes"]   # the first 6 show in the project list
+status: "Proof of concept"   # starts with "Live" when it is running
 role: "DevSecOps Engineer"
 year: 2026
 order: 20          # position on the Projects page (smaller = first)
@@ -27,6 +28,14 @@ What was wrong or missing before you started? One or two short paragraphs.
 - First thing you did
 - Second thing you did
 - Third thing you did
+
+## Trade-offs
+
+What you gave up, and why.
+
+## What broke
+
+What failed, the cause, and the fix.
 
 ## The result
 
@@ -53,3 +62,7 @@ kubectl get pods -n production
 
 Images: put them in public/images/ and write:
 ![What the image shows](/images/projects/my-diagram.png "Optional caption under the image")
+
+## What's next
+
+- [planned] Something you haven't built yet. The label shows on the page.

@@ -10,6 +10,7 @@ stack:
   - { name: "OPA", does: "Policy examples and generators for Rego." }
   - { name: "Kubernetes", does: "Security checklists and generated manifests." }
   - { name: "Terraform", does: "Generated infrastructure snippets and guides." }
+status: "Live, public source"
 role: "Creator, design to deployment"
 year: 2026
 order: 5
@@ -115,4 +116,6 @@ The home page opens with a small threat dashboard built from public sources: CVE
 
 ## What's next
 
-The sidebar already lists the next tools: a file checker for pipelines and Dockerfiles, a cloud cost calculator, and a page of certifications and free learning resources. Visitors can also suggest a tool from the site.
+- [planned] A checker for pipeline files and Dockerfiles.
+- [planned] A cloud cost calculator.
+- [planned] A page of certifications and free learning resources.

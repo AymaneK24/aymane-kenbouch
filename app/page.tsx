@@ -1,97 +1,154 @@
 import Link from 'next/link';
-import { PROFILE, LAYERS, ALSO, EXPERIENCE, CERTS, EDUCATION } from '@/content/site';
+import { PROFILE, RESULTS, STACK, EXPERIENCE, CERTS, EDUCATION } from '@/content/site';
 import { getProjects } from '@/lib/content';
 import { asset } from '@/lib/base';
-import ProjectList from '@/components/ProjectList';
-
-const FLAGSHIP = 'root-cause-console';
+import Links from '@/components/Links';
 
 export default function Home() {
-  const projects = getProjects();
-  const flagship = projects.find((p) => p.slug === FLAGSHIP);
-  const title = (slug: string) => projects.find((p) => p.slug === slug)?.title;
+  const all = getProjects();
+  const get = (slug: string) => {
+    const p = all.find((x) => x.slug === slug);
+    if (!p) throw new Error(`The home page shows a project that doesn't exist: ${slug}`);
+    return p;
+  };
+  const rcc = get('root-cause-console'), aks = get('aks-hardening'), pipe = get('devsecops-pipeline');
+  const sonar = get('sonar'), dast = get('dast');
   return (
-    <>
+    <div className="wrap">
       <div className="hero">
-        <div className="wrap">
-          <div className="hero-text">
-            <h1><b>{PROFILE.name}</b> {PROFILE.role}</h1>
-            <p>{PROFILE.intro}</p>
-            <p>{PROFILE.looking}</p>
-            <p className="actions">
-              <a className="button" href={`mailto:${PROFILE.email}`}>Email me</a>
-              <a href={asset(PROFILE.resume)}>Resume (PDF)</a>
-              <a href={PROFILE.linkedin}>LinkedIn</a>
-              <a href={PROFILE.github}>GitHub</a>
-            </p>
-          </div>
-          <img src={asset(PROFILE.photo)} width={640} height={640} alt={`Portrait of ${PROFILE.name}`} />
-        </div>
+        <h1>{PROFILE.name}</h1>
+        <p className="title">{PROFILE.role}</p>
+        <p className="links">
+          <a className="button" href={`mailto:${PROFILE.email}`}>Email me</a>
+          <a href={PROFILE.github}>View my GitHub</a>
+          <a href={asset(PROFILE.resume)}>Read my resume (PDF)</a>
+        </p>
       </div>
 
-      <section className="wrap sec">
-        <h2>What I harden</h2>
-        <div>
-          <table className="layers">
-            <thead><tr><th scope="col">Layer</th><th scope="col">What I do</th><th scope="col">Case studies</th></tr></thead>
-            <tbody>
-              {LAYERS.map((l) => (
-                <tr key={l.layer}>
-                  <th scope="row">{l.layer}</th>
-                  <td>{l.how}<span className="muted">{l.tools}</span></td>
-                  <td>{l.see.filter(title).map((s) => <Link key={s} href={`/projects/${s}/`}>{title(s)}</Link>)}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-          <p>{ALSO}</p>
-        </div>
-      </section>
-
-      <section className="wrap sec" id="experience">
-        <h2>Experience</h2>
-        <div className="jobs">
-          {EXPERIENCE.map((j) => (
-            <article key={j.company}>
-              <h3>{j.company}</h3>
-              {j.roles.map((r) => <p key={r.title} className="role"><b>{r.title}</b><span>{r.dates}</span></p>)}
-              <ul>{j.points.map((x) => <li key={x}>{x}</li>)}</ul>
-            </article>
+      <section aria-label="Results">
+        <dl className="results">
+          {RESULTS.map((r) => (
+            <div key={r.figure}>
+              <dt>{r.figure}</dt>
+              <dd>{r.text} {r.link ? <Link href={r.link.href}>{r.link.label}</Link> : null}</dd>
+            </div>
           ))}
-        </div>
-      </section>
-
-      <section className="wrap sec" id="projects">
-        <h2>Projects</h2>
-        <div>
-          {flagship ? (
-            <article className="flagship">
-              <h3><Link href={`/projects/${flagship.slug}/`}>{flagship.title}</Link></h3>
-              <p>{flagship.summary}</p>
-              <p className="muted">{flagship.year}. {flagship.tags.slice(0, 6).join(', ')}.</p>
-              <figure>
-                <img src={asset('/images/projects/root-cause-console/overview.jpg')} width={1600} height={1111} loading="lazy" alt="Root Cause Console overview: five alerts firing, one target down, seven Kubernetes workloads failing, with the latest cluster warnings" />
-                <figcaption>The overview screen, with sample data. <Link href={flagship.demo}>Try the interactive demo</Link></figcaption>
-              </figure>
-            </article>
-          ) : null}
-          <ProjectList projects={projects.filter((p) => p.slug !== FLAGSHIP)} />
-        </div>
-      </section>
-
-      <section className="wrap sec">
-        <h2>Certifications</h2>
-        <ul className="plain rows">
-          {CERTS.map((c) => <li key={c.name}><b>{c.issuer}</b><span>{c.name}</span><a href={c.verify} aria-label={`Verify ${c.issuer} ${c.name}`}>Verify</a></li>)}
-        </ul>
-      </section>
-
-      <section className="wrap sec">
-        <h2>Education</h2>
-        <dl className="edu">
-          {EDUCATION.map((e) => <div key={e.title}><dt>{e.title}</dt><dd>{e.detail}</dd></div>)}
         </dl>
       </section>
-    </>
+
+      <section id="projects">
+        <h2 className="big">Projects</h2>
+
+        <article className="lead">
+          <div className="lead-text">
+            <h3>{rcc.title}</h3>
+            <p>{rcc.summary}</p>
+            <Links p={rcc} caseStudy />
+          </div>
+          <dl className="facts">
+            <div><dt>Status</dt><dd className="live">Live</dd></div>
+            <div><dt>License</dt><dd>Apache 2.0</dd></div>
+            <div><dt>Tests</dt><dd>302, on SQLite and PostgreSQL</dd></div>
+            <div><dt>Release</dt><dd>Blocked by any fixable high or critical finding</dd></div>
+          </dl>
+          <figure>
+            <img src={asset('/images/projects/root-cause-console/overview.jpg')} width={1600} height={1111} alt="Root Cause Console overview: five alerts firing, one target down, seven Kubernetes workloads failing, with the latest cluster warnings" />
+            <figcaption>The overview screen, with sample data</figcaption>
+          </figure>
+        </article>
+
+        <article className="split">
+          <div>
+            <h3>{aks.title}</h3>
+            <p>A React, Node.js and MongoDB application where the web and API containers run without root, only the API can reach the database, and HTTPS goes through the Gateway API instead of the retired Ingress NGINX.</p>
+            <Links p={aks} caseStudy />
+          </div>
+          <div className="sample">
+            <p>From the backend Deployment</p>
+            <pre><code>{`securityContext:
+  allowPrivilegeEscalation: false
+  privileged: false
+  readOnlyRootFilesystem: true
+  capabilities:
+    drop: ["ALL"]`}</code></pre>
+          </div>
+        </article>
+
+        <article>
+          <h3>{pipe.title}</h3>
+          <p>A Jenkins pipeline on AWS. It found 7 high-severity vulnerabilities in the base image that code analysis can’t see. It reports findings and doesn’t block the deployment yet; the case study says what I would change.</p>
+          <ol className="stages" aria-label="Pipeline stages">
+            {['SonarQube', 'Dependency-Check', 'Trivy, source', 'Docker build', 'Trivy, image', 'Deploy', 'Prometheus'].map((x) => <li key={x}>{x}</li>)}
+          </ol>
+          <Links p={pipe} caseStudy />
+        </article>
+
+        <article className="split even">
+          <div>
+            <h3>{sonar.title}</h3>
+            <p>Private networking, single sign-on and access by role, described in Terraform and Helm so it can be rebuilt. I priced every Azure resource it needs. The database is the main fixed cost.</p>
+            <Links p={sonar} caseStudy />
+          </div>
+          <table>
+            <caption>PostgreSQL Flexible Server, D2ds_v5, per year</caption>
+            <tbody>
+              <tr><th scope="row">Pay as you go</th><td>$1,559</td></tr>
+              <tr><th scope="row">1-year reservation</th><td>$936</td></tr>
+              <tr><th scope="row">3-year reservation</th><td>$624</td></tr>
+            </tbody>
+          </table>
+        </article>
+
+        <article className="split even">
+          <div>
+            <h3>{dast.title}</h3>
+            <p>Scanners stop at the login page. This pipeline signs in to Entra ID as an application, then tests every endpoint in the OpenAPI file.</p>
+            <Links p={dast} caseStudy />
+          </div>
+          <table>
+            <caption>Scanning /api/dashboard</caption>
+            <tbody>
+              <tr><th scope="row">Without a token</th><td>Redirected to the login page</td></tr>
+              <tr><th scope="row">With a token</th><td>Reached. 2 medium, 5 low and 4 informational issue types across the app</td></tr>
+            </tbody>
+          </table>
+        </article>
+
+        <article className="small">
+          <h3>Smaller projects</h3>
+          <ul>
+            {['skeptic', 'ai-tests'].map(get).map((p) => <li key={p.slug}><Link href={`/projects/${p.slug}/`}>{p.title}</Link>. {p.summary}</li>)}
+          </ul>
+        </article>
+      </section>
+
+      <section id="experience">
+        <h2 className="big">Experience</h2>
+        {EXPERIENCE.map((j) => (
+          <article key={j.company} className="job">
+            <div>
+              <h3>{j.company}</h3>
+              {j.roles.map((r) => <p key={r.title}>{r.title}<span className="mono">{r.dates}</span></p>)}
+            </div>
+            <ul>{j.points.map((x) => <li key={x}>{x}</li>)}</ul>
+          </article>
+        ))}
+      </section>
+
+      <section className="back">
+        <div>
+          <h2>Core stack</h2>
+          <dl className="stack">{STACK.map((s) => <div key={s.area}><dt>{s.area}</dt><dd>{s.tools}</dd></div>)}</dl>
+        </div>
+        <div>
+          <h2>Certifications</h2>
+          <ul className="plain">
+            {CERTS.map((c) => <li key={c.name}>{c.issuer} {c.name}<br /><a href={c.verify}>Verify with {c.issuer === 'Microsoft' ? 'Microsoft' : 'Credly'}<span className="sr">: {c.issuer} {c.name}</span></a></li>)}
+          </ul>
+          <h2>Education</h2>
+          <ul className="plain">{EDUCATION.map((e) => <li key={e.title}><b>{e.title}</b><br />{e.detail}</li>)}</ul>
+        </div>
+      </section>
+    </div>
   );
 }

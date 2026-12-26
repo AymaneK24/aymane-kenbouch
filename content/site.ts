@@ -3,28 +3,31 @@
 export const PROFILE = {
   name: 'Aymane Kenbouch',
   role: 'DevSecOps and cloud security hardening',
-  intro:
-    'I secure the path from commit to production: the CI/CD pipelines, the Kubernetes clusters, and the Azure and AWS accounts underneath. ' +
-    'At JESA I hardened clusters against the CIS Benchmark and moved production to the Kubernetes Gateway API with zero downtime.',
-  looking: 'I’m looking for a DevSecOps or cloud security role. I’m based in Morocco and open to remote work or relocation.',
+  description: 'DevSecOps engineer. Case studies on Kubernetes hardening, security pipelines and incident investigation, with the trade-offs and what broke.',
+  location: 'Morocco. Open to remote work and relocation.',
   email: 'aymanekenbouch@gmail.com',
   linkedin: 'https://www.linkedin.com/in/aymane-kenbouch/',
   github: 'https://github.com/AymaneK24',
-  photo: '/images/photo.jpg',
   resume: '/resume/Aymane-Kenbouch-Resume.pdf',
+  source: 'https://github.com/AymaneK24/aymane-kenbouch',
 };
 
-/* "What I harden": one row per layer. `see` lists project file names from content/projects/. */
-export const LAYERS: { layer: string; how: string; tools: string; see: string[] }[] = [
-  { layer: 'Code and pipeline', how: 'Static analysis, dependency and secret scanning on every pull request, with a quality gate that blocks the merge.', tools: 'SonarQube, Trivy, OWASP Dependency-Check, Azure DevOps, GitLab CI, GitHub Actions, Jenkins', see: ['sonar', 'devsecops-netflix'] },
-  { layer: 'Running application', how: 'Dynamic scans that sign in first, so they reach the APIs behind the login page.', tools: 'OWASP ZAP, OpenAPI, OAuth 2.0', see: ['dast'] },
-  { layer: 'Containers', how: 'Small non-root images from pinned bases, checked against written policy before they build.', tools: 'Docker, OPA, Conftest, Trivy', see: ['aks-hardening', 'skeptic'] },
-  { layer: 'Kubernetes', how: 'CIS Benchmark hardening, dropped capabilities, read-only filesystems, and network policies that only allow the traffic an app needs.', tools: 'AKS, Helm, Argo CD, Gateway API', see: ['aks-hardening'] },
-  { layer: 'Identity and secrets', how: 'Pipelines that reach the cloud without a stored key, single sign-on, and access granted by role.', tools: 'Entra ID, workload identity federation, HashiCorp Vault, RBAC', see: ['sonar'] },
-  { layer: 'Cloud infrastructure', how: 'Private networking and least privilege, written as code so it can be reviewed and rebuilt.', tools: 'Terraform, Ansible, Azure, AWS', see: ['sonar'] },
-  { layer: 'Detection', how: 'Metrics, logs and alerts that tell the on-call engineer what broke and why.', tools: 'Prometheus, Grafana, Loki', see: ['root-cause-console'] },
+/* Results at the top of the home page. Only use numbers you can back up. */
+export const RESULTS: { figure: string; text: string; link?: { href: string; label: string } }[] = [
+  { figure: 'Zero downtime', text: 'Moved production at JESA from Ingress NGINX to the Kubernetes Gateway API, by lowering DNS TTLs and shifting traffic in steps.' },
+  { figure: '19 of 20 fixed', text: 'Findings from a penetration test of Root Cause Console. The last one is accepted, with the reason written down.', link: { href: '/projects/root-cause-console/#penetration-test', label: 'Read the findings' } },
+  { figure: '77% less', text: 'Manual QA effort at CEGEDIM, after I built a service that writes test cases from Jira stories.', link: { href: '/projects/ai-tests/', label: 'Read the case study' } },
 ];
-export const ALSO = 'I write Python (FastAPI), Bash and PowerShell, and administer RHEL and Ubuntu servers and PostgreSQL.';
+
+export const STACK: { area: string; tools: string }[] = [
+  { area: 'Pipelines', tools: 'GitHub Actions, GitLab CI, Azure DevOps, Jenkins, Argo CD' },
+  { area: 'Scanning', tools: 'SonarQube, Trivy, OWASP ZAP, OWASP Dependency-Check, OPA' },
+  { area: 'Kubernetes', tools: 'AKS, Helm, Gateway API, NetworkPolicy, CIS Benchmark' },
+  { area: 'Cloud and IaC', tools: 'Azure, AWS, Terraform, Ansible' },
+  { area: 'Identity', tools: 'Entra ID, workload identity federation, HashiCorp Vault, RBAC' },
+  { area: 'Observability', tools: 'Prometheus, Grafana, Loki' },
+  { area: 'Code', tools: 'Python, FastAPI, Bash, PowerShell, PostgreSQL' },
+];
 
 export const EXPERIENCE: { company: string; roles: { title: string; dates: string }[]; points: string[] }[] = [
   {

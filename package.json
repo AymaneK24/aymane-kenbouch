@@ -2,18 +2,19 @@
   "name": "aymane-site",
   "version": "1.0.0",
   "private": true,
-  "description": "Aymane Kenbouch: DevOps & DevSecOps engineer. Personal site with projects and a blog written in Markdown. Static Next.js for GitHub Pages.",
+  "description": "Aymane Kenbouch: DevSecOps and cloud security hardening. Personal site with projects and a blog written in Markdown. Static Next.js for GitHub Pages.",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "npx serve@14.2.4 out",
     "typecheck": "tsc --noEmit",
+    "check": "node scripts/check-site.mjs",
     "new:post": "node scripts/new.mjs post",
     "new:project": "node scripts/new.mjs project"
   },
   "dependencies": {
-    "@fontsource/geist-mono": "5.3.0",
-    "@fontsource/schibsted-grotesk": "5.3.0",
+    "@fontsource/archivo": "6.0.0",
+    "@fontsource/ibm-plex-mono": "6.0.0",
     "gray-matter": "4.0.3",
     "marked": "15.0.12",
     "next": "16.5.3",

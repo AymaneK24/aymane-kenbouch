@@ -1,5 +1,5 @@
 ---
-title: "StreamGuard"
+title: "DevSecOps pipeline"
 summary: "A Jenkins pipeline on AWS that scans a web application’s code, dependencies and container image, deploys it, and monitors the servers with Prometheus and Grafana."
 tags:
   [
@@ -21,9 +21,10 @@ stack:
   - { name: "AWS EC2", does: "Two instances: CI/CD server and monitoring server." }
   - { name: "Prometheus", does: "Collects server and Jenkins metrics." }
   - { name: "Grafana", does: "Dashboards for the server and the pipeline." }
+status: "Lab project, public source"
 role: "DevSecOps Engineer, personal project"
 year: 2025
-order: 4
+order: 2
 live: ""
 repo: "https://github.com/AymaneK24/DevSecOps_Netflix_Monitoring-Alerting"
 cover:
@@ -32,11 +33,11 @@ cover:
 
 ## The goal
 
-A container can carry bugs and secrets in its code, known CVEs in its npm dependencies, and more vulnerabilities in its base image. StreamGuard checks for all three before deploying, then monitors the servers.
+A container can carry bugs and secrets in its code, known CVEs in its npm dependencies, and more vulnerabilities in its base image. This pipeline checks for all three before deploying, then monitors the servers.
 
-It is built around an existing web application, a React streaming catalogue (an open-source Netflix-style clone that uses the TMDB movie API). Every push goes through four security checks before it's deployed, and two dashboards keep an eye on the result.
+It is built around an existing web application, a React streaming catalogue ([an open-source Netflix-style clone](https://github.com/Aj7Ay/Netflix-clone) that uses the TMDB movie API). The app isn't mine; the pipeline, the servers and the monitoring are the project. Every push goes through four security checks before it's deployed, and two dashboards keep an eye on the result.
 
-![The streaming app running in its Docker container, showing a featured movie and the Popular Movies row](/images/projects/devsecops-netflix/app.png "The deployed app, served by its Docker container on EC2")
+![The streaming app running in its Docker container, showing a featured movie and the Popular Movies row](/images/projects/devsecops-pipeline/app.png "The deployed app, served by its Docker container on EC2")
 
 ## Architecture
 
@@ -184,29 +185,33 @@ post {
 
 **Code quality:** the SonarQube quality gate passed, with 0 bugs, 0 vulnerabilities and an A rating for reliability, security and maintainability. It also flagged 4 security hotspots to review and 18 code smells.
 
-![SonarQube overview of the Netflix project: quality gate passed, 0 bugs, 0 vulnerabilities, 4 security hotspots](/images/projects/devsecops-netflix/sonarqube.png "SonarQube: quality gate passed, 4 security hotspots to review")
+![SonarQube overview of the Netflix project: quality gate passed, 0 bugs, 0 vulnerabilities, 4 security hotspots](/images/projects/devsecops-pipeline/sonarqube.png "SonarQube: quality gate passed, 4 security hotspots to review")
 
 **Container image:** the Trivy image scan found 7 HIGH vulnerabilities in the Alpine 3.20.6 base image (libexpat, libxml2, libxslt), all with a fixed version available. A code scanner doesn't see these, and the fix is a newer base image.
 
-![Trivy image scan: 7 HIGH vulnerabilities in Alpine 3.20.6 packages, each with a fixed version](/images/projects/devsecops-netflix/trivy-image.png "Trivy: 7 HIGH findings in the base image, all fixable by updating it")
+![Trivy image scan: 7 HIGH vulnerabilities in Alpine 3.20.6 packages, each with a fixed version](/images/projects/devsecops-pipeline/trivy-image.png "Trivy: 7 HIGH findings in the base image, all fixable by updating it")
 
 **Delivery:** the pipeline pushes the scanned image to Docker Hub, and deploys it as a container on the CI/CD server.
 
-![Docker Hub repository aymanekh24/netflix with the latest tag](/images/projects/devsecops-netflix/dockerhub.png "The image on Docker Hub, pushed by the pipeline")
+![Docker Hub repository aymanekh24/netflix with the latest tag](/images/projects/devsecops-pipeline/dockerhub.png "The image on Docker Hub, pushed by the pipeline")
 
 **Monitoring:** one Grafana dashboard tracks the server's health, and another tracks Jenkins: build queue, executors, job durations and JVM memory.
 
-![Grafana Node Exporter dashboard: CPU, memory, disk and network for the CI/CD server](/images/projects/devsecops-netflix/grafana-node-exporter.png "Server health: Node Exporter Full dashboard")
+![Grafana Node Exporter dashboard: CPU, memory, disk and network for the CI/CD server](/images/projects/devsecops-pipeline/grafana-node-exporter.png "Server health: Node Exporter Full dashboard")
 
-![Grafana Jenkins dashboard: job queue, executors, JVM memory, job duration](/images/projects/devsecops-netflix/grafana-jenkins.png "Pipeline health: Jenkins performance dashboard")
+![Grafana Jenkins dashboard: job queue, executors, JVM memory, job duration](/images/projects/devsecops-pipeline/grafana-jenkins.png "Pipeline health: Jenkins performance dashboard")
 
-## What I'd harden next
+## Trade-offs
 
-This first version reports problems but lets the build continue. In production I would:
+- The pipeline reports findings and carries on, so one build shows every scanner's output. It also means a vulnerable image can still be deployed. Blocking comes first in the list below.
+- Jenkins, SonarQube and the app share one t2.large instance. It keeps the lab to two servers, and it also means a heavy scan competes with the running app.
+- The TMDB key is passed as a build argument, so it stays readable in the image history. That is acceptable only for a free, replaceable key.
 
-- **Block on findings**: `abortPipeline: true` on the quality gate, and `trivy image --exit-code 1 --severity HIGH,CRITICAL` so a HIGH CVE stops the deployment.
-- **Keep the TMDB key out of the image**: pass it from Jenkins credentials at run time instead of a build argument, which stays readable in the image history.
-- **Never `chmod 777` the Docker socket**: group membership is enough, and rootless Docker or Kaniko is better.
-- Pin and refresh the base image, and rebuild on a schedule so fixes like the 7 above are picked up automatically.
-- **Alert, not just display**: Grafana alert rules on disk space, failed builds and the Jenkins queue, sent to email or Slack.
-- **Infrastructure as code**: create the two EC2 instances and security groups with Terraform, and configure them with Ansible.
+## What's next
+
+- [planned] Block on findings: `abortPipeline: true` on the quality gate, and `trivy image --exit-code 1 --severity HIGH,CRITICAL`.
+- [planned] Pass the TMDB key at run time from Jenkins credentials.
+- [planned] Replace `chmod 777` on the Docker socket with group membership, or build with rootless Docker.
+- [planned] Pin the base image and rebuild on a schedule, so fixes like the 7 above are picked up.
+- [planned] Add Grafana alert rules for disk space, failed builds and the Jenkins queue.
+- [planned] Create the two instances and their security groups with Terraform, and configure them with Ansible.

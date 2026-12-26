@@ -9,6 +9,7 @@ stack:
   - { name: "Jira", does: "The source: user stories pulled through the Jira API." }
   - { name: "Xray", does: "Where the generated test cases are inserted and linked back to the stories." }
   - { name: "GitLab CI/CD", does: "Runs the whole flow as a pipeline." }
+status: "Internship project"
 role: "Developer, AI and CI/CD integration"
 year: 2025
 order: 6
@@ -136,4 +137,5 @@ In short:
 
 ## What's next
 
-The same approach could cover non-functional tests (performance, security), and use feedback from reviewed tests to keep improving the prompts and models.
+- [planned] Cover performance and security tests.
+- [planned] Use feedback from reviewed tests to improve the prompts.

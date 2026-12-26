@@ -3,6 +3,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import CopyCode from '@/components/CopyCode';
 import Diagram from '@/components/Diagram';
+import Links from '@/components/Links';
 import { getProjects } from '@/lib/content';
 import { asset } from '@/lib/base';
 import { DIAGRAMS } from '@/lib/diagrams';
@@ -26,14 +27,12 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
     <article className="wrap page">
       <h1>{p.title}</h1>
       <p className="lede">{p.summary}</p>
-      <p className="muted">{p.role}, {p.year}</p>
-      {p.demo || p.live || p.repo ? (
-        <p className="actions">
-          {p.demo ? <Link className="button" href={p.demo}>Open the demo</Link> : null}
-          {p.live ? <a className="button" href={p.live}>Visit the site</a> : null}
-          {p.repo ? <a href={p.repo}>Source code on GitHub</a> : null}
-        </p>
-      ) : null}
+      <dl className="facts strip">
+        <div><dt>Status</dt><dd className={p.status.startsWith('Live') ? 'live' : undefined}>{p.status}</dd></div>
+        <div><dt>Role</dt><dd>{p.role}</dd></div>
+        <div><dt>Year</dt><dd>{p.year}</dd></div>
+      </dl>
+      <Links p={p} />
       {DIAGRAMS[p.slug] ? <Diagram spec={DIAGRAMS[p.slug]} label={p.cover.alt || p.title} />
         : p.cover.image ? <img className="cover" src={asset(p.cover.image)} alt={p.cover.alt || p.title} /> : null}
       <div className="cols">
@@ -52,7 +51,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
               <tbody>{p.stack.map((t) => <tr key={t.name}><th scope="row">{t.name}</th><td>{t.does}</td></tr>)}</tbody>
             </table>
           </section>
-          <p className="next">Next project: <Link href={`/projects/${next.slug}/`}>{next.title}</Link></p>
+          <p className="next"><Link href={`/projects/${next.slug}/`}>Read the next case study: {next.title}</Link></p>
         </div>
       </div>
       <CopyCode />

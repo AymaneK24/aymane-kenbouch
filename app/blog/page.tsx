@@ -8,13 +8,12 @@ export default function Blog() {
   return (
     <div className="wrap page">
       <h1>Blog</h1>
-      <p className="lede">Notes from things I set up, including what went wrong.</p>
-      <ul className="plist">
+      <ul className="index">
         {getPosts().map((p) => (
           <li key={p.slug}>
-            <h3><Link href={`/blog/${p.slug}/`}>{p.title}</Link></h3>
+            <h2><Link href={`/blog/${p.slug}/`}>{p.title}</Link></h2>
             <p>{p.excerpt}</p>
-            <p className="muted">{formatDate(p.date)}, {p.minutes} minute read</p>
+            <p className="mono">{formatDate(p.date)}<br />{p.minutes} minute read</p>
           </li>
         ))}
       </ul>

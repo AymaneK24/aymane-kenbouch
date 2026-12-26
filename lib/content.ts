@@ -9,7 +9,7 @@ export type Cover = { image?: string; alt?: string };
 
 export type Project = {
   slug: string; title: string; summary: string;
-  tags: string[]; role: string; year: string; order: number;
+  tags: string[]; status: string; role: string; year: string; order: number;
   live: string; repo: string; demo: string; cover: Cover; html: string; headings: Heading[];
   stack: { name: string; does: string }[];
 };
@@ -41,6 +41,7 @@ export function getProjects(): Project[] {
       title: data.title || 'Untitled project',
       summary: data.summary || '',
       tags: data.tags || [],
+      status: data.status || '',
       role: data.role || 'DevSecOps Engineer',
       year: String(data.year || ''),
       order: Number(data.order ?? 999),

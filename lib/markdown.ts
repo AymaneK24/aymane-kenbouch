@@ -68,6 +68,7 @@ export function renderMarkdown(src: string): { html: string; headings: Heading[]
       },
     },
   });
-  const html = marked.parse(src, { async: false }) as string;
+  // "- [planned] ..." in a list shows a Planned label, so nothing unfinished reads as done.
+  const html = (marked.parse(src, { async: false }) as string).replace(/<li>(<p>)?\[planned\] /g, '<li>$1<span class="badge">Planned</span> ');
   return { html, headings };
 }

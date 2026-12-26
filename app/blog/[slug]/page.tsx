@@ -21,7 +21,7 @@ export default async function Post({ params }: { params: Promise<{ slug: string 
   return (
     <article className="wrap page">
       <h1>{p.title}</h1>
-      <p className="muted">{formatDate(p.date)}, {p.minutes} minute read</p>
+      <p className="mono">{formatDate(p.date)}, {p.minutes} minute read</p>
       {p.cover.image ? <img className="cover" src={asset(p.cover.image)} alt={p.cover.alt || p.title} /> : null}
       <div className="cols">
         <nav className="toc" aria-label="On this page">
@@ -30,7 +30,7 @@ export default async function Post({ params }: { params: Promise<{ slug: string 
         </nav>
         <div>
           <div className="prose" dangerouslySetInnerHTML={{ __html: p.html }} />
-          <p className="next"><Link href="/blog/">All posts</Link></p>
+          <p className="next"><Link href="/blog/">See all posts</Link></p>
         </div>
       </div>
       <CopyCode />

@@ -1,0 +1,37 @@
+# Checks every branch and pull request. main runs the same checks in deploy.yml before it publishes.
+# Actions are pinned to a commit, because a tag can be moved.
+name: CI
+
+on:
+  push:
+    branches-ignore: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    env:
+      BASE_PATH: /aymane-kenbouch
+      NEXT_TELEMETRY_DISABLED: 1
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Build the static site
+        run: npm run build
+      - run: npm run typecheck
+      - name: Check links, anchors and alt text
+        run: npm run check
+      - run: npm audit --omit=dev --audit-level=high

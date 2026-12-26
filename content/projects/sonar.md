@@ -21,6 +21,7 @@ stack:
   - { name: "Gateway API", does: "Envoy Gateway and an HTTPRoute in front of SonarQube." }
   - { name: "PostgreSQL", does: "The database, reached over Private Link." }
   - { name: "ISO 27001", does: "The access model and documentation follow its controls." }
+status: "Proof of concept"
 role: "DevSecOps Engineer"
 year: 2026
 order: 3
@@ -251,7 +252,14 @@ In summary:
 
 - Vulnerabilities are caught before merge, with feedback in the pull request.
 - Lower remediation cost, because issues are fixed in development rather than in production or by outside vendors after delivery.
-- A production-grade SonarQube Server, live on my own domain, with private networking, SAML SSO through Entra ID and role-based access.
+- A SonarQube Server that ran on my own domain, with private networking, SAML SSO through Entra ID and role-based access.
 - A costed Azure architecture, with the hidden operating costs included.
 - An infrastructure-as-code setup (Terraform plus Helm values) that can be rebuilt quickly after a failure.
 - Traceable quality and security controls that support ISO 27001.
+
+## Trade-offs
+
+- Managed disks attach to one node at a time, so SonarQube can't move between nodes instantly. File storage would allow it, but Elasticsearch doesn't support it.
+- The analysis on `main` doesn't block. It records the state of what is deployed; the pull request is where changes are stopped.
+- The first quality gate checks new code only. Old debt stays visible without holding up every release.
+- Hosting it means three instances to patch and upgrade, on top of the licence.

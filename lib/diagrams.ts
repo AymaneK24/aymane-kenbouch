@@ -37,15 +37,15 @@ export const DIAGRAMS: Record<string, DiagramSpec> = {
   'aks-hardening': {
     ...THREE, rows: [2, 220], height: 310,
     nodes: [
-      { id: 'ado', at: [0, 0], title: 'Azure Pipelines', sub: ['builds only what changed'] },
-      { id: 'sq', at: [1, 0], title: 'SonarQube', sub: ['code quality and security'] },
+      { id: 'ado', at: [0, 0], title: 'GitHub', sub: ['push to main'] },
+      { id: 'sq', at: [1, 0], title: 'Azure Pipelines', sub: ['builds only what changed'] },
       { id: 'hub', at: [2, 0], title: 'Docker Hub', sub: ['image tag is the build ID'] },
       { id: 'usr', at: [0, 1], title: 'Users', sub: ['browser'] },
       { id: 'gw', at: [1, 1], title: 'Gateway API', sub: ['Contour, Let’s Encrypt TLS'] },
       { id: 'aks', at: [2, 1], title: 'AKS cluster', sub: ['non-root pods, network policies'], main: true },
     ],
     edges: [
-      { from: 'ado', to: 'sq', label: ['1. Scan'] },
+      { from: 'ado', to: 'sq', label: ['1. Trigger'] },
       { from: 'sq', to: 'hub', label: ['2. Build and push'] },
       { from: 'hub', to: 'aks', label: ['3. Rolling', 'deploy'], labelAt: [965, 150], anchor: 'start' },
       { from: 'usr', to: 'gw', label: ['HTTPS'] },
@@ -91,7 +91,7 @@ export const DIAGRAMS: Record<string, DiagramSpec> = {
       { path: [[880, 124], [880, 190], [392, 190], [392, 290]], label: ['pulls images'], labelAt: [470, 181] },
     ],
   },
-  'devsecops-netflix': {
+  'devsecops-pipeline': {
     ...FOUR, rows: [2, 176, 370], height: 460,
     nodes: [
       { id: 'gh', at: [0, 0], title: 'GitHub', sub: ['push starts Jenkins'] },

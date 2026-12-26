@@ -4,21 +4,21 @@ summary: "A React, Node.js and MongoDB application on Azure Kubernetes Service, 
 tags: ["AKS", "Gateway API", "Azure DevOps", "NetworkPolicy", "OPA / Rego", "cert-manager", "Terraform"]
 stack:
   - { name: "AKS", does: "The managed Kubernetes cluster that runs the three tiers." }
-  - { name: "Azure DevOps", does: "Pipelines that scan, build only what changed, push and roll out." }
-  - { name: "SonarQube", does: "Code quality and security analysis before any image is built." }
-  - { name: "Docker", does: "Small, non-root images for the React, Node.js and MongoDB tiers." }
+  - { name: "Azure DevOps", does: "Pipelines that build only what changed, push and roll out." }
+  - { name: "Docker", does: "Small, non-root images for the React and Node.js tiers." }
   - { name: "NetworkPolicy", does: "Isolates the tiers: each pod only talks to what it needs." }
   - { name: "OPA / Rego", does: "Policy checks with Conftest on the manifests before they are applied." }
   - { name: "Gateway API", does: "Replaces the retired Ingress NGINX, with Contour routing /api and /." }
   - { name: "cert-manager", does: "Let’s Encrypt certificates for HTTPS at the edge." }
   - { name: "Terraform", does: "The Azure infrastructure, written as code." }
+status: "Demo project, public source"
 role: "DevSecOps Engineer"
 year: 2025
 order: 1
 live: ""
 repo: "https://github.com/AymaneK24/Harden-kubernetes-security"
 cover:
-  alt: "Azure DevOps runs SonarQube, builds and pushes images, and deploys to AKS; users reach the app over HTTPS through the Gateway API and an HTTPRoute"
+  alt: "Azure Pipelines detects what changed, builds and pushes images, and deploys to AKS; users reach the app over HTTPS through the Gateway API and an HTTPRoute"
 ---
 
 ## The problem
@@ -66,7 +66,7 @@ deny contains msg if {
 
 ### 2. The pod
 
-Every Deployment refuses root, locks the filesystem and drops every Linux capability:
+The frontend and backend refuse root and drop every Linux capability. The backend's filesystem is also read-only:
 
 ```yaml title="backend/manifests/deployment.yaml (excerpt)"
 spec:
@@ -127,9 +127,8 @@ wget --spider --timeout=1 mongodb-service:27017   # must fail: only the backend 
 Azure Pipelines runs on every push to `main` that touches `frontend/` or `backend/`:
 
 1. **Detect changes**: only the tier that changed is rebuilt and redeployed.
-2. SonarQube analysis of the code.
-3. Build and push to Docker Hub, tagged with the build ID (traceable, never `latest`).
-4. Deploy with `kubectl set image`, then wait for `kubectl rollout status`, so a failed rollout fails the pipeline.
+2. Build and push to Docker Hub, tagged with the build ID (traceable, never `latest`).
+3. Deploy with `kubectl set image`, then wait for `kubectl rollout status`, so a failed rollout fails the pipeline.
 
 The cluster's kubeconfig is stored as an Azure DevOps secure file, and the pipeline checks its own permissions with `kubectl auth can-i` before deploying.
 
@@ -236,7 +235,7 @@ The application is served over HTTPS through the Gateway API, with a valid Let's
 
 - An Azure subscription, with the Azure CLI, Terraform, kubectl, Helm and Docker.
 - A domain name you can point at the Gateway (A record).
-- An Azure DevOps project with a Docker Hub service connection, a SonarQube connection and the kubeconfig as a secure file.
+- An Azure DevOps project with a Docker Hub service connection and the kubeconfig as a secure file.
 
 ```bash title="Terminal"
 cd Infrastructure && terraform init && terraform apply
@@ -248,6 +247,25 @@ kubectl apply -f frontend/manifests/ -n app
 kubectl apply -f NetworkPolicy/ -n app
 ```
 
+## Trade-offs
+
+- The pipeline signs in with a kubeconfig stored as a secure file. It works with any cluster and any namespace permissions, but it is a long-lived credential. Workload identity federation would remove it.
+- The cluster is a single `Standard_B2s` node and MongoDB runs as one replica. That is enough to test hardening and routing, and says nothing about surviving a node failure.
+- The Terraform is one flat configuration with local state. It creates the cluster in one command, and it isn't ready for a team.
+
+## What broke
+
+**Deployments that didn't deploy.** Images were first tagged `latest`. With the same tag on every build, `kubectl set image` changes nothing and no rollout starts. Every image is now tagged with the build ID.
+
+**A frontend that didn't know its API address.** React reads `REACT_APP_BACKEND_URL` when it builds, not when it runs. Passing it to the Docker task as a build argument took several attempts. The pipeline now writes it to `.env` just before `docker build`.
+
+**A pipeline tied to one machine.** The first version ran PowerShell on a self-hosted Windows agent. I rewrote the steps in Bash, and it now runs on a Microsoft-hosted Ubuntu agent that starts clean each time.
+
 ## What's next
 
-The MongoDB credentials live in a Kubernetes Secret today. The next step is to store them in Azure Key Vault and mount them into the pods with the Secrets Store CSI driver and AKS workload identity, so the cluster's manifests hold no credentials.
+- [planned] Scan the images with Trivy in the pipeline, and stop on high and critical findings.
+- [planned] Give MongoDB its own security context and move it off 4.4, which no longer gets fixes. Make the frontend's filesystem read-only.
+- [planned] Run a SonarQube analysis before the build.
+- [planned] Move the MongoDB credentials to Azure Key Vault, mounted with the Secrets Store CSI driver and workload identity.
+- [planned] Split the Terraform into modules, with remote state and locking.
+- [planned] Let Argo CD apply the manifests instead of `kubectl`.

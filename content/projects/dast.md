@@ -8,9 +8,10 @@ stack:
   - { name: "Entra ID", does: "Issues the token: the pipeline signs in as an app registration." }
   - { name: "OAuth 2.0", does: "Client-credentials flow, so no human has to log in." }
   - { name: "OpenAPI", does: "The swagger.json spec that ZAP uses as its scan plan." }
+status: "Proof of concept"
 role: "DevSecOps Engineer"
 year: 2026
-order: 2
+order: 4
 live: ""
 repo: ""
 cover:
@@ -204,10 +205,16 @@ In summary:
 - **No new secrets to manage**: the scan reuses the app registration and the variable group, and the token is masked in every log.
 - **Traceable results**: HTML and JSON reports on every run, and the pipeline can stop a release when a high severity issue appears.
 
-## What's next: drop the client secret
+## Trade-offs
 
-The client credentials flow still relies on a stored secret. The next step is workload identity federation: the pipeline gets an ID token from Azure DevOps, Entra ID trusts it through a federated credential, and no secret is stored anywhere. This is the same keyless approach I used for Azure deployments.
+- Client credentials need no user and no MFA prompt, but the pipeline has to store a client secret.
+- The OpenAPI file covers every documented endpoint and gives the same scan each time. An endpoint missing from the file is missed.
+- ZAP runs as root in its container so it can write reports to the mounted folder. The container is deleted after each scan.
+
+## What's next
+
+- [planned] Drop the client secret with workload identity federation, the approach I already used for Azure deployments.
+- [planned] Export results as SARIF, so findings show next to code scanning in Azure DevOps.
+- [planned] Add fuzzing.
 
 ![Workload identity federation: the pipeline task requests an ID token from Azure DevOps, logs in to Entra ID with it, gets an access token and uses it on Azure](/images/projects/authenticated-dast/workload-identity-federation.png "Workload identity federation between Azure DevOps and Entra ID. Diagram: Microsoft Learn")
-
-Two other improvements are planned: exporting ZAP results as SARIF, so findings show up next to code scanning results in Azure DevOps, and adding fuzzing to widen what each scan covers.

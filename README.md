@@ -1,6 +1,6 @@
 # Aymane Kenbouch · Personal site
 
-A static Next.js site with projects and a blog written in Markdown. It deploys to GitHub Pages on every push.
+A static Next.js site with projects and a blog written in Markdown. Every branch is checked in GitHub Actions, and `main` deploys to GitHub Pages.
 
 ## Run it on your computer
 
@@ -32,7 +32,7 @@ Set `draft: true` to keep a post hidden while you work on it.
 npm run new:project -- "Self-hosted GitOps platform"
 ```
 
-Fill in `content/projects/self-hosted-gitops-platform.md` the same way. `order:` sets its position on the Projects page, and its first six `tags` show in the list.
+Fill in `content/projects/self-hosted-gitops-platform.md` the same way. `order:` sets its position on the Projects page.
 
 ## Code blocks
 
@@ -73,13 +73,19 @@ Put the file in `public/images/blog/` and write:
 
 | What | Where |
 |---|---|
-| Name, role, introduction, links | `PROFILE` in `content/site.ts` |
-| "What I harden" table | `LAYERS` in `content/site.ts` |
+| Name, title, links | `PROFILE` in `content/site.ts` |
+| Results, core stack | `RESULTS`, `STACK` in `content/site.ts` |
 | Experience, certifications, education | `EXPERIENCE`, `CERTS`, `EDUCATION` in `content/site.ts` |
-| Architecture diagrams on project pages | `lib/diagrams.ts`, one entry per project file name |
-| Photo | `public/images/photo.jpg`. Its background must match `--tint` in `app/globals.css` |
+| The project showcase on the home page | `app/page.tsx` |
+| Project status | `status:` in the project's front matter. A status that starts with "Live" shows in the accent colour |
+| Unfinished work | Start a list item with `[planned]` to show a Planned label |
+| Architecture diagrams | `lib/diagrams.ts`, one entry per project file name |
 | Resume | `public/resume/Aymane-Kenbouch-Resume.pdf` |
 | Colours and type | `app/globals.css` |
+
+## Checks
+
+`npm run build && npm run typecheck && npm run check` runs what GitHub Actions runs: types, then internal links, anchors and image alt text in the built site. The workflows also audit the dependencies.
 
 ## Put it online
 
