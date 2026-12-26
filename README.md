@@ -82,6 +82,7 @@ Put the file in `public/images/blog/` and write:
 | Unfinished work | Start a list item with `[planned]` to show a Planned label |
 | Architecture diagrams | `lib/diagrams.ts`, one entry per project file name |
 | Resume | Edit the text in `resume/build.py` and run it. It writes the English and French PDFs in `public/resume/`, which the Resume popup links to |
+| Logo | `components/Mark.tsx` (header), `app/icon.svg` (browser tab), `app/apple-icon.png` (phones) |
 | Colours and type | `app/globals.css` |
 
 ## Checks

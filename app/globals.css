@@ -41,8 +41,9 @@ figcaption { margin-top: 8px; }
 .hdr .wrap { display: flex; justify-content: space-between; gap: 32px; padding-block: 12px; }
 .hdr a { display: inline-block; color: var(--ink); text-decoration: none; padding: 8px 6px; margin-inline: -6px; background: linear-gradient(var(--yellow), var(--yellow)) 50% 24px / 0 10px no-repeat; transition: background-size 180ms; }
 .hdr nav a:hover, .hdr nav a[aria-current] { background-size: 100% 10px; }
-.hdr .name { font-weight: 600; }
-.hdr .name[data-hidden] { visibility: hidden; }
+.hdr .name { display: flex; align-items: center; gap: 11px; font-weight: 600; background: none; padding: 0; margin: 0; }
+.hdr .name [data-hidden] { visibility: hidden; }
+.hdr .logo { width: 34px; height: 34px; flex: none; }
 .hdr nav { display: flex; gap: 32px; }
 
 .links { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 24px; }
@@ -213,7 +214,7 @@ section + section { margin-top: var(--gap); }
   body { font-size: 16px; }
   .hdr .wrap { gap: 12px; padding-inline: 16px; }
   .hdr nav { gap: 13px; }
-  .hdr a { font-size: 14.5px; padding-inline: 3px; margin-inline: -3px; }
+  .hdr nav a { font-size: 14.5px; padding-inline: 3px; margin-inline: -3px; }
   .hdr .name span { display: none; }
   .wrap:has(> .panel) { padding-inline: 12px; }
   #projects .wrap { padding-inline: 12px; }

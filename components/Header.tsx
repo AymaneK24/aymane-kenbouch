@@ -2,6 +2,7 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
+import Mark from '@/components/Mark';
 import { PROFILE } from '@/content/site';
 import { asset } from '@/lib/base';
 
@@ -31,13 +32,12 @@ export default function Header() {
     return () => { window.removeEventListener('scroll', update); window.removeEventListener('resize', update); };
   }, [home]);
 
-  const [first, ...rest] = PROFILE.name.split(' ');
   const active = home ? current : SECTIONS.find(([id]) => path.startsWith(`/${id}/`))?.[0];
   return (
     <header className="hdr">
       <div className="wrap">
-        {/* Hidden while the home page shows the name in full size. */}
-        <Link className="name" href={home ? '/#top' : '/'} data-hidden={home && !pastName ? '' : undefined}>{first}<span> {rest.join(' ')}</span></Link>
+        {/* The name is hidden while the home page shows it in full size. */}
+        <Link className="name" href={home ? '/#top' : '/'} aria-label={`${PROFILE.name}, home`}><Mark /><span data-hidden={home && !pastName ? '' : undefined}>{PROFILE.name}</span></Link>
         <nav aria-label="Main">
           {SECTIONS.map(([id, label]) => <Link key={id} href={`/#${id}`} aria-current={active === id ? 'true' : undefined}>{label}</Link>)}
           <a href={asset(PROFILE.resume)} data-resume>Resume</a>
