@@ -37,7 +37,7 @@ export const EXPERIENCE: { company: string; roles: { title: string; dates: strin
   {
     company: 'JESA',
     roles: [
-      { title: 'DevSecOps Engineer', dates: 'Feb to Jun 2026' },
+      { title: 'DevSecOps Engineer, internship', dates: 'Feb to Jun 2026' },
       { title: 'Cloud Security Engineer, work-study', dates: 'Sep 2025 to Jan 2026' },
     ],
     points: [
@@ -72,11 +72,12 @@ export const EXPERIENCE: { company: string; roles: { title: string; dates: strin
 export const CERTS: { name: string; issuer: string; verify: string }[] = [
   { name: 'Solutions Architect – Associate', issuer: 'AWS', verify: 'https://www.credly.com/badges/81615a38-7e55-48c3-bce6-42c02ff81f1e' },
   { name: 'Certified System Administrator (RHCSA)', issuer: 'Red Hat', verify: 'https://www.credly.com/badges/590d849f-fa92-46ec-9259-e88a9a29f1e4' },
+  { name: 'Certified Specialist, Linux Automation with Ansible', issuer: 'Red Hat', verify: 'https://www.credly.com/badges/6d0ddf0f-8321-4943-bff4-4f4892237883' },
   { name: 'Azure Administrator Associate (AZ-104)', issuer: 'Microsoft', verify: 'https://learn.microsoft.com/api/credentials/share/fr-fr/AymaneKenbouch-1870/6ED07913BA9A78E0?sharingId=D84AD21052D47B26' },
 ];
 
 export const EDUCATION: { title: string; detail: string }[] = [
   { title: 'Mohammadia School of Engineers (EMI)', detail: 'Engineering degree in computer engineering, MSc level, 2023 to 2026. As project manager at IEEE EMI, I led a 14-member student team in hackathons.' },
   { title: 'Preparatory classes (CPGE)', detail: 'Mathematics and physics, 2021 to 2023.' },
-  { title: 'Languages', detail: 'Arabic (native), French (fluent), English (professional).' },
+  { title: 'Languages', detail: 'Arabic (native), French (fluent), English (fluent).' },
 ];

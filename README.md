@@ -81,7 +81,7 @@ Put the file in `public/images/blog/` and write:
 | Project status | `status:` in the project's front matter. A status that starts with "Live" shows in burgundy |
 | Unfinished work | Start a list item with `[planned]` to show a Planned label |
 | Architecture diagrams | `lib/diagrams.ts`, one entry per project file name |
-| Resume | `public/resume/Aymane-Kenbouch-Resume.pdf` |
+| Resume | Edit the text in `resume/build.py` and run it. It writes the English PDF the site links to, and a French one in `resume/` |
 | Colours and type | `app/globals.css` |
 
 ## Checks
