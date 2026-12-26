@@ -8,6 +8,7 @@ import '@fontsource/ibm-plex-mono/latin-500.css';
 import './globals.css';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
+import ResumeDialog from '@/components/ResumeDialog';
 import { PROFILE } from '@/content/site';
 
 const title = `${PROFILE.name}, ${PROFILE.role}`;
@@ -26,6 +27,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Header />
         <main id="main">{children}</main>
         <Footer />
+        <ResumeDialog />
       </body>
     </html>
   );

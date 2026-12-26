@@ -10,6 +10,7 @@ export const PROFILE = {
   linkedin: 'https://www.linkedin.com/in/aymane-kenbouch/',
   github: 'https://github.com/AymaneK24',
   resume: '/resume/Aymane-Kenbouch-Resume.pdf',
+  resumeFr: '/resume/Aymane-Kenbouch-CV-FR.pdf',
   source: 'https://github.com/AymaneK24/aymane-kenbouch',
 };
 

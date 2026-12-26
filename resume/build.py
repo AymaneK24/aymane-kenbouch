@@ -3,7 +3,7 @@
     pip install playwright pypdf && playwright install chromium
     npm install && python3 resume/build.py
 
-English goes to public/resume/ (the file the site links to). French goes to resume/.
+Both go to public/resume/, where the site's Resume popup links to them.
 """
 from html import escape
 from pathlib import Path
@@ -26,6 +26,8 @@ EN = dict(
     heads=dict(xp='Experience', projects='Projects', skills='Skills', certs='Certifications', edu='Education and languages'),
     profile='DevSecOps engineer with a computer engineering degree from EMI (MSc level) and internship and work-study experience at JESA, Thales and CEGEDIM. I build security checks into CI/CD pipelines, harden Kubernetes clusters, and replace stored secrets with federated identity.',
     xp=[
+        ('EPM Consultant (Pigment)', 'MetriWaves, Rabat', 'Sep 2026 – Oct 2026', [
+            'Managed profile-based access, user provisioning and segregation of duties']),
         ('DevSecOps Engineer, internship', 'JESA, Casablanca', 'Feb 2026 – Jun 2026', [
             'Automated the deployment of a self-hosted **SonarQube** on AKS with **Terraform and Helm**, and added quality gates to Azure DevOps pipelines',
             'Ran authenticated **OWASP ZAP** scans that uncovered OWASP Top 10 vulnerabilities',
@@ -66,11 +68,13 @@ EN = dict(
 )
 
 FR = dict(
-    lang='fr', out=ROOT / 'resume/Aymane-Kenbouch-CV-FR.pdf',
+    lang='fr', out=ROOT / 'public/resume/Aymane-Kenbouch-CV-FR.pdf',
     role='Ingénieur DevSecOps, durcissement et sécurité cloud',
     heads=dict(xp='Expérience', projects='Projets', skills='Compétences', certs='Certifications', edu='Formation et langues'),
     profile='Ingénieur DevSecOps diplômé de l’EMI (Bac+5, niveau master), avec une expérience en stage et en alternance chez JESA, Thales et CEGEDIM. J’intègre les contrôles de sécurité aux pipelines CI/CD, je durcis des clusters Kubernetes et je remplace les secrets stockés par la fédération d’identité.',
     xp=[
+        ('Consultant EPM (Pigment)', 'MetriWaves, Rabat', 'sept. 2026 – oct. 2026', [
+            'Gestion des accès par profil, provisioning et séparation des tâches']),
         ('Ingénieur DevSecOps, stage', 'JESA, Casablanca', 'févr. 2026 – juin 2026', [
             'Déploiement automatisé d’un **SonarQube** auto-hébergé sur AKS avec **Terraform et Helm**, et ajout de quality gates aux pipelines Azure DevOps',
             'Scans **OWASP ZAP** authentifiés, qui ont révélé des vulnérabilités de l’OWASP Top 10',
@@ -114,13 +118,13 @@ CSS = f'''
 @font-face {{ font-family: H; font-weight: 600; src: url({FONTS}/hanken-grotesk-latin-600-normal.woff2); }}
 @page {{ size: A4; margin: 0; }}
 * {{ box-sizing: border-box; margin: 0; padding: 0; }}
-body {{ width: 210mm; height: 297mm; padding: 11mm 14mm 9mm; font: 400 8.95pt/1.33 H, sans-serif; color: #222; font-variant-ligatures: none; }}
+body {{ width: 210mm; height: 297mm; padding: 10mm 14mm 9mm; font: 400 8.9pt/1.32 H, sans-serif; color: #222; font-variant-ligatures: none; }}
 h1 {{ font-size: 25pt; font-weight: 600; letter-spacing: -.03em; line-height: 1; color: #121212; }}
 .role {{ font-size: 12.5pt; color: #861d2c; margin: 1.2mm 0 1.6mm; }}
 a {{ color: inherit; text-decoration: none; }}
 .contact {{ font-size: 8.8pt; }} .contact span + span::before {{ content: "|"; color: #999; margin: 0 1.8mm; }}
 .profile {{ margin-top: 2.4mm; }}
-h2 {{ font-size: 11pt; font-weight: 600; color: #861d2c; border-bottom: .5mm solid #ffc83c; padding-bottom: .5mm; margin: 3mm 0 1.4mm; }}
+h2 {{ font-size: 11pt; font-weight: 600; color: #861d2c; border-bottom: .5mm solid #ffc83c; padding-bottom: .5mm; margin: 2.7mm 0 1.3mm; }}
 .row {{ display: flex; justify-content: space-between; gap: 5mm; }}
 .row b {{ color: #121212; }} .row > :last-child {{ white-space: nowrap; color: #555; }}
 article + article {{ margin-top: 1.4mm; }}
@@ -142,7 +146,7 @@ def ul(items):
 
 def page(d):
     h = d['heads']
-    contact = [('tel:+212689802208', '+212 689 802 208'), ('tel:+212664386233', '+212 664 386 233'), ('mailto:aymanekenbouch@gmail.com', 'aymanekenbouch@gmail.com')]
+    contact = [('tel:+212689802208', '+212 689 802 208'), ('mailto:aymanekenbouch@gmail.com', 'aymanekenbouch@gmail.com')]
     links = [('https://www.linkedin.com/in/aymane-kenbouch/', 'linkedin.com/in/aymane-kenbouch'), ('https://github.com/AymaneK24', 'github.com/AymaneK24'), (SITE + '/', 'aymanek24.github.io/aymane-kenbouch')]
     line = lambda xs: '<p class="contact">' + ' '.join(f'<span><a href="{u}">{t}</a></span>' for u, t in xs) + '</p>'
     xp = ''.join(f'<article><div class="row"><span><b>{t}</b>, {w}</span><span>{when}</span></div>{ul(b)}</article>' for t, w, when, b in d['xp'])

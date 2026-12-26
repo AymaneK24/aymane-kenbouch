@@ -23,7 +23,7 @@ export default function Home() {
         <p className="links">
           <a className="button" href={`mailto:${PROFILE.email}`}>Email me</a>
           <a className="button quiet" href={PROFILE.github}>View my GitHub</a>
-          <a className="button quiet" href={asset(PROFILE.resume)}>Read my resume (PDF)</a>
+          <a className="button quiet" href={asset(PROFILE.resume)} data-resume>Read my resume</a>
         </p>
       </div></div>
 

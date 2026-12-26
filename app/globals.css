@@ -51,6 +51,15 @@ figcaption { margin-top: 8px; }
 .button.quiet { background: var(--soft); color: var(--ink); }
 .button.quiet:hover { background: var(--yellow); }
 
+/* resume language popup */
+.resume { border: 0; border-radius: var(--r); padding: 28px; width: min(360px, calc(100vw - 32px)); color: var(--text); }
+.resume::backdrop { background: rgba(18, 18, 18, .55); }
+.resume h2 { margin-bottom: 18px; }
+.resume a { display: flex; justify-content: space-between; background: var(--soft); color: var(--ink); font-weight: 500; text-decoration: none; border-radius: 12px; padding: 14px 18px; margin-bottom: 10px; transition: background-color 150ms; }
+.resume a:hover { background: var(--yellow); }
+.resume a span { font: 14px/1.9 var(--mono); }
+.resume button { font: inherit; color: var(--ink); background: none; border: 0; padding: 8px 0 0; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+
 /* ---------- home ---------- */
 section + section { margin-top: var(--gap); }
 .hero .wrap { padding-block: clamp(56px, 9vw, 116px) clamp(56px, 8vw, 96px); }

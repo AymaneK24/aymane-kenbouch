@@ -40,7 +40,7 @@ export default function Header() {
         <Link className="name" href={home ? '/#top' : '/'} data-hidden={home && !pastName ? '' : undefined}>{first}<span> {rest.join(' ')}</span></Link>
         <nav aria-label="Main">
           {SECTIONS.map(([id, label]) => <Link key={id} href={`/#${id}`} aria-current={active === id ? 'true' : undefined}>{label}</Link>)}
-          <a href={asset(PROFILE.resume)}>Resume</a>
+          <a href={asset(PROFILE.resume)} data-resume>Resume</a>
         </nav>
       </div>
     </header>
