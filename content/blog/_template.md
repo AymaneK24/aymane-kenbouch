@@ -7,20 +7,13 @@
 title: "My post title"
 date: 2026-11-01                 # newest posts appear first
 category: "Kubernetes"           # one category
-tags: ["kubernetes", "security"] # shown as #tags
-excerpt: "Two sentences that make people want to read it. Shown on the Blog page."
+tags: ["kubernetes", "security"] 
+excerpt: "One or two sentences that say what the post covers. Shown on the Blog page."
 draft: false                     # true hides the post until you are ready
 
-cover:
-  # Option A: your own picture (screenshot, Excalidraw export...). Put it in public/images/blog/
-  # image: "/images/blog/my-post.png"
-
-  # Option B: a hand-drawn diagram, generated for you. Boxes from left to right, * = highlighted.
-  sketch:
-    flow: ["Before | manual steps", "*After | automated", "Result | faster + safer"]
-    labels: ["I changed", "so"]
-    notes:
-      - { text: "the main idea of the post", to: 2 }
+cover:             # optional
+  image: ""        # e.g. "/images/blog/my-post.png"
+  alt: ""          # what the picture shows
 ---
 
 Start with the problem in one or two short paragraphs. Why should the reader care?

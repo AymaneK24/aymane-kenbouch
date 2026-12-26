@@ -1,8 +1,6 @@
 ---
-title: "AI test-case generation from Jira user stories"
-summary: "A Python service that reads user stories from Jira, generates test cases with an LLM, checks them against quality rules and publishes them to Xray, run by a GitLab CI/CD pipeline."
-result: "User stories turned into linked Xray test cases, with no manual writing"
-categories: ["Automation & AI", "CI/CD"]
+title: "Test cases from Jira stories"
+summary: "A Python service that reads user stories from Jira, writes test cases with an LLM, checks them against quality rules and publishes them to Xray."
 tags: ["Python", "LLM", "GitLab CI/CD", "Jira", "Xray", "Prompt engineering"]
 stack:
   - { name: "Python", does: "The service: reads the stories, calls the model, checks the output and publishes it." }
@@ -13,11 +11,10 @@ stack:
   - { name: "GitLab CI/CD", does: "Runs the whole flow as a pipeline." }
 role: "Developer, AI and CI/CD integration"
 year: 2025
-order: 3
+order: 6
 live: ""
 repo: ""
 cover:
-  image: "/images/projects/ai-test-generation/cover.png"
   alt: "Architecture: Jira user stories are validated, turned into KPIs and test cases by an LLM with a control loop, then inserted into Xray"
 ---
 
@@ -31,11 +28,11 @@ The goal was to automate that step: start from the user stories that already exi
 
 A modular Python service, scheduled in GitLab CI/CD, that:
 
-- **Collects user stories** from Jira through its REST API, keeping only those in the current sprint whose requirement status is _uncovered_.
-- **Validates each story** before spending any AI time on it: it must have a clear title in Gherkin style, structured acceptance criteria, a complete description and the right status.
-- **Asks an LLM for quality targets (KPIs)** first, then for the test cases themselves, in the _Action / Data / Expected result_ format that Xray expects.
-- **Checks the output against those targets** and regenerates until it passes.
-- **Publishes the test cases to Xray** and links each one to its user story, so coverage is traceable.
+- Collects user stories from Jira through its REST API, keeping only those in the current sprint whose requirement status is _uncovered_.
+- Validates each story before spending any AI time on it: it must have a clear title in Gherkin style, structured acceptance criteria, a complete description and the right status.
+- Asks an LLM for quality targets (KPIs) first, then for the test cases themselves, in the _Action / Data / Expected result_ format that Xray expects.
+- Checks the output against those targets and regenerates until it passes.
+- Publishes the test cases to Xray and links each one to its user story, so coverage is traceable.
 
 The code is split into three modules with one job each:
 
@@ -45,9 +42,9 @@ The code is split into three modules with one job each:
 | `user_story_parser.py`   | Extracting the title, description, story points and acceptance criteria, and building the prompt context |
 | `test_case_generator.py` | Calling the models, generating KPIs and test cases, the validation loop and the fallbacks                |
 
-## Keeping the AI in check
+## Checking the output
 
-LLMs are good at writing test steps but bad at stopping. Without limits they invent extra cases, split one criterion into five, or return broken JSON. So generation happens in two steps.
+Without limits, the model would invent extra cases, split one criterion into five, or return broken JSON. Generation therefore happens in two steps.
 
 **1. A KPI prompt sets the targets.** The model gets strict, deterministic rules and must answer with two numbers only:
 
@@ -81,7 +78,7 @@ Only test cases that pass the check are sent to Xray. Because the prompts live i
 
 ## Two models, compared
 
-The generator talks to models through one interface, so the model is a configuration choice. The main model was a self-hosted LLaMA 3.3-based model. **Qwen** was used alongside it to benchmark the quality and consistency of the generated tests.
+The generator talks to models through one interface, so the model is a configuration choice. The main model was a self-hosted LLaMA 3.3-based model. Qwen was used alongside it to benchmark the quality and consistency of the generated tests.
 
 ## Running it in GitLab CI/CD
 
@@ -132,10 +129,10 @@ Here is one run on a sample story, step by step. The screenshots are in French b
 
 In short:
 
-- **6 test cases with 4 steps each**, exactly matching the KPIs the system set for itself.
-- **Created in Xray and linked** to the story, so coverage is visible right away.
+- 6 test cases with 4 steps each, exactly matching the KPIs the system set for itself.
+- Created in Xray and linked to the story, so coverage is visible right away.
 - Positive and negative cases: a valid file, a file over 10 MB, an unstable connection, a missing file.
-- QA engineers review and run tests instead of writing them from scratch.
+- QA engineers review the tests and run them.
 
 ## What's next
 

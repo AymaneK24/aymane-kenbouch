@@ -8,14 +8,14 @@ type Step = { title: string; text: string; screen: Screen; url: string };
 type Screen = 'overview' | 'noise' | 'pick' | 'queries' | 'evidence' | 'answer' | 'alert' | 'cost';
 
 const STEPS: Step[] = [
-  { screen: 'overview', url: 'overview', title: 'It sees problems as they start', text: 'The console polls Prometheus, Loki and the cluster on its own. At 22:16 checkout errors jump and payments-api starts crash-looping. The overview says it in plain words, before anyone opens Grafana.' },
-  { screen: 'noise', url: 'organization/noise', title: 'One message, not 47 pages', text: 'In 20 minutes, 47 alert events fired. Grouping, a grace period and flapping checks turned them into one message. Nothing is hidden in the console; only the noise is held back.' },
+  { screen: 'overview', url: 'overview', title: 'Problems show up as they start', text: 'The console polls Prometheus, Loki and the cluster on its own. At 22:16 checkout errors jump and payments-api starts crash-looping. The overview says it in plain words, before anyone opens Grafana.' },
+  { screen: 'noise', url: 'organization/noise', title: '47 alert events, one message', text: 'In 20 minutes, 47 alert events fired. Grouping, a grace period and flapping checks turned them into one message. The console still shows all of them.' },
   { screen: 'pick', url: 'investigate', title: 'You choose what the model sees', text: 'Tick the problems to investigate and ask in plain words. Only those problems, with their logs, metrics and cluster state, go to the model.' },
-  { screen: 'queries', url: 'investigate/18', title: 'The model runs its own queries', text: 'It forms a hypothesis and tests it: PromQL, pod logs, the Service behind the database, recent changes. Nine tools, all read-only. None of them can change anything.' },
-  { screen: 'evidence', url: 'investigate/18#evidence', title: 'Every claim comes with proof', text: 'Each query the answer cites is run again and every number is compared with the data. The chart is drawn from the same query, so anyone can check it.' },
-  { screen: 'answer', url: 'investigate/18#answer', title: 'A root cause, not a guess', text: 'A Helm upgrade renamed the database pods’ label, so the Service selects nothing. The answer gives the evidence, an explanation it ruled out, and a fix for a person to apply.' },
-  { screen: 'alert', url: 'organization/channels', title: 'The alert already knows why', text: 'The on-call engineer gets the cause with the alert, in Slack, Teams, Google Chat or email, with the full report as a PDF. Messages a channel refuses are retried.' },
-  { screen: 'cost', url: 'organization/usage', title: 'Cheap to run', text: 'The repeated part of each round is cached, and a cheaper model runs the query rounds. This investigation cost about five cents.' },
+  { screen: 'queries', url: 'investigate/18', title: 'The model runs its own queries', text: 'It forms a hypothesis and tests it: PromQL, pod logs, the Service behind the database, recent changes. Nine tools, all read-only.' },
+  { screen: 'evidence', url: 'investigate/18#evidence', title: 'Every claim is checked', text: 'Each query the answer cites is run again and every number is compared with the data. The chart is drawn from the same query, so anyone can check it.' },
+  { screen: 'answer', url: 'investigate/18#answer', title: 'The root cause', text: 'A Helm upgrade renamed the database pods’ label, so the Service selects nothing. The answer gives the evidence, an explanation it ruled out, and a fix for a person to apply.' },
+  { screen: 'alert', url: 'organization/channels', title: 'The alert includes the cause', text: 'The on-call engineer gets the cause with the alert, in Slack, Teams, Google Chat or email, with the full report as a PDF. Messages a channel refuses are retried.' },
+  { screen: 'cost', url: 'organization/usage', title: 'What it cost', text: 'The repeated part of each round is cached, and a cheaper model runs the query rounds. This investigation cost about five cents.' },
 ];
 
 const NAV = ['Overview', 'Projects', 'Investigate', 'Workflows', 'Logs', 'Connections', 'Organization'];
@@ -118,10 +118,8 @@ function Noise() {
   );
 }
 
-function Pick({ t }: { t: number }) {
+function Pick() {
   const question = 'Why is checkout failing since 22:16, and is payments-api the cause?';
-  const typed = question.slice(0, Math.max(0, Math.min(question.length, Math.floor((t - 1400) / 28))));
-  const tick1 = t > 500, tick2 = t > 1000;
   return (
     <div className="pad">
       <div className="inv">
@@ -129,12 +127,12 @@ function Pick({ t }: { t: number }) {
           <h1 className="big sm">New investigation</h1>
           <p className="soft">Describe the problem in your words. The latest live context goes with your prompt.</p>
           <div className="ask hl-target">
-            <div className="ta">{typed}<span className="caret" /></div>
+            <div className="ta">{question}</div>
             <div className="ask-bar">
               <span className="sel">claude-sonnet</span>
               <span className="chk"><span className="box on" />Let the model run queries</span>
               <span className="seg"><i className="on">Short answer</i><i>Full report</i></span>
-              <button className={`btn dark ${typed.length === question.length ? 'pulse' : ''}`} tabIndex={-1}>Investigate</button>
+              <button className="btn dark" tabIndex={-1}>Investigate</button>
             </div>
           </div>
           <p className="soft small">Workflows for people to review: <u>Error rate is high</u>, <u>Containers keep restarting</u>, <u>Service has no endpoints</u></p>
@@ -145,8 +143,8 @@ function Pick({ t }: { t: number }) {
           <h4>Problems right now (5)</h4>
           <p className="soft small">Tick the problems to investigate. Only they, and their logs, metrics and cluster state, go to the model.</p>
           <ul className="picks">
-            <li className={tick1 ? 'on' : ''}><span className={`box ${tick1 ? 'on' : ''}`} /><div><b>Alert firing: HighErrorRate</b><small>alert · checkout-api</small></div></li>
-            <li className={tick2 ? 'on' : ''}><span className={`box ${tick2 ? 'on' : ''}`} /><div><b>Deployment payments/payments-api crash-looping (6 restarts, exit code 1) (prod-eu-west)</b><small>The application exits on start: connection refused on 10.0.41.17:5432.</small></div></li>
+            <li className="on"><span className={`box $"on"`} /><div><b>Alert firing: HighErrorRate</b><small>alert · checkout-api</small></div></li>
+            <li className="on"><span className={`box $"on"`} /><div><b>Deployment payments/payments-api crash-looping (6 restarts, exit code 1) (prod-eu-west)</b><small>The application exits on start: connection refused on 10.0.41.17:5432.</small></div></li>
             <li><span className="box" /><div><b>Target down: 10.244.3.19:8080 (prom-prod/payments-api)</b><small>target</small></div></li>
             <li><span className="box" /><div><b>Response time, p99 is unusual: job=checkout-api</b><small>signal</small></div></li>
             <li><span className="box" /><div><b>Memory use is over its limit: instance=10.42.0.11:9100</b><small>signal · flapping, kept quiet</small></div></li>
@@ -167,22 +165,20 @@ const QUERIES: { tool: string; args: string; result: string }[] = [
   { tool: 'search_past_investigations', args: 'service no endpoints, selector', result: 'Aug 14: “orders-db unreachable after chart upgrade”. Confirmed cause: selector mismatch.' },
 ];
 
-function Queries({ t }: { t: number }) {
-  const shown = Math.min(QUERIES.length, Math.floor(t / 900) + 1);
-  const done = shown === QUERIES.length && t > QUERIES.length * 900 + 600;
+function Queries() {
   return (
     <div className="pad narrowc">
       <div className="bubble">Why is checkout failing since 22:16, and is payments-api the cause?</div>
-      <p className="soft small">claude-sonnet, focused on 2 problems, context version 18, {shown} queries run{done ? ', 31,204 tokens, $0.05, 41 s' : '…'}</p>
+      <p className="soft small">claude-sonnet, focused on 2 problems, context version 18, {QUERIES.length} queries run, 31,204 tokens, $0.05, 41 s</p>
       <div className="calls hl-target">
-        {QUERIES.slice(0, shown).map((q, i) => (
+        {QUERIES.map((q, i) => (
           <div key={i} className="call">
             <div className="call-h"><span className="tname">{q.tool}</span><span className="ro">read-only</span></div>
             <code>{q.args}</code>
             <p>{q.result}</p>
           </div>
         ))}
-        {!done ? <div className="thinking"><span /><span /><span /> The model is checking its hypothesis</div> : <div className="thinking done">Writing the answer, then checking every cited query again</div>}
+        <div className="thinking done">Writing the answer, then checking every cited query again</div>
       </div>
     </div>
   );
@@ -317,18 +313,12 @@ function Cost() {
 
 export default function RccDemo() {
   const [i, setI] = useState(0);
-  const [t, setT] = useState(0);
   useEffect(() => {
     const n = Number(new URLSearchParams(window.location.search).get('step'));
     if (n >= 1 && n <= STEPS.length) setI(n - 1);
   }, []);
   useEffect(() => {
     try { const u = new URL(window.location.href); u.searchParams.set('step', String(i + 1)); window.history.replaceState(null, '', u); } catch {}
-    setT(0);
-    const start = Date.now();
-    const h = window.setInterval(() => setT(Date.now() - start), 100);
-    const stop = window.setTimeout(() => window.clearInterval(h), 9000);
-    return () => { window.clearInterval(h); window.clearTimeout(stop); };
   }, [i]);
   const go = useCallback((d: number) => setI((v) => Math.max(0, Math.min(STEPS.length - 1, v + d))), []);
   useEffect(() => {
@@ -341,16 +331,15 @@ export default function RccDemo() {
   return (
     <div className="demo">
       <div className="tour" aria-live="polite">
-        <div className="tour-n">{String(i + 1).padStart(2, '0')} <span>/ {String(STEPS.length).padStart(2, '0')}</span></div>
+        <p className="tour-n">Step {i + 1} of {STEPS.length}</p>
         <div className="tour-t"><h2>{s.title}</h2><p>{s.text}</p></div>
         <div className="tour-b">
-          <button className="ob" onClick={() => go(-1)} disabled={i === 0}>← Back</button>
-          {last ? <Link className="ob accent" href="/projects/root-cause-console/">Read the case study</Link> : <button className="ob accent" onClick={() => go(1)}>Next →</button>}
+          <button className="button quiet" onClick={() => go(-1)} disabled={i === 0}>Back</button>
+          {last ? <Link className="button" href="/projects/root-cause-console/">Read the case study</Link> : <button className="button" onClick={() => go(1)}>Next</button>}
         </div>
-        <div className="tour-dots">{STEPS.map((x, k) => <button key={k} className={k === i ? 'on' : k < i ? 'seen' : ''} onClick={() => setI(k)} aria-label={`Step ${k + 1}: ${x.title}`} />)}</div>
       </div>
       <div className="browser">
-        <div className="bbar"><i /><i /><i /><span>rootcause.kestrelle.example/{s.url}</span><em>Sample data</em></div>
+        <div className="bbar"><span>rootcause.kestrelle.example/{s.url}</span><em>Sample data</em></div>
         <div className="rcc" key={i}>
           <header className="rnav">
             <span className="rbrand"><Logo />Root Cause</span>
@@ -359,8 +348,8 @@ export default function RccDemo() {
           </header>
           {s.screen === 'overview' && <Overview />}
           {s.screen === 'noise' && <Noise />}
-          {s.screen === 'pick' && <Pick t={t} />}
-          {s.screen === 'queries' && <Queries t={t} />}
+          {s.screen === 'pick' && <Pick />}
+          {s.screen === 'queries' && <Queries />}
           {s.screen === 'evidence' && <Evidence />}
           {s.screen === 'answer' && <Answer />}
           {s.screen === 'alert' && <Alert />}

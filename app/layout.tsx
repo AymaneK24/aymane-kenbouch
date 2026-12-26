@@ -1,37 +1,30 @@
 import type { Metadata, Viewport } from 'next';
-import '@fontsource/geist-sans/400.css';
-import '@fontsource/geist-sans/500.css';
-import '@fontsource/geist-sans/600.css';
-import '@fontsource/geist-sans/700.css';
-import '@fontsource/geist-mono/400.css';
-import '@fontsource/cormorant-garamond/latin-500.css';
-import '@fontsource/cormorant-garamond/latin-600.css';
-import '@fontsource/cormorant-garamond/latin-500-italic.css';
-import '@fontsource/caveat/latin-500.css';
-import '@fontsource/caveat/latin-600.css';
-import 'devicon/devicon.min.css';
+import '@fontsource/schibsted-grotesk/latin-400.css';
+import '@fontsource/schibsted-grotesk/latin-400-italic.css';
+import '@fontsource/schibsted-grotesk/latin-600.css';
+import '@fontsource/schibsted-grotesk/latin-700.css';
+import '@fontsource/geist-mono/latin-400.css';
 import './globals.css';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
-import Enhance from '@/components/Enhance';
 import { PROFILE } from '@/content/site';
 
+const title = `${PROFILE.name}, ${PROFILE.role}`;
 export const metadata: Metadata = {
-  title: { default: `${PROFILE.name} · ${PROFILE.role}`, template: `%s · ${PROFILE.name}` },
-  description: `${PROFILE.name}, ${PROFILE.role}. Graduated from EMI with a ${PROFILE.degree}. Projects, blog, skills and certifications.`,
+  title: { default: title, template: `%s | ${PROFILE.name}` },
+  description: PROFILE.intro,
+  openGraph: { title, description: PROFILE.intro, type: 'website' },
 };
-export const viewport: Viewport = { width: 'device-width', initialScale: 1, viewportFit: 'cover', themeColor: '#d8c5a5' };
+export const viewport: Viewport = { width: 'device-width', initialScale: 1, themeColor: '#bab9cb' };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
       <body>
-        <div className="sheet">
-          <Header />
-          <main id="main">{children}</main>
-          <Footer />
-        </div>
-        <Enhance />
+        <a className="skip" href="#main">Skip to content</a>
+        <Header />
+        <main id="main">{children}</main>
+        <Footer />
       </body>
     </html>
   );

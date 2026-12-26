@@ -1,8 +1,6 @@
 ---
-title: "StreamGuard: DevSecOps pipeline and monitoring on AWS"
-summary: "A Jenkins pipeline on AWS EC2 that checks a streaming web app with SonarQube, OWASP Dependency-Check and Trivy before shipping it as a Docker container, with Prometheus and Grafana watching the server and the pipeline, and email alerts on every build."
-result: "Every commit scanned 4 ways before it ships"
-categories: ["CI/CD", "Security", "Cloud"]
+title: "StreamGuard"
+summary: "A Jenkins pipeline on AWS that scans a web application’s code, dependencies and container image, deploys it, and monitors the servers with Prometheus and Grafana."
 tags:
   [
     "Jenkins",
@@ -29,15 +27,14 @@ order: 4
 live: ""
 repo: "https://github.com/AymaneK24/DevSecOps_Netflix_Monitoring-Alerting"
 cover:
-  image: "/images/projects/devsecops-netflix/cover.png"
   alt: "Architecture: GitHub triggers Jenkins on an EC2 t2.large; SonarQube, quality gate, npm install, OWASP Dependency-Check, Trivy FS scan, Docker build and push, Trivy image scan, deploy as a container, email notification; Prometheus and Grafana on a second EC2"
 ---
 
 ## The goal
 
-Shipping a container is easy. Shipping one you can **trust** is the hard part: the code can hide bugs and secrets, the npm dependencies can carry known CVEs, and the base image can bring its own vulnerabilities. Once it runs, nobody notices when the server or the pipeline starts to struggle.
+A container can carry bugs and secrets in its code, known CVEs in its npm dependencies, and more vulnerabilities in its base image. StreamGuard checks for all three before deploying, then monitors the servers.
 
-StreamGuard is a complete DevSecOps loop around a real web application, a React streaming catalogue (an open-source Netflix-style clone that uses the TMDB movie API). Every push goes through **four security checks** before it's deployed, and **two dashboards** keep an eye on the result.
+It is built around an existing web application, a React streaming catalogue (an open-source Netflix-style clone that uses the TMDB movie API). Every push goes through four security checks before it's deployed, and two dashboards keep an eye on the result.
 
 ![The streaming app running in its Docker container, showing a featured movie and the Popular Movies row](/images/projects/devsecops-netflix/app.png "The deployed app, served by its Docker container on EC2")
 
@@ -52,20 +49,20 @@ Two EC2 instances, each with one job:
 
 The pipeline, in order:
 
-1. **Checkout** the code from GitHub.
-2. **SonarQube analysis**, then wait for the **quality gate**.
-3. **npm install** with NodeJS 16.
-4. **OWASP Dependency-Check** on the dependencies: known CVEs in npm packages.
-5. **Trivy filesystem scan** of the repository: vulnerabilities, secrets and misconfigurations.
-6. **Docker build and push** to Docker Hub.
-7. **Trivy image scan** of the pushed image: OS packages in the base image.
-8. **Deploy** the image as a container on port 8081.
-9. **Email** the build result with the scan reports attached.
+1. Checkout the code from GitHub.
+2. SonarQube analysis, then wait for the quality gate.
+3. npm install with NodeJS 16.
+4. OWASP Dependency-Check on the dependencies: known CVEs in npm packages.
+5. Trivy filesystem scan of the repository: vulnerabilities, secrets and misconfigurations.
+6. Docker build and push to Docker Hub.
+7. Trivy image scan of the pushed image: OS packages in the base image.
+8. Deploy the image as a container on port 8081.
+9. Email the build result with the scan reports attached.
 
 ## Prerequisites
 
-- An AWS account and two **Ubuntu 22.04** EC2 instances (sizes in the table above), each with an Elastic IP.
-- A security group that opens only what you use, **to your own IP**:
+- An AWS account and two Ubuntu 22.04 EC2 instances (sizes in the table above), each with an Elastic IP.
+- A security group that opens only what you use, to your own IP:
 
 | Port | Service                                         |
 | ---- | ----------------------------------------------- |
@@ -76,7 +73,7 @@ The pipeline, in order:
 | 3000 | Grafana                                         |
 | 9100 | Node Exporter (from the monitoring server only) |
 
-- A free **TMDB API key** (themoviedb.org), a **Docker Hub** account and a **Gmail app password** for notifications.
+- A free TMDB API key (themoviedb.org), a Docker Hub account and a Gmail app password for notifications.
 
 ## Steps
 
@@ -170,7 +167,7 @@ scrape_configs:
 
 ### 6. Email notifications
 
-In Jenkins, configure **Extended E-mail Notification** with `smtp.gmail.com` and a Gmail **app password** (it requires 2-step verification on the account). Then each build sends its result and the Trivy reports:
+In Jenkins, configure Extended E-mail Notification with `smtp.gmail.com` and a Gmail app password (it requires 2-step verification on the account). Then each build sends its result and the Trivy reports:
 
 ```groovy title="Jenkinsfile (post)"
 post {
@@ -185,11 +182,11 @@ post {
 
 ## Results
 
-**Code quality:** the SonarQube quality gate **passed**, with 0 bugs, 0 vulnerabilities and an A rating for reliability, security and maintainability. It also flagged **4 security hotspots** to review and 18 code smells.
+**Code quality:** the SonarQube quality gate passed, with 0 bugs, 0 vulnerabilities and an A rating for reliability, security and maintainability. It also flagged 4 security hotspots to review and 18 code smells.
 
 ![SonarQube overview of the Netflix project: quality gate passed, 0 bugs, 0 vulnerabilities, 4 security hotspots](/images/projects/devsecops-netflix/sonarqube.png "SonarQube: quality gate passed, 4 security hotspots to review")
 
-**Container image:** the Trivy image scan found **7 HIGH vulnerabilities** in the Alpine 3.20.6 base image (libexpat, libxml2, libxslt), **all with a fixed version available**. That's exactly the kind of finding a code scanner can never see: the fix is a newer base image, not a code change.
+**Container image:** the Trivy image scan found 7 HIGH vulnerabilities in the Alpine 3.20.6 base image (libexpat, libxml2, libxslt), all with a fixed version available. A code scanner doesn't see these, and the fix is a newer base image.
 
 ![Trivy image scan: 7 HIGH vulnerabilities in Alpine 3.20.6 packages, each with a fixed version](/images/projects/devsecops-netflix/trivy-image.png "Trivy: 7 HIGH findings in the base image, all fixable by updating it")
 
@@ -210,6 +207,6 @@ This first version reports problems but lets the build continue. In production I
 - **Block on findings**: `abortPipeline: true` on the quality gate, and `trivy image --exit-code 1 --severity HIGH,CRITICAL` so a HIGH CVE stops the deployment.
 - **Keep the TMDB key out of the image**: pass it from Jenkins credentials at run time instead of a build argument, which stays readable in the image history.
 - **Never `chmod 777` the Docker socket**: group membership is enough, and rootless Docker or Kaniko is better.
-- **Pin and refresh the base image**, and rebuild on a schedule so fixes like the 7 above are picked up automatically.
+- Pin and refresh the base image, and rebuild on a schedule so fixes like the 7 above are picked up automatically.
 - **Alert, not just display**: Grafana alert rules on disk space, failed builds and the Jenkins queue, sent to email or Slack.
 - **Infrastructure as code**: create the two EC2 instances and security groups with Terraform, and configure them with Ansible.

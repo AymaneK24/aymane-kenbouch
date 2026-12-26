@@ -32,7 +32,7 @@ Set `draft: true` to keep a post hidden while you work on it.
 npm run new:project -- "Self-hosted GitOps platform"
 ```
 
-Fill in `content/projects/self-hosted-gitops-platform.md` the same way. `order:` sets its position on the Projects page, and the first three `tags` show on its card.
+Fill in `content/projects/self-hosted-gitops-platform.md` the same way. `order:` sets its position on the Projects page, and its first six `tags` show in the list.
 
 ## Code blocks
 
@@ -53,33 +53,13 @@ Every block gets syntax colours and a **Copy** button. Supported: `bash`, `yaml`
 
 ## Cover pictures
 
-Each post and project has a `cover:`. You have two choices.
-
-**A. Your own picture.** Put the file in `public/images/blog/` or `public/images/projects/` and write:
+A cover is optional. Put the file in `public/images/blog/` or `public/images/projects/` and write:
 
 ```yaml
 cover:
   image: "/images/blog/my-diagram.png"
+  alt: "What the picture shows"
 ```
-
-For hand-drawn diagrams like the ones on iximiuz.com, draw in [Excalidraw](https://excalidraw.com) (free, sketchy style by default), then use Export image > PNG.
-
-**B. A generated sketch.** Describe the boxes and the site draws them by hand on grid paper:
-
-```yaml
-cover:
-  sketch:
-    flow: ["Developer | git push", "*Pipeline | scans + tests", "Kubernetes | production"]
-    labels: ["commit", "deploy"]
-    notes:
-      - { text: "every change is checked", to: 2 }
-```
-
-- `flow`: the boxes from left to right. Use `"Title | small text"`. Start an item with `*` to highlight it in green.
-- `labels`: the text on each arrow, in order.
-- `notes`: handwritten notes. `to: 2` points the arrow at the second box.
-
-For full control, place every box yourself with `boxes`, `arrows`, `texts` and `notes`. The existing projects in `content/projects/` show how. The canvas is 800 × 450, x goes right and y goes down.
 
 ## Images inside an article
 
@@ -93,14 +73,13 @@ Put the file in `public/images/blog/` and write:
 
 | What | Where |
 |---|---|
-| Name, role, links, home page intro, expertise cards | `content/site.ts` |
-| Skills | `SKILLS` in `content/site.ts` |
-| Certifications | `CERTS` in `content/site.ts`: a title, a badge image in `public/badges/` and the verification link |
-| Your photos | `public/images/photo.jpg` (home) and `public/images/photo-face.jpg` (blog) |
-| Colours and fonts (Geist + Geist Mono) | `app/globals.css` |
-| Home page "how I work" rows | `PILLARS` in `content/site.ts` |
-| Technology logos on chips | `lib/logos.ts` maps a name to a file in `public/logos/` (from the devicon package) |
-| Project KPIs on the home featured card | `kpis:` in the project's front matter, `new: true` adds the "new" label |
+| Name, role, introduction, links | `PROFILE` in `content/site.ts` |
+| "What I harden" table | `LAYERS` in `content/site.ts` |
+| Experience, certifications, education | `EXPERIENCE`, `CERTS`, `EDUCATION` in `content/site.ts` |
+| Architecture diagrams on project pages | `lib/diagrams.ts`, one entry per project file name |
+| Photo | `public/images/photo.jpg`. Its background must match `--tint` in `app/globals.css` |
+| Resume | `public/resume/Aymane-Kenbouch-Resume.pdf` |
+| Colours and type | `app/globals.css` |
 
 ## Put it online
 

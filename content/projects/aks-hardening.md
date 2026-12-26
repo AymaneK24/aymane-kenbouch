@@ -1,8 +1,6 @@
 ---
-title: "Hardened AKS: securing a three-tier app and moving to the Gateway API"
-summary: "A React, Node.js and MongoDB application on Azure Kubernetes Service, hardened layer by layer (image, pod, network, edge), delivered by Azure Pipelines, and migrated from the retired Ingress NGINX controller to the Gateway API with Contour."
-result: "Non-root pods, isolated tiers, HTTPS through the Gateway API"
-categories: ["Security", "Kubernetes", "CI/CD"]
+title: "Hardened Kubernetes on AKS"
+summary: "A React, Node.js and MongoDB application on Azure Kubernetes Service, hardened at the image, pod, network and edge, and migrated from Ingress NGINX to the Gateway API."
 tags: ["AKS", "Gateway API", "Azure DevOps", "NetworkPolicy", "OPA / Rego", "cert-manager", "Terraform"]
 stack:
   - { name: "AKS", does: "The managed Kubernetes cluster that runs the three tiers." }
@@ -16,11 +14,10 @@ stack:
   - { name: "Terraform", does: "The Azure infrastructure, written as code." }
 role: "DevSecOps Engineer"
 year: 2025
-order: 4
+order: 1
 live: ""
 repo: "https://github.com/AymaneK24/Harden-kubernetes-security"
 cover:
-  image: "/images/projects/aks-hardening/cover.png"
   alt: "Azure DevOps runs SonarQube, builds and pushes images, and deploys to AKS; users reach the app over HTTPS through the Gateway API and an HTTPRoute"
 ---
 
@@ -28,9 +25,9 @@ cover:
 
 A Kubernetes deployment that "works" is usually wide open: containers run as root with a writable filesystem, every pod can reach every other pod (including the database), and the edge relies on whatever ingress controller was installed first.
 
-On top of that, the most common ingress controller is going away. Kubernetes SIG Network [retired Ingress NGINX](https://kubernetes.io/blog/2025/11/11/ingress-Nginx-retirement/): after **March 2026** it gets no new releases, no bug fixes and no security fixes. Kubernetes recommends the **Gateway API** as its replacement.
+On top of that, the most common ingress controller is going away. Kubernetes SIG Network [retired Ingress NGINX](https://kubernetes.io/blog/2025/11/11/ingress-Nginx-retirement/): after March 2026 it gets no new releases, no bug fixes and no security fixes. Kubernetes recommends the Gateway API as its replacement.
 
-This project takes a three-tier to-do application (React, Node.js, MongoDB) and runs it on **Azure Kubernetes Service** the way production should look: hardened at every layer, deployed by a pipeline, and served through the Gateway API.
+This project takes a three-tier to-do application (React, Node.js, MongoDB) and runs it on Azure Kubernetes Service the way production should look: hardened at every layer, deployed by a pipeline, and served through the Gateway API.
 
 ## Architecture
 
@@ -40,18 +37,18 @@ This project takes a three-tier to-do application (React, Node.js, MongoDB) and 
 | **Backend**: Node.js API on 3500 | 3 replicas, user 1001 | the Gateway (`/api`) |
 | **MongoDB**: StatefulSet with a persistent volume | 1 replica | the backend only |
 
-The AKS cluster is created with **Terraform** (`azurerm_kubernetes_cluster`, system-assigned managed identity). **Azure Pipelines** builds and deploys the application, and the **Gateway API** with Contour, cert-manager and Let's Encrypt handles HTTPS at the edge.
+The AKS cluster is created with Terraform (`azurerm_kubernetes_cluster`, system-assigned managed identity). Azure Pipelines builds and deploys the application, and the Gateway API with Contour, cert-manager and Let's Encrypt handles HTTPS at the edge.
 
 ## Hardening, layer by layer
 
-### 1. The image: small, non-root, checked by policy
+### 1. The image
 
 - **Multi-stage builds**: the build tools stay in the first stage, and only the result is shipped.
 - **Non-root by design**: the frontend runs on `nginx-unprivileged`, and the backend creates and switches to its own user (`USER appuser`, UID 1001).
-- **Pinned base images** (`node:20.19.5-alpine3.22`, `nginx-unprivileged:alpine3.22-slim`), never `latest`.
-- **Security headers** in NGINX: `X-Frame-Options`, `X-Content-Type-Options`, `Referrer-Policy`, and hidden files denied.
+- Pinned base images (`node:20.19.5-alpine3.22`, `nginx-unprivileged:alpine3.22-slim`), never `latest`.
+- Security headers in NGINX: `X-Frame-Options`, `X-Content-Type-Options`, `Referrer-Policy`, and hidden files denied.
 
-Every Dockerfile is checked against **10 rules written as policy as code** in Rego, run with Conftest: no secrets in `ENV`, trusted base images only, no `latest` tag, no `curl | bash`, no system-wide upgrades, and more.
+Every Dockerfile is checked against 10 rules written as policy as code in Rego, run with Conftest: no secrets in `ENV`, trusted base images only, no `latest` tag, no `curl | bash`, no system-wide upgrades, and more.
 
 ```rego title="docker-security.rego (excerpt)"
 # Do NOT use the 'latest' image tag
@@ -67,7 +64,7 @@ deny contains msg if {
 
 ![Conftest output: 10 tests, 10 passed, 0 failures](/images/projects/aks-hardening/conftest.png "Conftest: the Dockerfile passes all 10 security rules")
 
-### 2. The pod: least privilege
+### 2. The pod
 
 Every Deployment refuses root, locks the filesystem and drops every Linux capability:
 
@@ -90,11 +87,11 @@ spec:
       limits:   { cpu: 500m, memory: 512Mi }
 ```
 
-Plus **resource limits**, so one pod can't starve the node, **liveness and readiness probes** on `/health`, and **rolling updates** with `maxUnavailable: 0`, so a deployment never takes the app down. Database credentials come from a Kubernetes **Secret** and a **ConfigMap**, never from the image.
+Plus resource limits, so one pod can't starve the node, liveness and readiness probes on `/health`, and rolling updates with `maxUnavailable: 0`, so a deployment never takes the app down. Database credentials come from a Kubernetes Secret and a ConfigMap, never from the image.
 
-### 3. The network: zero trust between tiers
+### 3. The network: only the traffic each tier needs
 
-By default every pod can talk to every other pod. **NetworkPolicies** turn that into an allow-list: the database accepts connections **from the backend only**, on 27017 only, and can only reach DNS.
+By default every pod can talk to every other pod. NetworkPolicies turn that into an allow-list: the database accepts connections from the backend only, on 27017 only, and can only reach DNS.
 
 ```yaml title="NetworkPolicy/DatabaseNetworkPolicy.yaml (excerpt)"
 spec:
@@ -125,16 +122,16 @@ kubectl run busybox --rm -ti --image=busybox -n app -- /bin/sh
 wget --spider --timeout=1 mongodb-service:27017   # must fail: only the backend may connect
 ```
 
-### 4. The pipeline: only what changed, deployed safely
+### 4. The pipeline
 
-**Azure Pipelines** runs on every push to `main` that touches `frontend/` or `backend/`:
+Azure Pipelines runs on every push to `main` that touches `frontend/` or `backend/`:
 
 1. **Detect changes**: only the tier that changed is rebuilt and redeployed.
-2. **SonarQube analysis** of the code.
-3. **Build and push** to Docker Hub, tagged with the **build ID** (traceable, never `latest`).
-4. **Deploy** with `kubectl set image`, then wait for `kubectl rollout status`, so a failed rollout fails the pipeline.
+2. SonarQube analysis of the code.
+3. Build and push to Docker Hub, tagged with the build ID (traceable, never `latest`).
+4. Deploy with `kubectl set image`, then wait for `kubectl rollout status`, so a failed rollout fails the pipeline.
 
-The cluster's kubeconfig is stored as an Azure DevOps **secure file**, and the pipeline checks its own permissions with `kubectl auth can-i` before deploying.
+The cluster's kubeconfig is stored as an Azure DevOps secure file, and the pipeline checks its own permissions with `kubectl auth can-i` before deploying.
 
 ```yaml title="azure-pipelines.yml (excerpt)"
 trigger:
@@ -148,13 +145,13 @@ trigger:
   displayName: Deploy Backend to Kubernetes
 ```
 
-### 5. The edge: HTTPS with automatic certificates
+### 5. The edge
 
-**cert-manager** requests a **Let's Encrypt** certificate for the domain and renews it automatically before it expires (every 90 days). The HTTP-01 challenge is answered through the Gateway itself.
+cert-manager requests a Let's Encrypt certificate for the domain and renews it automatically before it expires (every 90 days). The HTTP-01 challenge is answered through the Gateway itself.
 
 ## Migrating from Ingress NGINX to the Gateway API
 
-The app was first exposed with an **Ingress** and the NGINX controller. With Ingress NGINX retired, I migrated it to the **Gateway API**, using **Contour** as the implementation.
+The app was first exposed with an Ingress and the NGINX controller. With Ingress NGINX retired, I migrated it to the Gateway API, using Contour as the implementation.
 
 ![Before: one Ingress object with NGINX annotations; after: GatewayClass, Gateway and HTTPRoute with Contour](/images/projects/aks-hardening/migration.png "From one annotated Ingress to the Gateway API's three typed resources")
 
@@ -237,7 +234,7 @@ The application is served over HTTPS through the Gateway API, with a valid Let's
 
 ## Prerequisites
 
-- An Azure subscription, with the **Azure CLI**, **Terraform**, **kubectl**, **Helm** and **Docker**.
+- An Azure subscription, with the Azure CLI, Terraform, kubectl, Helm and Docker.
 - A domain name you can point at the Gateway (A record).
 - An Azure DevOps project with a Docker Hub service connection, a SonarQube connection and the kubeconfig as a secure file.
 
@@ -253,4 +250,4 @@ kubectl apply -f NetworkPolicy/ -n app
 
 ## What's next
 
-**Azure Key Vault for secrets.** The MongoDB credentials live in a Kubernetes Secret today. The next step is to store them in **Azure Key Vault** and mount them into the pods with the **Secrets Store CSI driver** and AKS **workload identity**, so no credential is stored in the cluster's manifests at all.
+The MongoDB credentials live in a Kubernetes Secret today. The next step is to store them in Azure Key Vault and mount them into the pods with the Secrets Store CSI driver and AKS workload identity, so the cluster's manifests hold no credentials.

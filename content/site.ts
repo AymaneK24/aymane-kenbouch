@@ -1,55 +1,75 @@
-// Everything about you that is not a blog post or a project: profile, home page text, skills and certifications.
+// Everything on the home page that is not a project or a blog post.
 
 export const PROFILE = {
   name: 'Aymane Kenbouch',
-  role: 'DevSecOps & Cloud Engineer',
-  degree: 'Computer Science Engineering degree in IT',
-  school: 'EMI, the Mohammadia School of Engineers',
-  location: 'Morocco',
+  role: 'DevSecOps and cloud security hardening',
+  intro:
+    'I secure the path from commit to production: the CI/CD pipelines, the Kubernetes clusters, and the Azure and AWS accounts underneath. ' +
+    'At JESA I hardened clusters against the CIS Benchmark and moved production to the Kubernetes Gateway API with zero downtime.',
+  looking: 'I’m looking for a DevSecOps or cloud security role. I’m based in Morocco and open to remote work or relocation.',
   email: 'aymanekenbouch@gmail.com',
   linkedin: 'https://www.linkedin.com/in/aymane-kenbouch/',
   github: 'https://github.com/AymaneK24',
-  photo: '/images/photo.jpg',      // home page portrait (public/images/photo.jpg)
-  avatar: '/images/photo-face.jpg', // small round photo for the blog
-  resume: '/resume/Aymane-Kenbouch-Resume.pdf'
+  photo: '/images/photo.jpg',
+  resume: '/resume/Aymane-Kenbouch-Resume.pdf',
 };
 
+/* "What I harden": one row per layer. `see` lists project file names from content/projects/. */
+export const LAYERS: { layer: string; how: string; tools: string; see: string[] }[] = [
+  { layer: 'Code and pipeline', how: 'Static analysis, dependency and secret scanning on every pull request, with a quality gate that blocks the merge.', tools: 'SonarQube, Trivy, OWASP Dependency-Check, Azure DevOps, GitLab CI, GitHub Actions, Jenkins', see: ['sonar', 'devsecops-netflix'] },
+  { layer: 'Running application', how: 'Dynamic scans that sign in first, so they reach the APIs behind the login page.', tools: 'OWASP ZAP, OpenAPI, OAuth 2.0', see: ['dast'] },
+  { layer: 'Containers', how: 'Small non-root images from pinned bases, checked against written policy before they build.', tools: 'Docker, OPA, Conftest, Trivy', see: ['aks-hardening', 'skeptic'] },
+  { layer: 'Kubernetes', how: 'CIS Benchmark hardening, dropped capabilities, read-only filesystems, and network policies that only allow the traffic an app needs.', tools: 'AKS, Helm, Argo CD, Gateway API', see: ['aks-hardening'] },
+  { layer: 'Identity and secrets', how: 'Pipelines that reach the cloud without a stored key, single sign-on, and access granted by role.', tools: 'Entra ID, workload identity federation, HashiCorp Vault, RBAC', see: ['sonar'] },
+  { layer: 'Cloud infrastructure', how: 'Private networking and least privilege, written as code so it can be reviewed and rebuilt.', tools: 'Terraform, Ansible, Azure, AWS', see: ['sonar'] },
+  { layer: 'Detection', how: 'Metrics, logs and alerts that tell the on-call engineer what broke and why.', tools: 'Prometheus, Grafana, Loki', see: ['root-cause-console'] },
+];
+export const ALSO = 'I write Python (FastAPI), Bash and PowerShell, and administer RHEL and Ubuntu servers and PostgreSQL.';
 
-
-/* "Who am I" on the home page, under "Hi, I'm Aymane Kenbouch." */
-export const INTRO =
-  'I’m a DevSecOps & Cloud Engineer. I graduated from EMI, the Mohammadia School of Engineers, with a Computer Science Engineering degree in IT. ' +
-  'I’m passionate about DevOps security and cloud technologies, and about the impact they have on finance and on the world.';
-
-/* The six cards under "My expertise". */
-export const EXPERTISE = ['DevSecOps & CI/CD', 'Kubernetes', 'Cloud Architecture', 'Infrastructure as Code', 'Security & Compliance', 'Automation & AI'];
-
-/* Home page: the numbered "how I work" rows. The tools show with their logos when one exists (lib/logos.ts). */
-export const PILLARS: { id: string; short: string; title: string; text: string; note: string; tools: string[] }[] = [
-  { id: 'build', short: 'Build', title: 'Pipelines that ship every commit', text: 'CI/CD on GitHub Actions, GitLab, Azure DevOps and Jenkins, with GitOps delivery through Argo CD and Helm, so a merge becomes a safe, repeatable release.', note: 'Every commit, the same safe path.', tools: ['GitHub Actions', 'GitLab CI/CD', 'Azure DevOps', 'Jenkins', 'Argo CD', 'Helm'] },
-  { id: 'secure', short: 'Secure', title: 'Security checks inside the pipeline', text: 'Code scanning, dependency and image scanning, authenticated DAST and policy as code run on every change, and secrets stay out of the repository.', note: 'Caught before it ships.', tools: ['SonarQube', 'Trivy', 'OWASP ZAP', 'OPA', 'HashiCorp Vault'] },
-  { id: 'run', short: 'Run', title: 'Kubernetes and cloud, hardened', text: 'AKS and AWS platforms written in Terraform, locked down with network policies and least privilege, and watched with Prometheus and Grafana.', note: 'Locked down, and watched.', tools: ['Kubernetes', 'Azure', 'AWS', 'Terraform', 'Prometheus', 'Grafana'] },
-  { id: 'automate', short: 'Automate', title: 'AI where it saves real time', text: 'LLM services that write test cases from Jira stories, and Root Cause Console, an AI SRE that investigates incidents read-only and shows its evidence, built with a close eye on cost.', note: 'Find the cause, not just the fix.', tools: ['Python', 'FastAPI', 'Claude', 'Ollama', 'Prometheus', 'Loki'] },
+export const EXPERIENCE: { company: string; roles: { title: string; dates: string }[]; points: string[] }[] = [
+  {
+    company: 'JESA',
+    roles: [
+      { title: 'DevSecOps Engineer', dates: 'Feb to Jun 2026' },
+      { title: 'Cloud Security Engineer, work-study', dates: 'Sep 2025 to Jan 2026' },
+    ],
+    points: [
+      'Migrated production from Ingress NGINX to the Kubernetes Gateway API (Envoy) with zero downtime, by lowering DNS TTLs and shifting traffic progressively.',
+      'Hardened Kubernetes clusters against the CIS Benchmark and automated secrets management with HashiCorp Vault.',
+      'Set up workload identity federation with Entra ID, so pipelines access cloud resources without stored secrets.',
+      'Rolled out static analysis, and ran authenticated OWASP ZAP scans that uncovered OWASP Top 10 vulnerabilities.',
+      'Automated a self-hosted SonarQube on AKS with Terraform and Helm, and added quality gates to the pipelines.',
+      'Compared SAST products with a cost analysis and business case, and designed an access model aligned with ISO 27001.',
+      'Administered Azure DevOps: projects, repositories, YAML pipelines, service connections and self-hosted agents.',
+    ],
+  },
+  {
+    company: 'CEGEDIM',
+    roles: [{ title: 'DevOps Engineer, internship', dates: 'Jul to Aug 2025' }],
+    points: [
+      'Built the GitLab CI/CD pipeline that builds, containerizes and deploys a Python microservice.',
+      'The service writes test cases from Jira user stories with an LLM, and cut manual QA effort by 77%.',
+    ],
+  },
+  {
+    company: 'Thales',
+    roles: [{ title: 'DevOps and Cloud Engineer, work-study', dates: 'Feb to May 2025' }],
+    points: [
+      'Added SAST, secret detection and dependency scanning to GitLab CI/CD pipelines in a defense and aerospace environment.',
+      'Set up monitoring with Prometheus and Grafana, with email alerts on critical events.',
+      'Designed AWS architectures following the Well-Architected Framework.',
+    ],
+  },
 ];
 
-/* Skills page: one card per group. */
-export const SKILLS: { group: string; items: string[] }[] = [
-  { group: 'Cloud', items: ['AWS', 'Azure'] },
-  { group: 'Containers', items: ['Kubernetes', 'Docker', 'Podman'] },
-  { group: 'CI/CD & GitOps', items: ['GitLab CI/CD', 'Azure DevOps', 'Jenkins', 'GitHub Actions', 'Argo CD', 'Helm'] },
-  { group: 'Infrastructure as Code', items: ['Terraform', 'Ansible', 'Bash'] },
-  { group: 'Security', items: ['SonarQube', 'Trivy', 'OWASP ZAP', 'OPA', 'HashiCorp Vault','Ansible-Vault', 'CIS Benchmark', 'ISO 27001'] },
-  { group: 'Monitoring', items: ['Prometheus', 'Grafana'] },
-  { group: 'Linux', items: ['RHEL', 'Ubuntu Server', 'systemd'] },
-  { group: 'Development', items: ['Python', 'Java', 'C/C++', 'TypeScript', 'PostgreSQL', 'MySQL'] },
+export const CERTS: { name: string; issuer: string; verify: string }[] = [
+  { name: 'Solutions Architect – Associate', issuer: 'AWS', verify: 'https://www.credly.com/badges/81615a38-7e55-48c3-bce6-42c02ff81f1e' },
+  { name: 'Certified System Administrator (RHCSA)', issuer: 'Red Hat', verify: 'https://www.credly.com/badges/590d849f-fa92-46ec-9259-e88a9a29f1e4' },
+  { name: 'Azure Administrator Associate (AZ-104)', issuer: 'Microsoft', verify: 'https://learn.microsoft.com/api/credentials/share/fr-fr/AymaneKenbouch-1870/6ED07913BA9A78E0?sharingId=D84AD21052D47B26' },
 ];
 
-/* Certifications page: each badge image links to its official verification page.
-   Put badge images in public/badges/. For a sharper image, download the PNG from Credly (Share > Download image)
-   or Microsoft Learn and replace the file with the same name. */
-export type Cert = { name: string; image: string; verify: string };
-export const CERTS: Cert[] = [
-  { name: 'AWS Certified Solutions Architect – Associate', image: '/badges/aws-saa.png', verify: 'https://www.credly.com/badges/81615a38-7e55-48c3-bce6-42c02ff81f1e' },
-  { name: 'Red Hat Certified System Administrator', image: '/badges/rhcsa.png', verify: 'https://www.credly.com/badges/590d849f-fa92-46ec-9259-e88a9a29f1e4' },
-  { name: 'Microsoft Certified: Azure Administrator Associate', image: '/badges/az-104.png', verify: 'https://learn.microsoft.com/api/credentials/share/fr-fr/AymaneKenbouch-1870/6ED07913BA9A78E0?sharingId=D84AD21052D47B26' },
+export const EDUCATION: { title: string; detail: string }[] = [
+  { title: 'Mohammadia School of Engineers (EMI)', detail: 'Engineering degree in computer engineering, MSc level, 2023 to 2026. As project manager at IEEE EMI, I led a 14-member student team in hackathons.' },
+  { title: 'Preparatory classes (CPGE)', detail: 'Mathematics and physics, 2021 to 2023.' },
+  { title: 'Languages', detail: 'Arabic (native), French (fluent), English (professional).' },
 ];

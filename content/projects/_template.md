@@ -5,27 +5,17 @@
 # Files starting with "_" are ignored, so this template never shows on the site.
 
 title: "My project title"
-summary: "One sentence that says what you built. Shown on the card and under the title."
-result: "The outcome in a few words, e.g. −40% build time"
-categories: ["CI/CD", "Security"]        # first one appears in the breadcrumb
-tags: ["GitHub Actions", "Trivy", "Kubernetes"]   # the first 3 show on the card
-role: "DevSecOps & Cloud Engineer"
+summary: "One sentence that says what you built. Shown in the project list and under the title."
+tags: ["GitHub Actions", "Trivy", "Kubernetes"]   # the first 6 show in the project list
+role: "DevSecOps Engineer"
 year: 2026
 order: 20          # position on the Projects page (smaller = first)
 live: ""           # link to a live site, or leave empty
 repo: ""           # link to the source code, or leave empty
 
-cover:
-  # Option A: a screenshot or drawing. Put the file in public/images/projects/
-  # image: "/images/projects/my-project.png"
-
-  # Option B: a hand-drawn diagram, generated for you.
-  # Write the boxes from left to right. "Title | small text". Start with * to highlight one.
-  sketch:
-    flow: ["Developer | git push", "*Pipeline | scans + tests", "Kubernetes | production"]
-    labels: ["commit", "deploy"]                     # text on the arrows, in order
-    notes:
-      - { text: "every change is checked", to: 2 }   # handwritten note pointing at box 2
+cover:             # optional
+  image: ""        # e.g. "/images/projects/my-project.png"
+  alt: ""          # what the picture shows
 ---
 
 ## The problem

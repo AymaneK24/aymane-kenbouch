@@ -4,16 +4,14 @@ import fs from 'node:fs';
 import path from 'node:path';
 import matter from 'gray-matter';
 import { renderMarkdown, type Heading } from './markdown';
-import type { SketchSpec } from '@/components/Sketch';
 
-export type Cover = { image?: string; alt?: string; sketch?: SketchSpec };
+export type Cover = { image?: string; alt?: string };
 
 export type Project = {
-  slug: string; title: string; summary: string; result: string;
-  categories: string[]; tags: string[]; role: string; year: string; order: number;
+  slug: string; title: string; summary: string;
+  tags: string[]; role: string; year: string; order: number;
   live: string; repo: string; demo: string; cover: Cover; html: string; headings: Heading[];
   stack: { name: string; does: string }[];
-  kpis: { value: string; label: string }[]; isNew: boolean;
 };
 
 export type Post = {
@@ -42,10 +40,8 @@ export function getProjects(): Project[] {
       slug: f.replace(/\.md$/, ''),
       title: data.title || 'Untitled project',
       summary: data.summary || '',
-      result: data.result || '',
-      categories: data.categories || [],
       tags: data.tags || [],
-      role: data.role || 'DevSecOps & Cloud Engineer',
+      role: data.role || 'DevSecOps Engineer',
       year: String(data.year || ''),
       order: Number(data.order ?? 999),
       live: data.live || '',
@@ -53,8 +49,6 @@ export function getProjects(): Project[] {
       demo: data.demo || '',
       stack: data.stack || (data.tags || []).map((name: string) => ({ name, does: '' })),
       cover: data.cover || {},
-      kpis: data.kpis || [],
-      isNew: Boolean(data.new),
       html, headings,
     };
   }).sort((a, b) => a.order - b.order || a.title.localeCompare(b.title));

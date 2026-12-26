@@ -1,8 +1,6 @@
 ---
-title: "Authenticated DAST with OWASP ZAP in Azure DevOps"
-summary: "An Azure DevOps pipeline that signs in to Microsoft Entra ID as an app registration, then runs OWASP ZAP against protected backend APIs using the OpenAPI spec as its scan plan."
-result: "Protected APIs scanned on every run, no human login"
-categories: ["Security", "CI/CD"]
+title: "Authenticated DAST with OWASP ZAP"
+summary: "An Azure DevOps pipeline that signs in to Entra ID as an application, then runs OWASP ZAP against every endpoint in the API’s OpenAPI file."
 tags: ["OWASP ZAP", "Azure DevOps", "Entra ID", "OAuth 2.0", "OpenAPI", "DAST"]
 stack:
   - { name: "OWASP ZAP", does: "The DAST scanner, run against the protected backend APIs." }
@@ -16,7 +14,6 @@ order: 2
 live: ""
 repo: ""
 cover:
-  image: "/images/projects/authenticated-dast/cover.png"
   alt: "Authenticated DAST flow: the pipeline reads the app registration secret, gets a Bearer token from Entra ID, fetches swagger.json, runs OWASP ZAP against the protected API and publishes the reports"
 ---
 
@@ -24,23 +21,23 @@ cover:
 
 Dynamic testing (DAST) attacks a running application the way an outsider would. It finds what static analysis can't see: missing security headers, insecure cookies, misconfigured TLS, and how the app really behaves at runtime.
 
-There was a catch. The backend APIs are not public. Every endpoint sits behind **Microsoft Entra ID**, and user accounts require **multi-factor authentication**. That left the existing scans almost blind:
+The backend APIs here are not public. Every endpoint sits behind Microsoft Entra ID, and user accounts require multi-factor authentication. That left the existing scans almost blind:
 
-- **Without a valid identity**, the scanner gets redirected to the login page and the report has nothing useful about the API.
-- **Browser-based crawling stops at the login.** ZAP's Docker image can drive a headless Firefox (the AJAX Spider and the newer Client Spider), but a crawler that signs in through the UI hits the MFA prompt. Keeping a human in the loop on every pipeline run isn't automation.
+- Without a valid identity, the scanner gets redirected to the login page and the report has nothing useful about the API.
+- **Browser-based crawling stops at the login.** ZAP's Docker image can drive a headless Firefox (the AJAX Spider and the newer Client Spider), but a crawler that signs in through the UI hits the MFA prompt. That would need a person on every pipeline run.
 - **Crawling is never complete for an API.** Even with a session, a spider only finds what the UI happens to call. Endpoints behind specific actions, states or roles, and endpoints no screen uses, are easily missed.
 
 The result was DAST that only covered the login pages, and none of the backend where the data lives.
 
 ## The approach
 
-Two ideas solve both problems.
+Two changes solve this.
 
-**1. Authenticate as a machine, not as a person.** Each application already has an **App Registration** in Entra ID. The pipeline uses the **OAuth 2.0 client credentials flow**: it signs in with the app's client ID and secret, and gets a short-lived **Bearer access token** with no user, no session and no MFA prompt. ZAP then adds that token to every request, so it reaches protected endpoints the way a legitimate client would.
+**1. Sign in as an application.** Each application already has an App Registration in Entra ID. The pipeline uses the OAuth 2.0 client credentials flow: it signs in with the app's client ID and secret, and gets a short-lived Bearer access token with no user, no session and no MFA prompt. ZAP then adds that token to every request, so it reaches protected endpoints the way a legitimate client would.
 
-**2. Replace crawling with the API's own map.** The APIs are already documented with **OpenAPI (Swagger)**. That file lists every endpoint, method and parameter. Given to ZAP's **Automation Framework**, it becomes the scan plan: every documented endpoint is tested, whether or not the UI calls it, and the run is faster and more repeatable than crawling. Spiders can still be added later to find what the spec leaves out.
+**2. Use the API's own documentation instead of crawling.** The APIs are already documented with OpenAPI (Swagger). That file lists every endpoint, method and parameter. Given to ZAP's Automation Framework, it becomes the scan plan: every documented endpoint is tested, whether or not the UI calls it, and the run is faster and more repeatable than crawling. Spiders can still be added later to find what the spec leaves out.
 
-The design fits the existing identity model. It reuses the app registrations and the secrets already kept in Azure DevOps **variable groups**, so it adds no new identity and no new place to manage secrets.
+The design fits the existing identity model. It reuses the app registrations and the secrets already kept in Azure DevOps variable groups, so it adds no new identity and no new place to manage secrets.
 
 The diagram at the top of this page shows the whole flow, numbered step by step.
 
@@ -54,7 +51,7 @@ To prove it end to end, I built a small demo application with an OAuth 2.0 / Ope
 
 ### 1. Keep the app's credentials in a variable group
 
-The app registration's client ID, client secret and tenant ID live in an Azure DevOps **variable group**, with every value marked secret. The pipeline loads the group at start-up.
+The app registration's client ID, client secret and tenant ID live in an Azure DevOps variable group, with every value marked secret. The pipeline loads the group at start-up.
 
 ![Azure DevOps variable group holding ENTRA_CLIENT_ID, ENTRA_CLIENT_SECRET and ENTRA_TENANT_ID as secrets](/images/projects/authenticated-dast/variable-group.png "The variable group: app registration credentials stored as secrets")
 
@@ -130,7 +127,7 @@ PY
 
 ### 4. Run ZAP with the token and the OpenAPI plan
 
-The ZAP **Automation Framework** plan imports the OpenAPI file as its list of targets:
+The ZAP Automation Framework plan imports the OpenAPI file as its list of targets:
 
 ```yaml title="automation.yaml (excerpt)"
 env:
@@ -152,7 +149,7 @@ jobs:
   # 2. then the active scan and the HTML/JSON report jobs
 ```
 
-ZAP runs in its official container. Its **replacer** rule adds the `Authorization: Bearer …` header to every request it sends:
+ZAP runs in its official container. Its replacer rule adds the `Authorization: Bearer …` header to every request it sends:
 
 ```bash title="Run ZAP authenticated scan"
 docker run --user root --rm \
@@ -168,7 +165,7 @@ docker run --user root --rm \
 
 ### 5. Publish the reports
 
-Both reports are published as pipeline artifacts. `condition: always()` keeps them even when the scan fails, which is exactly when you need them:
+Both reports are published as pipeline artifacts. `condition: always()` keeps them even when the scan fails:
 
 ```yaml title="azure-pipelines.yml"
 - task: PublishBuildArtifacts@1
@@ -194,7 +191,7 @@ Both reports are published as pipeline artifacts. `condition: always()` keeps th
 
 ![ZAP finding on the protected /api/dashboard endpoint](/images/projects/authenticated-dast/zap-protected-endpoint.png "A finding on /api/dashboard, which the unauthenticated scan never reached")
 
-The demo run found **11 types of issues**: no high, 2 medium, 5 low and 4 informational. Among them were a missing or incomplete Content Security Policy, a cookie with `SameSite=None`, no HSTS header, a missing `X-Content-Type-Options` header, and the server version leaking in a response header. These are real, fixable hardening issues.
+The demo run found 11 types of issues: no high, 2 medium, 5 low and 4 informational. Among them were a missing or incomplete Content Security Policy, a cookie with `SameSite=None`, no HSTS header, a missing `X-Content-Type-Options` header, and the server version leaking in a response header.
 
 ![ZAP summary: 0 high, 2 medium, 5 low, 4 informational](/images/projects/authenticated-dast/zap-summary.png "Summary of alerts by risk level")
 
@@ -202,15 +199,15 @@ The demo run found **11 types of issues**: no high, 2 medium, 5 low and 4 inform
 
 In summary:
 
-- **Backend APIs behind Entra ID are tested automatically**, with no user account, no MFA prompt and no human in the loop.
-- **Repeatable coverage of every documented endpoint**, taken from the OpenAPI spec instead of crawling.
+- Backend APIs behind Entra ID are tested automatically, with no user account, no MFA prompt and no human in the loop.
+- Repeatable coverage of every documented endpoint, taken from the OpenAPI spec instead of crawling.
 - **No new secrets to manage**: the scan reuses the app registration and the variable group, and the token is masked in every log.
-- **Traceable results**: HTML and JSON reports on every run, and the pipeline can stop a release when a **high** severity issue appears.
+- **Traceable results**: HTML and JSON reports on every run, and the pipeline can stop a release when a high severity issue appears.
 
 ## What's next: drop the client secret
 
-The client credentials flow still relies on a stored secret. The next step is **workload identity federation**: the pipeline gets an ID token from Azure DevOps, Entra ID trusts it through a federated credential, and no secret is stored anywhere. This is the same keyless approach I used for Azure deployments.
+The client credentials flow still relies on a stored secret. The next step is workload identity federation: the pipeline gets an ID token from Azure DevOps, Entra ID trusts it through a federated credential, and no secret is stored anywhere. This is the same keyless approach I used for Azure deployments.
 
 ![Workload identity federation: the pipeline task requests an ID token from Azure DevOps, logs in to Entra ID with it, gets an access token and uses it on Azure](/images/projects/authenticated-dast/workload-identity-federation.png "Workload identity federation between Azure DevOps and Entra ID. Diagram: Microsoft Learn")
 
-Two other improvements are planned: exporting ZAP results as **SARIF**, so findings show up next to code scanning results in Azure DevOps, and adding **fuzzing** to widen what each scan covers.
+Two other improvements are planned: exporting ZAP results as SARIF, so findings show up next to code scanning results in Azure DevOps, and adding fuzzing to widen what each scan covers.

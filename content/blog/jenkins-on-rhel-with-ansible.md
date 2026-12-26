@@ -5,47 +5,44 @@ category: "CI/CD"
 tags: ["ansible", "jenkins", "rhel", "automation"]
 excerpt: "Installing Jenkins by hand works once. Here is how I provision it on Red Hat Enterprise Linux with Ansible roles, so the server can be rebuilt identically in minutes, plus the mistakes I hit on the way."
 draft: false
-cover:
-  image: "/images/blog/jenkins-ansible-rhel/cover.png"
-  alt: "Ansible reads its roles, connects to the RHEL VM over SSH, installs Jenkins, and the admin unlocks it in the browser"
 ---
 
-Most Jenkins servers start the same way: someone follows a tutorial, types twenty commands over SSH, tweaks a firewall rule, and it works. Six months later nobody remembers which Java version was installed, why port 8080 is open, or what was changed in the systemd unit. When the VM dies, rebuilding it is an archaeology project.
+Most Jenkins servers start the same way: someone follows a tutorial, types twenty commands over SSH, tweaks a firewall rule, and it works. Six months later nobody remembers which Java version was installed, why port 8080 is open, or what was changed in the systemd unit. When the VM dies, nobody can rebuild it the same way.
 
-The fix is to stop installing servers by hand and **describe them as code**. In this post I provision a Red Hat Enterprise Linux 9 VM and install Jenkins on it with Ansible: one command, from a bare VM to the Jenkins setup wizard, and the same result every time it runs.
+In this post I provision a Red Hat Enterprise Linux 9 VM and install Jenkins on it with Ansible: one command, from a bare VM to the Jenkins setup wizard, and the same result every time it runs.
 
 ## What is Jenkins?
 
-[Jenkins](https://www.jenkins.io/) is an open-source automation server, and one of the most widely used CI/CD tools. It watches your repositories and runs **pipelines**: build the code, run the tests, scan it, package it and deploy it.
+[Jenkins](https://www.jenkins.io/) is an open-source automation server, and one of the most widely used CI/CD tools. It watches your repositories and runs pipelines: build the code, run the tests, scan it, package it and deploy it.
 
 A Jenkins installation has two kinds of machines:
 
-- **The controller** stores the configuration, schedules jobs, keeps the build history and serves the web UI.
-- **Agents** are the machines that actually run the builds. Each agent has **labels** (`linux`, `windows`, `docker`…) and a pipeline asks for the label it needs.
+- The controller stores the configuration, schedules jobs, keeps the build history and serves the web UI.
+- Agents are the machines that actually run the builds. Each agent has labels (`linux`, `windows`, `docker`…) and a pipeline asks for the label it needs.
 
 Its strength is its ecosystem: thousands of plugins connect it to Git, Docker, Kubernetes, cloud providers, security scanners and chat tools.
 
 ## What is Ansible?
 
-[Ansible](https://docs.ansible.com/) is a configuration management and automation tool. You describe the **state** a server should be in, and Ansible makes it so.
+[Ansible](https://docs.ansible.com/) is a configuration management and automation tool. You describe the state a server should be in, and Ansible makes it so.
 
 - **Agentless.** It connects over plain SSH and runs small Python modules on the target. Nothing to install on the servers.
 - **Declarative and idempotent.** A task says "Jenkins installed, port 8080 open", not "run these commands". Run it twice and the second run changes nothing.
 - **Readable.** Playbooks are YAML, so they can be reviewed in a merge request like any other code.
 
-The vocabulary you need for this post: the **inventory** lists the servers, a **playbook** maps groups of servers to **roles**, and a role groups the **tasks**, **handlers** and **templates** for one job.
+The vocabulary you need for this post: the inventory lists the servers, a playbook maps groups of servers to roles, and a role groups the tasks, handlers and templates for one job.
 
 ## Why provision Jenkins with Ansible?
 
-A single controller is only the start. Real Jenkins setups grow into a **controller plus agents for different environments**:
+A single controller is only the start. Real Jenkins setups grow into a controller plus agents for different environments:
 
 ![Jenkins controller connected to four kinds of agents: Linux, Windows, Docker containers and Kubernetes pods, each with a label](/images/blog/jenkins-ansible-rhel/agents.png "A controller and agents for different environments, picked by label")
 
-- A **Linux agent** builds Java, Python or Node projects and container images.
-- A **Windows agent** builds .NET applications and installers, which a Linux machine can't do.
-- **Docker agents** start a fresh container for each build, with exactly the tools that build needs, then delete it.
-- **Kubernetes pods** do the same at scale, and scale down to zero when nobody is building.
-- Separate agents per **environment** (dev, staging, prod) keep production credentials on machines that only run production deployments.
+- A Linux agent builds Java, Python or Node projects and container images.
+- A Windows agent builds .NET applications and installers, which a Linux machine can't do.
+- Docker agents start a fresh container for each build, with exactly the tools that build needs, then delete it.
+- Kubernetes pods do the same at scale, and scale down to zero when nobody is building.
+- Separate agents per environment (dev, staging, prod) keep production credentials on machines that only run production deployments.
 
 A pipeline just asks for a label, and Jenkins sends the job to a matching agent:
 
@@ -58,7 +55,7 @@ pipeline {
 }
 ```
 
-Every VM in that picture needs the same care: Java, users, firewall rules, SELinux and tools in the right versions. With Ansible, the controller and every agent come from the **same versioned roles**. Adding an agent is one inventory line, and a dead controller is rebuilt in minutes instead of days.
+Every VM in that picture needs the same care: Java, users, firewall rules, SELinux and tools in the right versions. With Ansible, the controller and every agent come from the same versioned roles. Adding an agent is one inventory line, and a dead controller is rebuilt in minutes instead of days.
 
 ## The lab
 
@@ -77,11 +74,11 @@ Every VM in that picture needs the same care: Java, users, firewall rules, SELin
    ```bash
    sudo apt install -y pipx && pipx install --include-deps ansible
    ```
-2. **A RHEL 9 VM** with a user in the `wheel` group, so it can use sudo:
+2. A RHEL 9 VM with a user in the `wheel` group, so it can use sudo:
    ```bash
    sudo usermod -aG wheel server
    ```
-3. **SSH key access** to that user. `ssh-copy-id` installs the key for the user you name, so name it:
+3. SSH key access to that user. `ssh-copy-id` installs the key for the user you name, so name it:
    ```bash
    ssh-copy-id -i ~/.ssh/id_rsa.pub server@192.168.100.33
    ssh server@192.168.100.33      # must log in with no password
@@ -148,7 +145,7 @@ jenkins_java_opts: "-Djava.awt.headless=true -Xms512m -Xmx1024m"
 
 ### 3. The Jenkins role
 
-The heart of the role is the official LTS repository. **Watch the signing key**: Jenkins rotated its repository key for LTS 2.541.1 (January 2026), so most tutorials, which still import the 2023 key, now fail the GPG check.
+The heart of the role is the official LTS repository. Watch the signing key: Jenkins rotated its repository key for LTS 2.541.1 (January 2026), so most tutorials, which still import the 2023 key, now fail the GPG check.
 
 ```yaml title="roles/jenkins/defaults/main.yml"
 jenkins_repo_file: https://pkg.jenkins.io/rpm-stable/jenkins.repo
@@ -199,7 +196,7 @@ jenkins_repo_key: https://pkg.jenkins.io/rpm-stable/jenkins.io-2026.key
   delay: 5
 ```
 
-The port is set in a **systemd override**, never in the packaged unit file, so a Jenkins upgrade can't overwrite it:
+The port is set in a systemd override, never in the packaged unit file, so a Jenkins upgrade can't overwrite it:
 
 ```ini title="roles/jenkins/templates/override.conf.j2"
 [Service]
@@ -210,9 +207,9 @@ Environment="JAVA_OPTS={{ jenkins_java_opts }}"
 A few design choices worth copying:
 
 - **SELinux stays enforcing.** If you change the port, the role labels it with `seport` instead of turning SELinux off.
-- **Handlers** restart Jenkins only when its configuration actually changed.
-- **A health check** waits for the login page, so a green run means Jenkins really answers, not just that a package was installed.
-- The last tasks **read the initial admin password** and print it, so you never have to SSH in to finish the setup.
+- Handlers restart Jenkins only when its configuration actually changed.
+- A health check waits for the login page, so a green run means Jenkins really answers, not just that a package was installed.
+- The last tasks read the initial admin password and print it, so you never have to SSH in to finish the setup.
 
 ## Running it
 
@@ -237,15 +234,15 @@ The handlers reload systemd and restart Jenkins once, the health check passes, a
 
 ## Finishing the setup in the browser
 
-Open `http://192.168.100.33:8080`, paste the password from the playbook output, and choose **Install suggested plugins**. The screenshots are in French because that's my browser's language.
+Open `http://192.168.100.33:8080`, paste the password from the playbook output, and choose Install suggested plugins. The screenshots are in French because that's my browser's language.
 
 ![The Jenkins setup wizard installing the suggested plugins: Folders, Git, Pipeline, Credentials Binding and more](/images/blog/jenkins-ansible-rhel/plugins.png "The setup wizard installs the suggested plugins")
 
-Create the first admin user, keep the instance URL, and Jenkins is ready: **Jenkins 2.580.2 LTS** running on RHEL 9, provisioned without a single manual command on the server.
+Create the first admin user, keep the instance URL, and Jenkins is ready: Jenkins 2.580.2 LTS running on RHEL 9, provisioned without a single manual command on the server.
 
 ![The Jenkins dashboard: Welcome to Jenkins, with create a job and set up an agent](/images/blog/jenkins-ansible-rhel/dashboard.png "The Jenkins dashboard, ready for the first pipeline")
 
-## What went wrong (so it doesn't for you)
+## What went wrong
 
 Every one of these happened during this lab:
 
@@ -266,4 +263,4 @@ Every one of these happened during this lab:
 - **HTTPS**: an Nginx reverse proxy role in front of Jenkins, then close port 8080.
 - **Test the roles**: Molecule runs them in throwaway containers on every merge request.
 
-The full project is a few small files, but it changes how you treat a server: not something you install, but something you can **rebuild on demand**.
+The full project is a few small files, and with them the server can be rebuilt on demand.

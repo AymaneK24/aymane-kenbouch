@@ -1,8 +1,6 @@
 ---
-title: "Skeptic: a free Zero Trust toolkit for DevOps"
-summary: "A free web toolkit I built in my spare time. It turns DevSecOps and cloud best practices into checklists, generators and guides teams can use straight away, with no sign-up."
-result: "13 free tools, live"
-categories: ["Security", "CI/CD", "Cloud"]
+title: "Skeptic"
+summary: "A free website with 13 tools for securing pipelines, containers and cloud accounts. It generates pipelines and policies you can use, and needs no sign-up."
 tags:
   ["Next.js", "TypeScript", "GitHub Actions", "OPA", "Kubernetes", "Terraform"]
 stack:
@@ -24,9 +22,9 @@ cover:
 
 ## Why I built it
 
-Most security advice for pipelines and cloud accounts lives in long documents, vendor blogs and PDF checklists. Teams agree with it, then go back to shipping, because turning a 40-page benchmark into a working pipeline takes time nobody has.
+Most security advice for pipelines and cloud accounts lives in long documents, and turning a benchmark into a working pipeline takes time.
 
-Skeptic is my answer to that, built in my free time. Its idea is in its tagline: **trust nothing, ship anyway**. Every commit, token and deployment has to prove itself, and the site gives you the actual pipeline, policy or checklist to make that happen. It is free, it needs no account, and nothing you type leaves your browser.
+I built Skeptic in my free time to shorten that step. It gives you the pipeline, the policy or the checklist itself. It is free, it needs no account, and nothing you type leaves your browser.
 
 ## What's inside
 
@@ -34,13 +32,13 @@ The tools follow the path of a change, from the code to the cloud.
 
 ### Is my pipeline safe?
 
-A checklist of 17 practices grouped by area: source and access, secrets, the pipeline itself, build and artifacts, and deploy and run. Tick what your CI/CD already does and you get a score and the **three fixes worth making first**. Each item has a "Why it matters" note.
+A checklist of 17 practices grouped by area: source and access, secrets, the pipeline itself, build and artifacts, and deploy and run. Tick what your CI/CD already does and you get a score and the three fixes worth making first. Each item has a "Why it matters" note.
 
 ![The pipeline check: a score of 18%, "Needs work", and the three next fixes](/images/projects/skeptic/pipeline-check.jpg "Is my pipeline safe? A score and the next fixes, ranked")
 
 ### Build me a pipeline
 
-Pick a CI system (**GitHub Actions, GitLab CI, Azure DevOps or Jenkins**) and the checks you want: secret scanning, code scanning (SAST), dependency scanning, Terraform checks, container image scanning and an SBOM. Skeptic writes a ready-to-paste pipeline with least-privilege permissions and **keyless cloud login through OIDC**, so no cloud keys are stored in the CI system.
+Pick a CI system (GitHub Actions, GitLab CI, Azure DevOps or Jenkins) and the checks you want: secret scanning, code scanning (SAST), dependency scanning, Terraform checks, container image scanning and an SBOM. Skeptic writes a ready-to-paste pipeline with least-privilege permissions and keyless cloud login through OIDC, so no cloud keys are stored in the CI system.
 
 ![Choosing a CI system and the checks to include](/images/projects/skeptic/pipeline-builder.jpg "Pick a CI system and the checks you want")
 
@@ -52,8 +50,8 @@ Every check uses a free default tool, such as Gitleaks for secrets or Trivy for 
 
 ### Harden containers and Kubernetes
 
-- **Harden containers** turns Dockerfile rules into **policy as code**: Open Policy Agent rules written in Rego and checked by Conftest on every change. The policy blocks unpinned base images, root users, secrets in the image, unverified downloads and `sudo`.
-- **Harden Kubernetes** gives a 17-point hardening checklist (cluster access, workloads, network, secrets) plus hardened manifests for a typical web workload.
+- Harden containers turns Dockerfile rules into policy as code: Open Policy Agent rules written in Rego and checked by Conftest on every change. The policy blocks unpinned base images, root users, secrets in the image, unverified downloads and `sudo`.
+- Harden Kubernetes gives a 17-point hardening checklist (cluster access, workloads, network, secrets) plus hardened manifests for a typical web workload.
 
 ![Dockerfile rules turned into an OPA policy, with the list of what each rule enforces](/images/projects/skeptic/containers-policy.jpg "Harden containers: Dockerfile rules as an OPA/Rego policy")
 
@@ -79,39 +77,39 @@ FAIL - Dockerfile - main - The final stage never sets USER, so the container run
 
 ### Sign your software
 
-Explains the supply-chain problem in plain words, then walks through **keyless signing with Sigstore Cosign**: the pipeline proves who it is, gets a short-lived certificate, signs the image, and production only runs images that carry a valid signature from your own pipeline.
+Explains the supply-chain problem, then walks through keyless signing with Sigstore Cosign: the pipeline proves who it is, gets a short-lived certificate, signs the image, and production only runs images that carry a valid signature from your own pipeline.
 
 ![Sign your software: the problem, the solution and how keyless signing works](/images/projects/skeptic/signing.jpg "Sign your software: how keyless signing protects the supply chain")
 
 ### Leaked a key?
 
-An incident runbook for the worst afternoon of the week. Pick what leaked (an AWS key, Azure secret, GitHub token, Azure DevOps PAT or GitLab token) and get the steps **in the right order**: revoke first, investigate second, clean the history last. Each step has the exact command to copy.
+An incident runbook. Pick what leaked (an AWS key, Azure secret, GitHub token, Azure DevOps PAT or GitLab token) and get the steps in the right order: revoke first, investigate second, clean the history last. Each step has the exact command to copy.
 
 ![Leaked a key? Ordered steps with the exact command to deactivate an AWS key](/images/projects/skeptic/leaked-key.jpg "Leaked a key? Revoke first, investigate second, clean up last")
 
 ### Threat model
 
-Say what you are protecting (a web app or API, a CI/CD pipeline, a Kubernetes cluster or a cloud account) and switch on the facts that apply, such as "reachable from the internet" or "keeps cloud keys in CI/CD". You get the likely threats, **ranked by risk and labelled with STRIDE**, each with a concrete fix.
+Say what you are protecting (a web app or API, a CI/CD pipeline, a Kubernetes cluster or a cloud account) and switch on the facts that apply, such as "reachable from the internet" or "keeps cloud keys in CI/CD". You get the likely threats, ranked by risk and labelled with STRIDE, each with a concrete fix.
 
 ![Threat model: pick a system, switch on what applies, get ranked threats with fixes](/images/projects/skeptic/threat-model.jpg "Threat model: ranked threats, each with a fix")
 
 ### Which cloud?
 
-A decision helper built on the **six pillars of the AWS Well-Architected Framework**. You weight each pillar, enter your team's experience and switch on must-haves such as data residency, HIPAA, PCI DSS or FedRAMP High. A radar chart compares AWS, Azure, Google Cloud and a private cloud, with a fit percentage for each.
+A decision helper built on the six pillars of the AWS Well-Architected Framework. You weight each pillar, enter your team's experience and switch on must-haves such as data residency, HIPAA, PCI DSS or FedRAMP High. A radar chart compares AWS, Azure, Google Cloud and a private cloud, with a fit percentage for each.
 
 ![Which cloud? Experience, must-haves and a radar chart of pillar scores for four providers](/images/projects/skeptic/which-cloud.jpg "Which cloud? Six weighted pillars compared on a radar chart")
 
 ### Save money, Terraform and cloud checks
 
-- **Save money** estimates monthly savings from shutting down non-production at night, Spot instances and commitment discounts, then links step-by-step guides for AWS, Azure and Kubernetes (Spot, Karpenter, KEDA).
-- **Check my Terraform** is a 14-point review for infrastructure code, plus a safe remote state backend to start from.
-- **Is my cloud safe?** is a baseline review for a new or existing AWS or Azure account.
+- Save money estimates monthly savings from shutting down non-production at night, Spot instances and commitment discounts, then links step-by-step guides for AWS, Azure and Kubernetes (Spot, Karpenter, KEDA).
+- Check my Terraform is a 14-point review for infrastructure code, plus a safe remote state backend to start from.
+- Is my cloud safe? is a baseline review for a new or existing AWS or Azure account.
 
 ![Save money: an estimator showing about 4,649 a month in possible savings](/images/projects/skeptic/save-money.jpg "Save money: estimate first, then follow the guides")
 
-### Why it matters, in numbers
+### Threat dashboard
 
-The home page opens with a small threat dashboard built from public sources: CVEs published per year, the pace of new vulnerabilities, and how many entries CISA adds each month to its **Known Exploited Vulnerabilities** catalog. Each figure links to its source and shows the date it was collected.
+The home page opens with a small threat dashboard built from public sources: CVEs published per year, the pace of new vulnerabilities, and how many entries CISA adds each month to its Known Exploited Vulnerabilities catalog. Each figure links to its source and shows the date it was collected.
 
 ![Threat dashboard: 48,185 CVEs in 2025, a new CVE about every 10 minutes, and the CISA KEV catalog by month](/images/projects/skeptic/threat-dashboard.jpg "The threat dashboard on the home page, with sources and dates")
 

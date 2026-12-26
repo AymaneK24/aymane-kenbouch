@@ -1,11 +1,11 @@
 import Link from 'next/link';
-import PageHead from '@/components/PageHead';
 
 export default function NotFound() {
   return (
-    <>
-      <PageHead title="Page not found" lede="That page doesn’t exist." />
-      <div className="wrap"><Link className="ob" href="/">Back to home</Link></div>
-    </>
+    <div className="wrap page">
+      <h1>Page not found</h1>
+      <p className="lede">This address doesn’t exist, or the page has moved.</p>
+      <p><Link href="/">Go to the home page</Link></p>
+    </div>
   );
 }
