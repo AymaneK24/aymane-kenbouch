@@ -23,7 +23,7 @@ CERT = {
 EN = dict(
     lang='en', out=ROOT / 'public/resume/Aymane-Kenbouch-Resume.pdf',
     role='DevSecOps and Cloud Security Hardening Engineer',
-    heads=dict(xp='Experience', projects='Projects', skills='Skills', certs='Certifications', edu='Education and languages'),
+    heads=dict(xp='Experience', projects='Projects', skills='Skills', certs='Certifications and training', edu='Education and languages'),
     profile='DevSecOps engineer with a computer engineering degree from EMI (MSc level) and internship and work-study experience at JESA, Thales and CEGEDIM. I build security checks into CI/CD pipelines, harden Kubernetes clusters, and replace stored secrets with federated identity.',
     xp=[
         ('EPM Consultant (Pigment)', 'MetriWaves, Rabat', 'Sep 2026 – Oct 2026', [
@@ -61,8 +61,8 @@ EN = dict(
         ('Platforms', 'Kubernetes (AKS), Docker, Podman, Azure, AWS, RHEL 9, Ubuntu Server, VMware'),
         ('Monitoring and code', 'Prometheus, Grafana, Loki, Python, Bash, PowerShell'),
     ],
-    certs=[('Red Hat Certified System Administrator (RHCSA)', 'rhcsa'), ('Red Hat Certified Specialist, Linux Automation with Ansible', 'ansible'),
-           ('AWS Certified Solutions Architect – Associate', 'aws'), ('Microsoft Certified: Azure Administrator Associate', 'azure')],
+    certs=[('Red Hat Certified System Administrator (RHCSA)', 'rhcsa'), ('AWS Certified Solutions Architect – Associate', 'aws'),
+           ('Microsoft Certified: Azure Administrator Associate', 'azure'), ('Red Hat Academy course: Linux Automation with Ansible', 'ansible')],
     edu=[('Mohammadia School of Engineers (EMI), Computer Engineering, MSc level', '2023 – 2026'), ('Preparatory classes (CPGE), Mathematics and Physics', '2021 – 2023')],
     langs='French (fluent), English (fluent), Arabic (native)',
 )
@@ -70,7 +70,7 @@ EN = dict(
 FR = dict(
     lang='fr', out=ROOT / 'public/resume/Aymane-Kenbouch-CV-FR.pdf',
     role='Ingénieur DevSecOps, durcissement et sécurité cloud',
-    heads=dict(xp='Expérience', projects='Projets', skills='Compétences', certs='Certifications', edu='Formation et langues'),
+    heads=dict(xp='Expérience', projects='Projets', skills='Compétences', certs='Certifications et cours', edu='Formation et langues'),
     profile='Ingénieur DevSecOps diplômé de l’EMI (Bac+5, niveau master), avec une expérience en stage et en alternance chez JESA, Thales et CEGEDIM. J’intègre les contrôles de sécurité aux pipelines CI/CD, je durcis des clusters Kubernetes et je remplace les secrets stockés par la fédération d’identité.',
     xp=[
         ('Consultant EPM (Pigment)', 'MetriWaves, Rabat', 'sept. 2026 – oct. 2026', [
@@ -108,7 +108,7 @@ FR = dict(
         ('Plateformes', 'Kubernetes (AKS), Docker, Podman, Azure, AWS, RHEL 9, Ubuntu Server, VMware'),
         ('Surveillance et code', 'Prometheus, Grafana, Loki, Python, Bash, PowerShell'),
     ],
-    certs=EN['certs'],
+    certs=EN['certs'][:3] + [('Cours Red Hat Academy : Linux Automation with Ansible', 'ansible')],
     edu=[('École Mohammadia d’Ingénieurs (EMI), ingénieur en informatique, Bac+5', '2023 – 2026'), ('CPGE, mathématiques et physique', '2021 – 2023')],
     langs='Français (courant), anglais (courant), arabe (langue maternelle)',
 )

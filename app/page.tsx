@@ -176,7 +176,7 @@ export default function Home() {
 
       <section className="wrap back">
         <div>
-          <h2>Certifications</h2>
+          <h2>Certifications and training</h2>
           <ul className="plain certs">
             {CERTS.map((c) => (
               <li key={c.name}>

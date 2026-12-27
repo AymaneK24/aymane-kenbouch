@@ -69,12 +69,12 @@ export const EXPERIENCE: { company: string; roles: { title: string; dates: strin
   },
 ];
 
-/* `badge` is an image in public/badges. Without one, `short` is shown in its place. */
+/* Certifications first, then courses: say "course" when there was no exam. `badge` is an image in public/badges. Without one, `short` is shown in its place. */
 export const CERTS: { name: string; issuer: string; verify: string; badge?: string; short: string }[] = [
   { name: 'Solutions Architect – Associate', issuer: 'AWS', verify: 'https://www.credly.com/badges/81615a38-7e55-48c3-bce6-42c02ff81f1e', badge: '/badges/aws-saa.png', short: 'AWS' },
   { name: 'Certified System Administrator (RHCSA)', issuer: 'Red Hat', verify: 'https://www.credly.com/badges/590d849f-fa92-46ec-9259-e88a9a29f1e4', badge: '/badges/rhcsa.png', short: 'RHCSA' },
-  { name: 'Certified Specialist, Linux Automation with Ansible', issuer: 'Red Hat', verify: 'https://www.credly.com/badges/6d0ddf0f-8321-4943-bff4-4f4892237883', short: 'Ansible' },
   { name: 'Azure Administrator Associate (AZ-104)', issuer: 'Microsoft', verify: 'https://learn.microsoft.com/api/credentials/share/fr-fr/AymaneKenbouch-1870/6ED07913BA9A78E0?sharingId=D84AD21052D47B26', badge: '/badges/az-104.png', short: 'AZ-104' },
+  { name: 'Academy course, Enterprise Linux Automation with Ansible', issuer: 'Red Hat', verify: 'https://www.credly.com/badges/6d0ddf0f-8321-4943-bff4-4f4892237883', badge: '/badges/ansible.png', short: 'Ansible course' },
 ];
 
 export const EDUCATION: { school: string; href?: string; degree: string; dates: string; detail?: string }[] = [
