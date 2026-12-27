@@ -13,7 +13,7 @@ export default function Home() {
     return p;
   };
   const rcc = get('root-cause-console'), aks = get('aks-hardening'), pipe = get('devsecops-pipeline');
-  const sonar = get('sonar'), dast = get('dast');
+  const sonar = get('sonar'), dast = get('dast'), tests = get('ai-tests'), skeptic = get('skeptic');
   const layers = LAYERS.map((l) => ({ ...l, links: l.see.map(get).map((p) => ({ href: `/projects/${p.slug}/`, label: p.title })) }));
   return (
     <>
@@ -79,6 +79,23 @@ export default function Home() {
           </dl>
         </article>
 
+        <article className="split even">
+          <div>
+            <h3>{tests.title}</h3>
+            <p className="mono">{tests.name}</p>
+            <p>A Python service that runs as a scheduled GitLab CI/CD pipeline. It reads user stories from Jira, writes the test cases with an LLM, and publishes them to Xray only when they pass its quality rules. Built at CEGEDIM, where it cut manual QA effort by 77%.</p>
+            <Links p={tests} caseStudy />
+          </div>
+          <table>
+            <caption>One pipeline run on a sample story</caption>
+            <tbody>
+              <tr><th scope="row">Before</th><td>Story not covered by any test</td></tr>
+              <tr><th scope="row">Created</th><td>6 test cases, 4 steps each</td></tr>
+              <tr><th scope="row">After</th><td>Story covered, tests ready to run</td></tr>
+            </tbody>
+          </table>
+        </article>
+
         <article className="split">
           <div>
             <h3>{aks.title}</h3>
@@ -140,11 +157,11 @@ export default function Home() {
           </table>
         </article>
 
-        <article className="small">
-          <h3>Smaller projects</h3>
-          <ul>
-            {['skeptic', 'ai-tests'].map(get).map((p) => <li key={p.slug}><Link href={`/projects/${p.slug}/`}>{p.title}</Link>. {p.summary}</li>)}
-          </ul>
+        <article>
+          <h3>{skeptic.title}</h3>
+          <p className="mono">{skeptic.name}</p>
+          <p>{skeptic.summary}</p>
+          <Links p={skeptic} caseStudy />
         </article>
       </div></section>
 

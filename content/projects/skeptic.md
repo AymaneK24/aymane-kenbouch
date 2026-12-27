@@ -14,7 +14,7 @@ stack:
 status: "Live, public source"
 role: "Creator, design to deployment"
 year: 2026
-order: 5
+order: 6
 live: "https://aymanek24.github.io/Skeptic/"
 repo: "https://github.com/AymaneK24/Skeptic"
 cover:

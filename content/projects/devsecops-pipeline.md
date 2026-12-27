@@ -25,7 +25,7 @@ stack:
 status: "Lab project, public source"
 role: "DevSecOps Engineer, personal project"
 year: 2025
-order: 2
+order: 3
 live: ""
 repo: "https://github.com/AymaneK24/DevSecOps_Netflix_Monitoring-Alerting"
 cover:

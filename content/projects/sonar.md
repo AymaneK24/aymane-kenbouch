@@ -25,7 +25,7 @@ stack:
 status: "Proof of concept"
 role: "DevSecOps Engineer"
 year: 2026
-order: 3
+order: 4
 live: ""
 repo: ""
 cover:

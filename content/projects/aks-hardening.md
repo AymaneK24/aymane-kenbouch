@@ -15,7 +15,7 @@ stack:
 status: "Demo project, public source"
 role: "DevSecOps Engineer"
 year: 2025
-order: 1
+order: 2
 live: ""
 repo: "https://github.com/AymaneK24/Harden-kubernetes-security"
 cover:

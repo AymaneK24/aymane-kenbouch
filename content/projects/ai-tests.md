@@ -13,7 +13,7 @@ stack:
 status: "Internship project"
 role: "Developer, AI and CI/CD integration"
 year: 2025
-order: 6
+order: 1
 live: ""
 repo: ""
 cover:
