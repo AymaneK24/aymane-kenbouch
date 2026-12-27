@@ -1,5 +1,5 @@
 ---
-title: "Dynamic application security testing"
+title: "Dynamic application security testing (DAST)"
 name: "OWASP ZAP in Azure DevOps"
 summary: "An Azure DevOps pipeline that signs in to Entra ID as an application, then runs OWASP ZAP against every endpoint in the API’s OpenAPI file."
 tags: ["OWASP ZAP", "Azure DevOps", "Entra ID", "OAuth 2.0", "OpenAPI", "DAST"]

@@ -1,5 +1,5 @@
 ---
-title: "Static application security testing"
+title: "Static application security testing (SAST)"
 name: "SonarQube on Azure (AKS)"
 summary: "A proof of concept for running SonarQube Server at enterprise scale: private networking, single sign-on, access by role, a costed Azure architecture and a pull-request quality gate."
 tags:

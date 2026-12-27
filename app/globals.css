@@ -100,6 +100,13 @@ section + section { margin-top: var(--gap); }
 .stack li p { margin-bottom: 10px; }
 .stack .tools { font: 14px/1.6 var(--mono); }
 
+/* education */
+.edu { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px 48px; }
+.edu > div { border-top: 1px solid var(--ink); padding-top: 16px; }
+.edu h3 { margin-bottom: 10px; }
+.edu p { margin-bottom: 10px; max-width: 52ch; }
+.edu .mono { display: block; margin-top: 2px; }
+
 /* projects: a grey band with one white card each */
 .band { background: var(--soft); padding-block: clamp(56px, 8vw, 96px); }
 #projects .big { margin-bottom: 32px; }
@@ -130,7 +137,7 @@ section + section { margin-top: var(--gap); }
 .facts dd { color: var(--ink); }
 .facts .live, .live { width: fit-content; background: var(--yellow); color: var(--ink); font-weight: 500; padding: 0 6px; }
 
-#experience > .big, #blog > .big { margin-bottom: 32px; }
+#education > .big, #experience > .big, #blog > .big { margin-bottom: 32px; }
 .job { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 16px 48px; padding: 32px 0; border-top: 1px solid var(--line); }
 .job h3 { margin-bottom: 10px; }
 .job p { margin-bottom: 10px; line-height: 1.4; }
@@ -152,7 +159,6 @@ section + section { margin-top: var(--gap); }
 .foot { background: var(--yellow); color: var(--ink); margin-top: var(--gap); padding-block: 56px 48px; }
 .foot a { color: var(--ink); text-decoration-color: currentColor; }
 .foot .mail { display: inline-block; font-size: clamp(22px, 4.6vw, 52px); font-weight: 500; line-height: 1.2; letter-spacing: -.04em; margin-bottom: 16px; overflow-wrap: anywhere; }
-.foot .colophon { font-size: 15px; max-width: 70ch; margin: 40px 0 0; }
 
 /* ---------- inner pages ---------- */
 .page { padding-top: clamp(40px, 6vw, 72px); }
@@ -207,7 +213,7 @@ section + section { margin-top: var(--gap); }
 .diagram .lab { font-size: 14px; fill: var(--ink); }
 
 @media (max-width: 860px) {
-  .results, .panel-head, .stack, .split, .split.even, .job, .index li, .back, .cols { grid-template-columns: minmax(0, 1fr); }
+  .results, .panel-head, .stack, .edu, .split, .split.even, .job, .index li, .back, .cols { grid-template-columns: minmax(0, 1fr); }
   .stack svg { max-width: 340px; margin-inline: auto; }
   .stack ul { min-height: 0; }
   .toc { position: static; }

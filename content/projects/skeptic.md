@@ -1,5 +1,5 @@
 ---
-title: "Zero Trust tooling"
+title: "Zero Trust security tools for CI/CD and Kubernetes"
 name: "Skeptic"
 summary: "Skeptic is a free website with 13 tools for securing pipelines, containers and cloud accounts. It generates pipelines and policies you can use, and needs no sign-up."
 tags:

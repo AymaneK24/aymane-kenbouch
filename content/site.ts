@@ -11,7 +11,6 @@ export const PROFILE = {
   github: 'https://github.com/AymaneK24',
   resume: '/resume/Aymane-Kenbouch-Resume.pdf',
   resumeFr: '/resume/Aymane-Kenbouch-CV-FR.pdf',
-  source: 'https://github.com/AymaneK24/aymane-kenbouch',
 };
 
 /* Results at the top of the home page. Only use numbers you can back up. */
@@ -77,8 +76,9 @@ export const CERTS: { name: string; issuer: string; verify: string }[] = [
   { name: 'Azure Administrator Associate (AZ-104)', issuer: 'Microsoft', verify: 'https://learn.microsoft.com/api/credentials/share/fr-fr/AymaneKenbouch-1870/6ED07913BA9A78E0?sharingId=D84AD21052D47B26' },
 ];
 
-export const EDUCATION: { title: string; detail: string }[] = [
-  { title: 'Mohammadia School of Engineers (EMI)', detail: 'Engineering degree in computer engineering, MSc level, 2023 to 2026. As project manager at IEEE EMI, I led a 14-member student team in hackathons.' },
-  { title: 'Preparatory classes (CPGE)', detail: 'Mathematics and physics, 2021 to 2023.' },
-  { title: 'Languages', detail: 'Arabic (native), French (fluent), English (fluent).' },
+export const EDUCATION: { school: string; href?: string; degree: string; dates: string; detail?: string }[] = [
+  { school: 'Mohammadia School of Engineers (EMI)', href: 'https://www.emi.ac.ma/', degree: 'Engineering degree in computer engineering, MSc level', dates: '2023 to 2026', detail: 'As project manager at IEEE EMI, I led a 14-member student team in hackathons.' },
+  { school: 'Preparatory classes (CPGE)', degree: 'Mathematics and physics', dates: '2021 to 2023' },
 ];
+
+export const LANGUAGES = ['Arabic (native)', 'French (fluent)', 'English (fluent)'];

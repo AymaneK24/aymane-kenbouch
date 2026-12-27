@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { PROFILE, RESULTS, LAYERS, ALSO, EXPERIENCE, CERTS, EDUCATION } from '@/content/site';
+import { PROFILE, RESULTS, LAYERS, ALSO, EXPERIENCE, CERTS, EDUCATION, LANGUAGES } from '@/content/site';
 import { getProjects, getPosts, formatDate } from '@/lib/content';
 import { asset } from '@/lib/base';
 import Links from '@/components/Links';
@@ -45,6 +45,19 @@ export default function Home() {
             <p>Pick a layer to see the tools and the work behind it. {ALSO}</p>
           </div>
           <Stack layers={layers} />
+        </div>
+      </section>
+
+      <section className="wrap" id="education">
+        <h2 className="big">Education</h2>
+        <div className="edu">
+          {EDUCATION.map((e) => (
+            <div key={e.school}>
+              <h3>{e.href ? <a href={e.href}>{e.school}</a> : e.school}</h3>
+              <p>{e.degree}<span className="mono">{e.dates}</span></p>
+              {e.detail ? <p>{e.detail}</p> : null}
+            </div>
+          ))}
         </div>
       </section>
 
@@ -169,8 +182,8 @@ export default function Home() {
           </ul>
         </div>
         <div>
-          <h2>Education</h2>
-          <ul className="plain">{EDUCATION.map((e) => <li key={e.title}><b>{e.title}</b><br />{e.detail}</li>)}</ul>
+          <h2>Languages</h2>
+          <ul className="plain">{LANGUAGES.map((l) => <li key={l}>{l}</li>)}</ul>
         </div>
       </section>
     </>

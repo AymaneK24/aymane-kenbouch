@@ -4,7 +4,7 @@
 # or copy this file to content/projects/<short-name>.md (the file name becomes the URL).
 # Files starting with "_" are ignored, so this template never shows on the site.
 
-title: "My project title"          # the discipline, e.g. "Kubernetes security hardening"
+title: "My project title"          # words recruiters search for, e.g. "Static application security testing (SAST)"
 name: "Product or platform"        # e.g. "Jenkins on AWS"
 summary: "One sentence that says what you built. Shown in the project list and under the title."
 tags: ["GitHub Actions", "Trivy", "Kubernetes"]   # the first 6 show in the project list
