@@ -177,8 +177,13 @@ export default function Home() {
       <section className="wrap back">
         <div>
           <h2>Certifications</h2>
-          <ul className="plain">
-            {CERTS.map((c) => <li key={c.name}>{c.issuer} {c.name}<br /><a href={c.verify}>Verify with {c.issuer === 'Microsoft' ? 'Microsoft' : 'Credly'}<span className="sr">: {c.issuer} {c.name}</span></a></li>)}
+          <ul className="plain certs">
+            {CERTS.map((c) => (
+              <li key={c.name}>
+                <span className="badge-img">{c.badge ? <img src={asset(c.badge)} alt={`${c.short} badge`} loading="lazy" /> : <span aria-hidden="true">{c.short}</span>}</span>
+                <span>{c.issuer} {c.name}<br /><a href={c.verify}>Verify with {c.issuer === 'Microsoft' ? 'Microsoft' : 'Credly'}<span className="sr">: {c.issuer} {c.name}</span></a></span>
+              </li>
+            ))}
           </ul>
         </div>
         <div>

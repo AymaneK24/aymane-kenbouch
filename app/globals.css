@@ -155,6 +155,9 @@ section + section { margin-top: var(--gap); }
 .back { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px 80px; }
 .back h2 { font-size: 28px; margin-bottom: 20px; }
 .back li { margin-bottom: 14px; }
+.certs li { display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 18px; align-items: center; margin-bottom: 18px; line-height: 1.5; }
+.badge-img { width: 76px; height: 76px; display: grid; place-items: center; font: 13px/1 var(--mono); color: var(--muted); }
+.badge-img img { width: 100%; height: 100%; object-fit: contain; }
 
 .foot { background: var(--yellow); color: var(--ink); margin-top: var(--gap); padding-block: 56px 48px; }
 .foot a { color: var(--ink); text-decoration-color: currentColor; }

@@ -75,7 +75,7 @@ Put the file in `public/images/blog/` and write:
 |---|---|
 | Name, title, links | `PROFILE` in `content/site.ts` |
 | Results, core stack | `RESULTS`, `LAYERS` in `content/site.ts` |
-| Experience, certifications, education, languages | `EXPERIENCE`, `CERTS`, `EDUCATION`, `LANGUAGES` in `content/site.ts` |
+| Experience, certifications, education, languages | `EXPERIENCE`, `CERTS`, `EDUCATION`, `LANGUAGES` in `content/site.ts`; badge images in `public/badges` |
 | The project showcase on the home page | `app/page.tsx` |
 | Project title and product | `title:` is the discipline, `name:` the product or platform |
 | Project status | `status:` in the project's front matter. A status that starts with "Live" shows on yellow |
